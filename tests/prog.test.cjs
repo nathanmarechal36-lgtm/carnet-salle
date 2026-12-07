@@ -145,3 +145,56 @@ test('Annuler retire le dernier appui (une attaque gagnante annulée retire auss
 test('Annuler sans aucun appui ne fait rien',()=>{
   assert.deepEqual(Prog.liveUndo([]),[]);
 });
+
+// ---------- Poids + tour de taille : lecture sur les 4 dernières semaines ----------
+// w = pesées {d, kg}, wa = tours de taille {d, cm} ; « stable » = moins de 1 kg ou 1 cm d’écart
+const P=(d,kg)=>({d,kg}),C=(d,cm)=>({d,cm});
+test('poids stable et taille qui baisse : recomposition',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-01',75),P('2026-12-28',75.3)],wa:[C('2026-12-01',84),C('2026-12-28',82)]});
+  assert.equal(r.kind,'recompo');
+});
+
+test('poids et taille qui baissent : sèche réussie',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-01',80),P('2026-12-28',77.5)],wa:[C('2026-12-01',90),C('2026-12-28',87)]});
+  assert.equal(r.kind,'seche');
+});
+
+test('poids qui monte et taille stable : prise de masse propre',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-01',70),P('2026-12-28',71.5)],wa:[C('2026-12-01',80),C('2026-12-28',80.4)]});
+  assert.equal(r.kind,'masse');
+});
+
+test('poids et taille qui montent : trop de gras',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-01',70),P('2026-12-28',72)],wa:[C('2026-12-01',80),C('2026-12-28',82)]});
+  assert.equal(r.kind,'gras');
+});
+
+test('taille qui monte à poids stable : gras aussi',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-01',70),P('2026-12-28',70.2)],wa:[C('2026-12-01',80),C('2026-12-28',81.5)]});
+  assert.equal(r.kind,'gras');
+});
+
+test('poids qui baisse sans que la taille bouge : perte d’eau ou de muscle',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-01',75),P('2026-12-28',73.5)],wa:[C('2026-12-01',84),C('2026-12-28',84)]});
+  assert.equal(r.kind,'eau');
+});
+
+test('tout stable : stable',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-01',75),P('2026-12-28',75.4)],wa:[C('2026-12-01',84),C('2026-12-28',84.5)]});
+  assert.equal(r.kind,'stable');
+});
+
+test('moins de 2 tours de taille sur 4 semaines : pas encore de lecture',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-01',75),P('2026-12-28',75)],wa:[C('2026-12-20',84)]});
+  assert.equal(r.kind,'wait');
+});
+
+test('mesures trop proches (moins de 2 semaines d’écart) : pas encore de lecture',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-12-20',75),P('2026-12-28',74)],wa:[C('2026-12-20',84),C('2026-12-28',82)]});
+  assert.equal(r.kind,'wait');
+});
+
+test('les mesures de plus de 4 semaines sont ignorées',()=>{
+  const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-10-01',90),P('2026-12-01',75),P('2026-12-28',75.3)],wa:[C('2026-10-01',95),C('2026-12-01',84),C('2026-12-28',82)]});
+  assert.equal(r.kind,'recompo');
+});

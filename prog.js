@@ -31,6 +31,12 @@
     ev.forEach(e=>{if(e.k==='us')us+=e.v||1;else if(e.k==='them')them+=e.v||1;else{st[e.k]=(st[e.k]||0)+1;if(sp==='volley'&&e.k==='kill')st.att=(st.att||0)+1}});
     return{st,us,them}}
   const liveUndo=ev=>ev.slice(0,-1);
-  const Prog={nextLoad,deloadDue,formeTrend,prevDue,liveTally,liveUndo};
+  // Poids + tour de taille : lecture des 4 dernières semaines
+  function bodyRead({today,w,wa}){const t0=dayN(today),win=l=>l.filter(x=>t0-dayN(x.d)<=28&&dayN(x.d)<=t0).sort((a,b)=>a.d<b.d?-1:1),ok=l=>l.length>=2&&dayN(l[l.length-1].d)-dayN(l[0].d)>=14;
+    w=win(w);wa=win(wa);if(!ok(w)||!ok(wa))return{kind:'wait'};
+    const dW=w[w.length-1].kg-w[0].kg,dC=wa[wa.length-1].cm-wa[0].cm;
+    const k=dC<=-1?(dW<=-1?'seche':'recompo'):dC>=1?'gras':dW>=1?'masse':dW<=-1?'eau':'stable';
+    return{kind:k,dW,dC}}
+  const Prog={nextLoad,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);
