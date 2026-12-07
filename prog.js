@@ -1,0 +1,19 @@
+// Yosha — charges proposées (progression double : d’abord les répétitions, puis la charge).
+// Module sans dépendance à l’écran : testé par tests/prog.test.cjs
+(function(root){
+  const range=reps=>{const m=String(reps||'').match(/\d+/g);return m?[+m[0],+m[m.length-1]]:null};
+  function nextLoad({ex,last,rpe,daysSince,wasLight,before}){const [lo,hi]=range(ex.reps),top=Math.max(...last.map(s=>s.w||0)),bar=rpe!=null&&rpe<=3?hi-1:hi,snap=w=>Math.max(ex.inc,Math.round(w/ex.inc)*ex.inc);
+    if(daysSince>=14)return{w:snap(top*.9),kind:'reprise',r:hi};
+    if(wasLight&&before>top)return{w:before,kind:'back',r:lo};
+    if(last.length>=ex.sets&&last.every(s=>s.r>=bar))return rpe>=9?{w:top,kind:'hold',r:hi}:{w:top+ex.inc,kind:'up',r:lo};
+    const minR=Math.min(...last.map(s=>s.r));
+    if(last.filter(s=>s.r<lo).length>=2)return{w:snap(top*.95),kind:'down',r:hi};
+    return{w:top,kind:'reps',r:Math.min(hi,minR+1)}}
+  function deloadDue({weeks,hard,stalled}){
+    if(weeks>=8)return{due:true,why:'8 semaines d’entraînement d’affilée'};
+    if(weeks>=6&&hard>=3)return{due:true,why:'Beaucoup de séances « À fond » ces derniers temps'};
+    if(weeks>=6&&stalled)return{due:true,why:'Plus de record depuis 3 semaines : le corps a besoin de souffler'};
+    return{due:false}}
+  const Prog={nextLoad,deloadDue};
+  if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
+})(typeof window!=='undefined'?window:this);

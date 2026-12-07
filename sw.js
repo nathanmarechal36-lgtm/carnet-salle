@@ -1,8 +1,8 @@
 // Service worker : l'appli fonctionne hors ligne et se met à jour quand le réseau est là.
-const CACHE = 'carnet-salle-v36';
+const CACHE = 'carnet-salle-v37';
 // Les photos d'exercices ont leur propre cache, gardé d'une version à l'autre
 const PHOTO_CACHE = 'yosha-photos-1';
-const FILES = ['./', './index.html', './guide.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './anton.woff2'];
+const FILES = ['./', './index.html', './guide.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './anton.woff2', './prog.js'];
 // Fichiers utiles hors ligne, sans bloquer l'installation si l'un manque.
 // Les photos ne sont plus téléchargées d'avance : elles se mettent en cache quand on les ouvre.
 const EXTRA = []
