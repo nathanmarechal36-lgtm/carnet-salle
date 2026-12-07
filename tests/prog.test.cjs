@@ -118,3 +118,30 @@ test('match demain : bloc proposé en version douce, sans Nordic',()=>{
 test('match dans 3 jours : bloc complet',()=>{
   assert.equal(Prog.prevDue({today:'2026-12-08',done:[],matchIn:3}).soft,false);
 });
+
+// ---------- Mode match en direct : compteurs et annulation ----------
+// ev = liste des appuis dans l’ordre : {k:'ace'} pour une stat, {k:'us',v:2} / {k:'them',v:1} pour le score
+test('chaque appui sur une stat ajoute 1',()=>{
+  const r=Prog.liveTally({sp:'basket',ev:[{k:'reb'},{k:'reb'},{k:'pd'}]});
+  assert.equal(r.st.reb,2);assert.equal(r.st.pd,1);
+});
+
+test('volley : une attaque gagnante compte aussi comme attaque tentée',()=>{
+  const r=Prog.liveTally({sp:'volley',ev:[{k:'att'},{k:'kill'},{k:'kill'}]});
+  assert.equal(r.st.att,3);assert.equal(r.st.kill,2);
+});
+
+test('le score de l’équipe s’additionne et ne compte pas dans tes stats',()=>{
+  const r=Prog.liveTally({sp:'rugby',ev:[{k:'us',v:5},{k:'them',v:3},{k:'us',v:2},{k:'plaq'}]});
+  assert.equal(r.us,7);assert.equal(r.them,3);assert.equal(r.st.us,undefined);assert.equal(r.st.plaq,1);
+});
+
+test('Annuler retire le dernier appui (une attaque gagnante annulée retire aussi l’attaque)',()=>{
+  const ev=Prog.liveUndo([{k:'ace'},{k:'kill'}]);
+  const r=Prog.liveTally({sp:'volley',ev});
+  assert.equal(r.st.ace,1);assert.equal(r.st.kill||0,0);assert.equal(r.st.att||0,0);
+});
+
+test('Annuler sans aucun appui ne fait rien',()=>{
+  assert.deepEqual(Prog.liveUndo([]),[]);
+});

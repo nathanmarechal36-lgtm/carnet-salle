@@ -26,6 +26,11 @@
     if(wk.includes(t0))return{due:false};
     const left=7-dow(today);if(left>2-wk.length&&wk.includes(t0-1))return{due:false};
     return{due:true,soft:matchIn!=null&&matchIn<=1}}
-  const Prog={nextLoad,deloadDue,formeTrend,prevDue};
+  // Mode match en direct : la liste des appuis donne les totaux
+  function liveTally({sp,ev}){const st={};let us=0,them=0;
+    ev.forEach(e=>{if(e.k==='us')us+=e.v||1;else if(e.k==='them')them+=e.v||1;else{st[e.k]=(st[e.k]||0)+1;if(sp==='volley'&&e.k==='kill')st.att=(st.att||0)+1}});
+    return{st,us,them}}
+  const liveUndo=ev=>ev.slice(0,-1);
+  const Prog={nextLoad,deloadDue,formeTrend,prevDue,liveTally,liveUndo};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);
