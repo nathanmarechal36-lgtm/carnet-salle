@@ -61,3 +61,25 @@ test('5 semaines même très dures : pas encore de semaine légère',()=>{
 test('7 semaines en forme (1 séance « À fond », des records) : pas de semaine légère',()=>{
   assert.equal(Prog.deloadDue({weeks:7,hard:1,stalled:false}).due,false);
 });
+
+// ---------- Bilan forme : tendance sur plusieurs jours ----------
+// score = sommeil + courbatures + énergie (0 à 6) ; forme basse = 2 ou moins ; s = sommeil (0 mauvais, 2 bon)
+test('3 bilans en forme basse d’affilée : conseil de récupération',()=>{
+  const t=Prog.formeTrend({today:'2026-12-10',hist:[{d:'2026-12-08',score:2,s:1},{d:'2026-12-09',score:1,s:0},{d:'2026-12-10',score:2,s:1}]});
+  assert.equal(t.kind,'rest');
+});
+
+test('un seul bilan correct sur les 3 derniers : pas d’alerte',()=>{
+  const t=Prog.formeTrend({today:'2026-12-10',hist:[{d:'2026-12-08',score:2,s:1},{d:'2026-12-09',score:4,s:2},{d:'2026-12-10',score:2,s:1}]});
+  assert.equal(t.kind,'none');
+});
+
+test('bilans bas mais l’un date de plus d’une semaine : pas d’alerte',()=>{
+  const t=Prog.formeTrend({today:'2026-12-10',hist:[{d:'2026-12-01',score:1,s:0},{d:'2026-12-09',score:2,s:1},{d:'2026-12-10',score:2,s:1}]});
+  assert.equal(t.kind,'none');
+});
+
+test('3 mauvaises nuits d’affilée même si la forme tient : conseil sommeil',()=>{
+  const t=Prog.formeTrend({today:'2026-12-10',hist:[{d:'2026-12-08',score:4,s:0},{d:'2026-12-09',score:3,s:0},{d:'2026-12-10',score:4,s:0}]});
+  assert.equal(t.kind,'sleep');
+});

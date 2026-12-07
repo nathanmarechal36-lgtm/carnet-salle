@@ -14,6 +14,11 @@
     if(weeks>=6&&hard>=3)return{due:true,why:'Beaucoup de séances « À fond » ces derniers temps'};
     if(weeks>=6&&stalled)return{due:true,why:'Plus de record depuis 3 semaines : le corps a besoin de souffler'};
     return{due:false}}
-  const Prog={nextLoad,deloadDue};
+  // Bilan forme : tendance sur les derniers bilans (score 0 à 6, forme basse = 2 ou moins)
+  function formeTrend({today,hist}){const day=s=>Date.parse(s+'T12:00:00Z')/864e5,last=hist.filter(h=>day(today)-day(h.d)<7).slice(-3);
+    if(last.length===3&&last.every(h=>h.score<=2))return{kind:'rest'};
+    if(last.length===3&&last.every(h=>h.s===0))return{kind:'sleep'};
+    return{kind:'none'}}
+  const Prog={nextLoad,deloadDue,formeTrend};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);
