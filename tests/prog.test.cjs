@@ -83,3 +83,38 @@ test('3 mauvaises nuits d’affilée même si la forme tient : conseil sommeil',
   const t=Prog.formeTrend({today:'2026-12-10',hist:[{d:'2026-12-08',score:4,s:0},{d:'2026-12-09',score:3,s:0},{d:'2026-12-10',score:4,s:0}]});
   assert.equal(t.kind,'sleep');
 });
+
+// ---------- Prévention des blessures : 2 blocs de 10 min par semaine (lundi à dimanche) ----------
+// Semaine du lundi 7 au dimanche 13 décembre 2026
+test('aucun bloc de prévention cette semaine : on en propose un',()=>{
+  assert.equal(Prog.prevDue({today:'2026-12-08',done:[]}).due,true);
+});
+
+test('déjà 2 blocs cette semaine : plus rien à proposer',()=>{
+  assert.equal(Prog.prevDue({today:'2026-12-11',done:['2026-12-07','2026-12-09']}).due,false);
+});
+
+test('un bloc des semaines précédentes ne compte pas pour cette semaine',()=>{
+  assert.equal(Prog.prevDue({today:'2026-12-09',done:['2026-12-03','2026-12-05']}).due,true);
+});
+
+test('bloc fait hier : pas deux jours de suite',()=>{
+  assert.equal(Prog.prevDue({today:'2026-12-09',done:['2026-12-08']}).due,false);
+});
+
+test('bloc déjà fait aujourd’hui : pas de deuxième',()=>{
+  assert.equal(Prog.prevDue({today:'2026-12-08',done:['2026-12-08']}).due,false);
+});
+
+test('dimanche, un seul bloc fait samedi : rattrapage quand même',()=>{
+  assert.equal(Prog.prevDue({today:'2026-12-13',done:['2026-12-12']}).due,true);
+});
+
+test('match demain : bloc proposé en version douce, sans Nordic',()=>{
+  const p=Prog.prevDue({today:'2026-12-08',done:[],matchIn:1});
+  assert.equal(p.due,true);assert.equal(p.soft,true);
+});
+
+test('match dans 3 jours : bloc complet',()=>{
+  assert.equal(Prog.prevDue({today:'2026-12-08',done:[],matchIn:3}).soft,false);
+});

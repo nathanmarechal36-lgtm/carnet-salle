@@ -19,6 +19,13 @@
     if(last.length===3&&last.every(h=>h.score<=2))return{kind:'rest'};
     if(last.length===3&&last.every(h=>h.s===0))return{kind:'sleep'};
     return{kind:'none'}}
-  const Prog={nextLoad,deloadDue,formeTrend};
+  // Prévention des blessures : 2 blocs par semaine (lundi à dimanche)
+  const dayN=s=>Math.round(Date.parse(s+'T12:00:00Z')/864e5),dow=s=>(new Date(s+'T12:00:00Z').getUTCDay()+6)%7;
+  function prevDue({today,done,matchIn}){const t0=dayN(today),mon=t0-dow(today),wk=done.map(dayN).filter(d=>d>=mon&&d<=t0);
+    if(wk.length>=2)return{due:false};
+    if(wk.includes(t0))return{due:false};
+    const left=7-dow(today);if(left>2-wk.length&&wk.includes(t0-1))return{due:false};
+    return{due:true,soft:matchIn!=null&&matchIn<=1}}
+  const Prog={nextLoad,deloadDue,formeTrend,prevDue};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);
