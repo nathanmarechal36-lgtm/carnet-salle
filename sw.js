@@ -1,8 +1,8 @@
 // Service worker : l'appli fonctionne hors ligne et se met à jour quand le réseau est là.
-const CACHE = 'carnet-salle-v45';
+const CACHE = 'carnet-salle-v46';
 // Les photos d'exercices ont leur propre cache, gardé d'une version à l'autre
 const PHOTO_CACHE = 'yosha-photos-1';
-const FILES = ['./', './index.html', './guide.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './anton.woff2', './prog.js'];
+const FILES = ['./', './index.html', './guide.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './anton.woff2', './prog.js?v=41'];
 // Fichiers utiles hors ligne, sans bloquer l'installation si l'un manque.
 // Les photos ne sont plus téléchargées d'avance : elles se mettent en cache quand on les ouvre.
 const EXTRA = []
@@ -28,7 +28,8 @@ self.addEventListener('notificationclick', e => {
 });
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() =>
+  // cache: 'reload' : on prend la version du serveur, pas une copie gardée par le navigateur
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' }))).then(() =>
     Promise.all(EXTRA.map(p => c.add(p).catch(() => {})))
   )).then(() => self.skipWaiting()));
 });
