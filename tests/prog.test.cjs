@@ -242,3 +242,78 @@ test('récents : 6 derniers aliments différents, du plus récent au plus ancien
   assert.deepEqual(Prog.foodRecent(big),['h','g','f','e','d','c']);
   assert.deepEqual(Prog.foodRecent({}),[]);
 });
+
+// Semaine de repas : plan, courses, budget, prix
+const MO=['Petit-déj','Midi','Collation','Soir'];
+const ING={oeuf:{pk:6,px:2},pain:{pk:500,px:2},avoine:{pk:1000,px:2},lait:{pk:1000,px:1},saumon:{pk:250,px:6},poulet:{pk:1000,px:11},lentilles:{pk:500,px:2},thon:{pk:140,px:2},riz:{pk:1000,px:2},skyr:{pk:600,px:3},huile:{pk:1000,px:9,dur:1}};
+const POOL=[
+  {id:'A',g:'pdj',kc:450,pr:25,ing:[['oeuf',3],['pain',60]]},
+  {id:'B',g:'pdj',kc:450,pr:20,ing:[['avoine',60],['lait',250]]},
+  {id:'X',g:'plat',kc:650,pr:35,ing:[['saumon',125],['riz',70],['huile',10]]},
+  {id:'Y',g:'plat',kc:650,pr:45,ing:[['poulet',150],['riz',80],['huile',10]]},
+  {id:'Z',g:'plat',kc:650,pr:30,ing:[['lentilles',80],['riz',60]]},
+  {id:'W',g:'plat',kc:600,pr:45,ing:[['thon',140],['riz',80]]},
+  {id:'V',g:'plat',kc:600,pr:40,ing:[['oeuf',4],['lentilles',60]]},
+  {id:'C',g:'colla',kc:250,pr:15,ing:[['skyr',150]]},
+  {id:'D',g:'colla',kc:300,pr:10,ing:[['pain',60]]}
+];
+const byId=Object.fromEntries(POOL.map(m=>[m.id,m]));
+const sumKc=d=>MO.reduce((a,m)=>a+byId[d.m[m]].kc,0);
+test('plan : jamais le même repas deux jours de suite, midi et soir différents',()=>{
+  const days=Prog.weekPlan({pool:POOL,kcal:2600,off:0});
+  assert.equal(days.length,7);
+  days.forEach((d,i)=>{assert.notEqual(d.m.Midi,d.m.Soir);if(i)MO.forEach(m=>assert.notEqual(d.m[m],days[i-1].m[m]))});
+});
+test('plan : calories du jour proches de l’objectif (portions ajustées)',()=>{
+  Prog.weekPlan({pool:POOL,kcal:2600,off:3}).forEach(d=>{assert.ok(Math.abs(d.kc-2600)<=2600*.03,d.kc);assert.equal(d.kc,Math.round(sumKc(d)*d.f))});
+});
+test('plan : +5 % les jours d’entraînement, −5 % les jours de repos',()=>{
+  const days=Prog.weekPlan({pool:POOL,kcal:2600,off:0,train:[true,false,true,false,true,false,false]});
+  assert.ok(Math.abs(days[0].kc-2730)<=2730*.03,days[0].kc);
+  assert.ok(Math.abs(days[1].kc-2470)<=2470*.03,days[1].kc);
+});
+test('plan : portions bornées et repas choisi par l’utilisateur gardé',()=>{
+  assert.equal(Prog.weekPlan({pool:POOL,kcal:500,off:0})[0].f,.6);
+  assert.equal(Prog.weekPlan({pool:POOL,kcal:2600,off:0,sw:{'2-Midi':'Z'}})[2].m.Midi,'Z');
+});
+const day=(m,f=1)=>({f,m});
+test('courses : additionne la semaine et arrondit aux paquets (5 % de marge)',()=>{
+  const l=Prog.weekShop({days:[day({'Petit-déj':'A'}),day({'Petit-déj':'A'})],pool:POOL,ings:ING});
+  const o=l.find(x=>x.id==='oeuf');assert.equal(o.need,6);assert.equal(o.packs,1);assert.equal(o.cost,2);
+  const l2=Prog.weekShop({days:[day({'Petit-déj':'A'},1.05),day({'Petit-déj':'A'},1.05)],pool:POOL,ings:ING});
+  assert.equal(l2.find(x=>x.id==='oeuf').packs,1);
+  const l3=Prog.weekShop({days:[day({'Petit-déj':'A'},1.1),day({'Petit-déj':'A'},1.1)],pool:POOL,ings:ING});
+  assert.equal(l3.find(x=>x.id==='oeuf').packs,2);
+});
+test('courses : ignore les repas pris dehors',()=>{
+  const l=Prog.weekShop({days:[day({'Petit-déj':'A',Midi:'Y'}),day({'Petit-déj':'A',Midi:'Y'})],pool:POOL,ings:ING,away:['0-Midi','1-Midi']});
+  assert.equal(l.find(x=>x.id==='poulet'),undefined);assert.ok(l.find(x=>x.id==='oeuf'));
+});
+test('courses : produit qui dure (huile) compté au prorata utilisé',()=>{
+  const l=Prog.weekShop({days:[day({Midi:'Y'})],pool:POOL,ings:ING});
+  const h=l.find(x=>x.id==='huile');assert.equal(h.packs,1);assert.equal(h.cost,.09);
+});
+test('prix : total selon le magasin, arrondi à l’euro',()=>{
+  assert.equal(Prog.weekCost([{cost:10},{cost:5.5}],1),16);
+  assert.equal(Prog.weekCost([{cost:10},{cost:5.5}],.94),15);
+  assert.equal(Prog.weekCost([],1.18),0);
+});
+const base={pool:POOL,ings:ING,kcal:2600,P:140,off:0,storeF:1};
+test('budget : rien ne change si la semaine tient déjà dans le budget',()=>{
+  const r0=Prog.weekFit({...base,budget:null}),r=Prog.weekFit({...base,budget:r0.cost+20});
+  assert.equal(r.ok,true);assert.deepEqual(r.days.map(d=>d.m),r0.days.map(d=>d.m));
+});
+test('budget : remplace les repas chers jusqu’à passer sous le budget, sans baisser les protéines',()=>{
+  const r0=Prog.weekFit({...base,budget:null}),r=Prog.weekFit({...base,budget:r0.cost-8});
+  assert.equal(r.ok,true);assert.ok(r.cost<=r0.cost-8,r.cost+' / '+r0.cost);
+  r.days.forEach((d,i)=>assert.ok(d.pr>=Math.min(140,r0.days[i].pr),'jour '+i));
+  r.days.forEach((d,i)=>{if(i)MO.forEach(m=>assert.notEqual(d.m[m],r.days[i-1].m[m]))});
+});
+test('budget : un repas choisi à la main n’est jamais remplacé',()=>{
+  const r=Prog.weekFit({...base,budget:1,sw:{'0-Midi':'X'},lock:['0-Midi']});
+  assert.equal(r.days[0].m.Midi,'X');
+});
+test('budget trop bas : semaine la moins chère possible et ok = faux',()=>{
+  const r0=Prog.weekFit({...base,budget:null}),r=Prog.weekFit({...base,budget:1});
+  assert.equal(r.ok,false);assert.ok(r.cost<r0.cost);
+});

@@ -46,6 +46,35 @@
     return out.sort((a,b)=>a.s-b.s||a.i-b.i).slice(0,max).map(o=>o.f)}
   function foodPortion(f,{m,g}){if(g!=null)m=g/f.g;if(!(m>0))return null;return{kc:Math.round(f.kc*m),pr:Math.round(f.pr*m),q:Math.round(f.g*m)}}
   function foodRecent(days,n=6){const out=[];Object.keys(days).sort().reverse().forEach(d=>[...days[d]].reverse().forEach(x=>{if(x.fid&&!out.includes(x.fid))out.push(x.fid)}));return out.slice(0,n)}
-  const Prog={nextLoad,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm};
+  // Semaine de repas : rotation des repas, portions ajustées aux calories du jour, courses en paquets, budget
+  const WMO=['Petit-déj','Midi','Collation','Soir'],WG={'Petit-déj':'pdj',Midi:'plat',Collation:'colla',Soir:'plat'};
+  const wById=pool=>Object.fromEntries(pool.map(m=>[m.id,m]));
+  function wDay(m,by,t){const s=k=>Object.values(m).reduce((a,id)=>a+(by[id]?by[id][k]:0),0),kc0=s('kc')||1,f=Math.min(2,Math.max(.6,Math.round(t/kc0*20)/20));
+    return{m,f,t,kc:Math.round(kc0*f),pr:Math.round(s('pr')*f)}}
+  function weekPlan({pool,kcal,off=0,train,sw={}}){const by=wById(pool),days=[];
+    for(let d=0;d<7;d++){const m={};WMO.forEach(k=>{const l=pool.filter(x=>x.g===WG[k]);if(!l.length)return;
+      m[k]=sw[d+'-'+k]||l[(d+off+(k==='Soir'?Math.floor(l.length/2):0))%l.length].id});
+      days.push(wDay(m,by,kcal*(train?(train[d]?1.05:.95):1)))}
+    return days}
+  function weekShop({days,pool,ings,away=[]}){const by=wById(pool),need={};
+    days.forEach((d,i)=>Object.entries(d.m).forEach(([k,id])=>{if(away.includes(i+'-'+k)||!by[id])return;by[id].ing.forEach(([g,q])=>{need[g]=(need[g]||0)+q*d.f})}));
+    return Object.keys(need).filter(id=>ings[id]).map(id=>{const I=ings[id],n=need[id],packs=Math.max(1,Math.ceil(Math.round((n/I.pk-.05)*1000)/1000));
+      return{id,need:Math.round(n),packs,cost:Math.round((I.dur?I.px*n/I.pk:packs*I.px)*100)/100}})}
+  const wRaw=(l,f)=>l.reduce((a,x)=>a+x.cost,0)*f,weekCost=(l,f=1)=>Math.round(wRaw(l,f));
+  function weekFit({pool,ings,kcal,P,off,train,sw={},lock=[],away=[],budget,storeF=1}){const by=wById(pool);
+    let days=weekPlan({pool,kcal,off,train,sw});const raw=ds=>wRaw(weekShop({days:ds,pool,ings,away}),storeF),use=ds=>weekShop({days:ds,pool,ings,away}).reduce((a,x)=>a+ings[x.id].px*x.need/ings[x.id].pk,0),floor=days.map(d=>Math.min(P||0,d.pr));
+    // Paquets entiers d’abord ; à égalité, la quantité réellement utilisée départage (évite de rester bloqué)
+    let c=raw(days),u=use(days);
+    while(budget!=null&&Math.round(c)>budget){let best=null;
+      days.forEach((d,i)=>WMO.forEach(k=>{const key=i+'-'+k,cur=d.m[k];if(!cur||lock.includes(key)||away.includes(key))return;
+        pool.forEach(x=>{if(x.g!==WG[k]||x.id===cur)return;
+          if((days[i-1]&&days[i-1].m[k]===x.id)||(days[i+1]&&days[i+1].m[k]===x.id))return;
+          if(WG[k]==='plat'&&d.m[k==='Midi'?'Soir':'Midi']===x.id)return;
+          const nd=wDay({...d.m,[k]:x.id},by,d.t);if(nd.pr<floor[i])return;
+          const ds=days.slice();ds[i]=nd;const c2=raw(ds),u2=use(ds),better=(a,b,x,y)=>a<b-.001||(Math.abs(a-b)<=.001&&x<y-.001);
+          if(better(c2,c,u2,u)&&(!best||better(c2,best.c,u2,best.u)))best={ds,c:c2,u:u2}})}));
+      if(!best)break;days=best.ds;c=best.c;u=best.u}
+    const list=weekShop({days,pool,ings,away});return{days,list,cost:Math.round(c),ok:budget==null||Math.round(c)<=budget}}
+  const Prog={nextLoad,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);
