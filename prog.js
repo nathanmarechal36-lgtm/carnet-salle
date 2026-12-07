@@ -37,6 +37,15 @@
     const dW=w[w.length-1].kg-w[0].kg,dC=wa[wa.length-1].cm-wa[0].cm;
     const k=dC<=-1?(dW<=-1?'seche':'recompo'):dC>=1?'gras':dW>=1?'masse':dW<=-1?'eau':'stable';
     return{kind:k,dW,dC}}
-  const Prog={nextLoad,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead};
+  // Banque d’aliments : recherche sans accents (début de mot), portions, aliments récents
+  const fnorm=t=>String(t||'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  function foodFind(q,bank,max=8){const w=fnorm(q).split(' ').filter(Boolean);if(!w.length)return[];const qq=w.join(' ');
+    const out=[];bank.forEach((f,i)=>{const n=fnorm(f.n),words=(n+' '+fnorm(f.k)).split(' ');
+      if(!w.every(x=>words.some(y=>y.startsWith(x))))return;
+      out.push({f,i,s:n.startsWith(qq)?0:n.split(' ').some(y=>y.startsWith(w[0]))?1:2})});
+    return out.sort((a,b)=>a.s-b.s||a.i-b.i).slice(0,max).map(o=>o.f)}
+  function foodPortion(f,{m,g}){if(g!=null)m=g/f.g;if(!(m>0))return null;return{kc:Math.round(f.kc*m),pr:Math.round(f.pr*m),q:Math.round(f.g*m)}}
+  function foodRecent(days,n=6){const out=[];Object.keys(days).sort().reverse().forEach(d=>[...days[d]].reverse().forEach(x=>{if(x.fid&&!out.includes(x.fid))out.push(x.fid)}));return out.slice(0,n)}
+  const Prog={nextLoad,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);

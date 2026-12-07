@@ -410,6 +410,7 @@ h1{font-size:36px;line-height:1.02;margin-top:6px}h2{font-size:30px;line-height:
 .glass{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.glass i{width:22px;height:28px;border:2px solid var(--blu);border-top:0;border-radius:0 0 7px 7px;opacity:.35}.glass i.on{background:linear-gradient(transparent 25%,var(--blu) 25%);opacity:1}
 .inj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.inj button{padding:13px 4px;border-radius:15px;border:1.5px solid var(--line);background:var(--card2);font-weight:750;cursor:pointer;font-size:14px}
 .inj button.on{border-color:var(--ora);background:var(--orad);color:var(--ora)}
+.frow{width:100%;background:none;border:0;border-top:1px solid var(--line);color:inherit;text-align:left;cursor:pointer;font:inherit;padding:10px 0}.frow:first-child{border-top:0}.frow span b{display:block;font-weight:650;overflow:hidden;text-overflow:ellipsis}.frow span small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.frow .i{color:var(--acc);flex:none}.fpv{margin-top:14px;font-size:16px;text-align:center}
 .jrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.jrow:first-child{border-top:0}.jrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jrow b{font-weight:700;white-space:nowrap}
 .motto{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 13px;border-left:4px solid var(--acc);background:linear-gradient(90deg,rgba(255,59,48,.10),transparent);font-size:14px;font-weight:650;font-style:italic;color:#e9e4ee}
 .motto span{font:900 13px/1 var(--jp);color:var(--acc);font-style:normal;letter-spacing:.12em;flex:none}
@@ -845,9 +846,9 @@ const INTENS=[[3,'Tranquille'],[5,'Normal'],[7,'Intense'],[9,'À fond']];
 const POSTES=['','Réceptionneur-attaquant','Pointu','Central','Passeur','Libéro'];
 
 // ----- Sports : programme, postes, stats de match, tests et explications -----
-const APP='Yosha',APP_V='38',TERMS_V=2;
+const APP='Yosha',APP_V='39',TERMS_V=2;
 // Nouveautés montrées une fois après la mise à jour
-const NEWS={'38':['11 nouvelles photos d’exercices : gainage Copenhague, Y-T-W, landmine press, épaulé, push press, marche du fermier, poussée de traîneau, nuque, soulevé roumain unijambiste, A-skip et changements de direction. Touche le nom d’un exercice pour la voir.'],'37':['Appli réorganisée pour s’y retrouver d’un coup d’œil : l’accueil montre ta séance avec le bilan forme et la prévention à cocher, puis une seule liste « À faire » (match, duel, examen, photo…).','Progrès en 3 onglets : Perso (ta fiche, techniques, rival, niveau), Corps (poids, tour de taille, photos, IMC) et Perfs (courbes, records, historique). Tous les tests sont dans l’onglet sport, et Nutrition passe à Aujourd’hui, Mon plan, Recettes, Courses.'],'36':['Photos d’évolution (Progrès → Tests & corps) : face et profil toutes les 4 semaines, comparaison avant / après avec un curseur. Elles restent sur ton téléphone, jamais envoyées.','Tour de taille à côté du poids : l’appli lit les deux ensemble sur 4 semaines (recomposition, sèche, prise de masse propre ou trop de gras).'],'35':['Mode match en direct : chrono, score Nous / Eux adapté à ton sport (sets, +1 +2 +3, essais…) et gros boutons pour tes stats pendant le match. « Annuler » corrige le dernier appui, et rien n’est perdu si l’appli se ferme.','À la fin : ton bilan, le résultat déduit du score et une note du match sur 10, gardée dans ton historique.'],'34':['Prévention des blessures propre à ton sport : 10 minutes, 2 fois par semaine (volley : chevilles et épaules ; basket : chevilles et tendon rotulien ; foot : ischios et adducteurs ; rugby : nuque, ischios, équilibre).','Le bloc s’ajoute en tête de séance, ou se fait seul depuis l’accueil avant ton entraînement. Version douce la veille d’un match, et les exercices qui touchent une douleur déclarée sont retirés.'],'33':['Bilan forme du matin en 3 appuis : sommeil, courbatures, énergie (la douleur reste en option). Cuit : séance allégée. Au top : une série bonus sur tes 2 premiers exercices de muscu.','L’appli suit la tendance : après 3 bilans bas ou 3 mauvaises nuits d’affilée, elle te conseille récup ou sommeil, et peut passer ta semaine en légère d’un appui.'],'32':['Charges proposées plus intelligentes : l’appli monte la charge quand toutes tes séries sont au max, garde et vise une répétition de plus sinon, redescend si c’était trop lourd, et tient compte de ton ressenti (« À fond » = on consolide).','Semaine légère au bon moment (fatigue, stagnation, 6 à 8 semaines), reprise en douceur après une pause, puis retour direct à tes charges.'],'31':['Ton personnage passe de face, en style chibi à l’encre manga : grands yeux expressifs, mèches de cheveux, vraie tenue de ton sport (maillot, short, chaussettes, crampons au foot et au rugby).','Garçon ou fille au choix, nouvelle coupe « Dégradé », et toutes ses animations refaites de face : smash, dribble et crossover, jongles et frappe, course ballon en main, humeurs.'],'30':['Ton personnage n’est plus en pixel art : nouveau style chibi dessiné, lisse et net, avec contours propres, ombres franches et grands yeux manga brillants. Toutes ses animations et ta personnalisation sont conservées.'],'29':['Ton personnage passe en style chibi manga : grosse tête, grands yeux expressifs, cheveux en épis, et des animations plus fluides (mouvements adoucis, écrasement à la réception).','Scan : le verdict du produit pour ton objectif (sèche, masse, maintien), avec les raisons, et sa note santé (Nutri-Score, transformation).'],'28':['Nouveau rendu du personnage : vu de profil, proportions d’athlète, volumes ombrés, et toutes ses animations refaites (smash, crossover, frappe, course, humeurs).','Personnalisation : gabarit (fin, athlétique, costaud), gaucher ou droitier, barbe, 2e couleur et motif du maillot, chaussures, chaussettes, manchon et genouillères.'],'27':['Un rival apparaît : un personnage original calé sur ton niveau, qui progresse un peu chaque semaine.','Duel de la semaine en 3 manches (séances, séries, niveau), résultat chaque lundi, et ses répliques selon que tu mènes ou non. Dans Progrès → Fiche, avec un rappel sur l’accueil.'],'26':['Techniques spéciales : 4 par sport (Frappe éclair, Dunk du ciel, Frappe canon, Raffut…), débloquées par tes rangs, chacune avec son animation. Dans Progrès → Fiche.','Examen de fin d’arc : toutes les 4 semaines d’entraînement, refais tes mesures et découvre ta progression, avec une planche manga à partager.'],'25':['Nutrition en 3 parties : Aujourd’hui (ta journée en 3 anneaux et des idées de repas à noter en un appui), Mon plan, Cuisine (recettes et courses).','Progrès : bilan des 28 derniers jours comparé au mois d’avant, records récents en tête, et l’analyse du corps rangée dans « Tests & corps ».'],'24':['Onglet sport repensé en 3 parties : Aujourd’hui, Matchs, Progresser.','Note ton entraînement en un appui (même durée que la dernière fois, annulable).','Matchs : résultat et score, bilan de ta saison (victoires, défaites, forme sur 5 matchs) et courbe de tes stats.','Jour de match : échauffement guidé avec chrono, conseils de la veille et du lendemain.'],'23':['Finitions : les boutons s’enfoncent sous le doigt, les feuilles glissent à la fermeture et les changements d’écran sont plus vifs.','Accessibilité : l’appli s’utilise mieux avec VoiceOver et au clavier (repère de focus, tous les éléments activables).','Installation plus légère : les photos d’exercices se téléchargent quand tu les ouvres.'],'22':['Ton personnage vit avec toi : il dort si tu ne viens plus, souffle après une séance et fait la fête quand ton objectif de la semaine est tenu.','Passage de rang : une animation quand une stat monte d’un rang, avec de nouveaux gestes quand ton personnage progresse.','Objets à gagner en t’entraînant : bandeau or (niveau 5), brassard de capitaine (6 semaines d’affilée), maillot or (niveau 8).'],'21':['Premier bilan en 2 minutes (accueil ou Progrès → Fiche) : poids, détente, squat, sprint. Ton personnage reçoit son rang tout de suite.','Les nouveaux joueurs créent leur personnage dès l’arrivée dans l’appli.'],'20':['Personnage encore plus détaillé et des animations plus fluides : clignements d’yeux, poussière à l’atterrissage, image fantôme et aura de flammes quand tu maîtrises.','Personnalisation : 6 teints, 8 coupes, 8 couleurs de cheveux, couleur des yeux, couleur du maillot, numéro, bandeau et poignets. Et un bouton « Au hasard ».'],'19':['Appli allégée : le niveau n’a plus de titre (c’est ton rang qui en porte un), l’accueil n’a plus de doublons, un seul bouton de partage, et l’historique montre tes 10 dernières journées.'],'18':['Ton personnage est redessiné : plus détaillé, avec ombres, contour et vraies animations.','Il évolue avec ton rang : au début il rate son smash, perd son dribble ou fait tomber le ballon ; plus tu progresses, plus son geste devient propre, puis explosif.','Les rangs racontent ta progression : Premiers pas, Apprenti, Solide, Redoutable, Prodige, puis Maître de ton sport.'],'17':['Ton personnage en pixel art : il smashe, dribble, jongle ou court selon ton sport, et grandit avec tes stats. Choisis son apparence dans Profil.','Les rangs changent selon ton sport : de Plume à Ciel au volley, de Parquet à Mythe au basket, de Crampon à Légende au foot, de Boue à Légende au rugby.','Écrans allégés : accueil plus simple, Progrès en 4 onglets, Profil rangé en sections.'],'16':['Nouvelle fiche de personnage (Progrès → Fiche) : 5 stats de E à S, un radar et ton archétype, comme « Le petit sauteur » ou « L’éclair ». Tu peux la partager.','Plus d’animations : transitions en cases de manga, impact sur les records, tampon à chaque série validée, chrono qui s’emballe sur les 3 dernières secondes.'],'15':['L’appli s’appelle maintenant Yosha (よっしゃ !). Tes données ne bougent pas. Pour voir la nouvelle icône sur iPhone, supprime puis réinstalle l’appli : fais d’abord une sauvegarde (Profil → Sauvegarder) ou vérifie que ton compte est synchronisé.','Le vert veut dire « validé » ou « équilibré » ; le rouge n’est plus utilisé pour les bonnes nouvelles.','Supprimer ton compte efface maintenant aussi tes réglages de notification, tes messages et tes séances partagées avec le coach.','La page Confidentialité a été corrigée : relis-la avant d’accepter.'],'14':['Le vert veut dire « validé » ou « équilibré » ; le rouge n’est plus utilisé pour les bonnes nouvelles.','Supprimer ton compte efface maintenant aussi tes réglages de notification, tes messages et tes séances partagées avec le coach.','La page Confidentialité a été corrigée : relis-la avant d’accepter.','La mesure vidéo du saut affiche une marge d’erreur réaliste.'],'13':['Les mises à jour s’installent d’un seul bouton : plus besoin de fermer l’appli deux fois.','Ton niveau en salle (débutant, intermédiaire, confirmé) adapte tes séances : Profil → Mon niveau.','Une page claire sur tes données et tes droits : Profil → Confidentialité.']};
+const NEWS={'39':['Banque de 280 aliments courants : dans Nutrition → Aujourd’hui, tape « riz », « poulet » ou « kebab », choisis ½, 1, 1½ ou 2 portions (ou les grammes) et c’est noté avec calories et protéines.','Tes aliments récents s’ajoutent en un appui avec la même quantité que la dernière fois. Tape un nombre pour ajouter des kcal à la main.'],'38':['11 nouvelles photos d’exercices : gainage Copenhague, Y-T-W, landmine press, épaulé, push press, marche du fermier, poussée de traîneau, nuque, soulevé roumain unijambiste, A-skip et changements de direction. Touche le nom d’un exercice pour la voir.'],'37':['Appli réorganisée pour s’y retrouver d’un coup d’œil : l’accueil montre ta séance avec le bilan forme et la prévention à cocher, puis une seule liste « À faire » (match, duel, examen, photo…).','Progrès en 3 onglets : Perso (ta fiche, techniques, rival, niveau), Corps (poids, tour de taille, photos, IMC) et Perfs (courbes, records, historique). Tous les tests sont dans l’onglet sport, et Nutrition passe à Aujourd’hui, Mon plan, Recettes, Courses.'],'36':['Photos d’évolution (Progrès → Tests & corps) : face et profil toutes les 4 semaines, comparaison avant / après avec un curseur. Elles restent sur ton téléphone, jamais envoyées.','Tour de taille à côté du poids : l’appli lit les deux ensemble sur 4 semaines (recomposition, sèche, prise de masse propre ou trop de gras).'],'35':['Mode match en direct : chrono, score Nous / Eux adapté à ton sport (sets, +1 +2 +3, essais…) et gros boutons pour tes stats pendant le match. « Annuler » corrige le dernier appui, et rien n’est perdu si l’appli se ferme.','À la fin : ton bilan, le résultat déduit du score et une note du match sur 10, gardée dans ton historique.'],'34':['Prévention des blessures propre à ton sport : 10 minutes, 2 fois par semaine (volley : chevilles et épaules ; basket : chevilles et tendon rotulien ; foot : ischios et adducteurs ; rugby : nuque, ischios, équilibre).','Le bloc s’ajoute en tête de séance, ou se fait seul depuis l’accueil avant ton entraînement. Version douce la veille d’un match, et les exercices qui touchent une douleur déclarée sont retirés.'],'33':['Bilan forme du matin en 3 appuis : sommeil, courbatures, énergie (la douleur reste en option). Cuit : séance allégée. Au top : une série bonus sur tes 2 premiers exercices de muscu.','L’appli suit la tendance : après 3 bilans bas ou 3 mauvaises nuits d’affilée, elle te conseille récup ou sommeil, et peut passer ta semaine en légère d’un appui.'],'32':['Charges proposées plus intelligentes : l’appli monte la charge quand toutes tes séries sont au max, garde et vise une répétition de plus sinon, redescend si c’était trop lourd, et tient compte de ton ressenti (« À fond » = on consolide).','Semaine légère au bon moment (fatigue, stagnation, 6 à 8 semaines), reprise en douceur après une pause, puis retour direct à tes charges.'],'31':['Ton personnage passe de face, en style chibi à l’encre manga : grands yeux expressifs, mèches de cheveux, vraie tenue de ton sport (maillot, short, chaussettes, crampons au foot et au rugby).','Garçon ou fille au choix, nouvelle coupe « Dégradé », et toutes ses animations refaites de face : smash, dribble et crossover, jongles et frappe, course ballon en main, humeurs.'],'30':['Ton personnage n’est plus en pixel art : nouveau style chibi dessiné, lisse et net, avec contours propres, ombres franches et grands yeux manga brillants. Toutes ses animations et ta personnalisation sont conservées.'],'29':['Ton personnage passe en style chibi manga : grosse tête, grands yeux expressifs, cheveux en épis, et des animations plus fluides (mouvements adoucis, écrasement à la réception).','Scan : le verdict du produit pour ton objectif (sèche, masse, maintien), avec les raisons, et sa note santé (Nutri-Score, transformation).'],'28':['Nouveau rendu du personnage : vu de profil, proportions d’athlète, volumes ombrés, et toutes ses animations refaites (smash, crossover, frappe, course, humeurs).','Personnalisation : gabarit (fin, athlétique, costaud), gaucher ou droitier, barbe, 2e couleur et motif du maillot, chaussures, chaussettes, manchon et genouillères.'],'27':['Un rival apparaît : un personnage original calé sur ton niveau, qui progresse un peu chaque semaine.','Duel de la semaine en 3 manches (séances, séries, niveau), résultat chaque lundi, et ses répliques selon que tu mènes ou non. Dans Progrès → Fiche, avec un rappel sur l’accueil.'],'26':['Techniques spéciales : 4 par sport (Frappe éclair, Dunk du ciel, Frappe canon, Raffut…), débloquées par tes rangs, chacune avec son animation. Dans Progrès → Fiche.','Examen de fin d’arc : toutes les 4 semaines d’entraînement, refais tes mesures et découvre ta progression, avec une planche manga à partager.'],'25':['Nutrition en 3 parties : Aujourd’hui (ta journée en 3 anneaux et des idées de repas à noter en un appui), Mon plan, Cuisine (recettes et courses).','Progrès : bilan des 28 derniers jours comparé au mois d’avant, records récents en tête, et l’analyse du corps rangée dans « Tests & corps ».'],'24':['Onglet sport repensé en 3 parties : Aujourd’hui, Matchs, Progresser.','Note ton entraînement en un appui (même durée que la dernière fois, annulable).','Matchs : résultat et score, bilan de ta saison (victoires, défaites, forme sur 5 matchs) et courbe de tes stats.','Jour de match : échauffement guidé avec chrono, conseils de la veille et du lendemain.'],'23':['Finitions : les boutons s’enfoncent sous le doigt, les feuilles glissent à la fermeture et les changements d’écran sont plus vifs.','Accessibilité : l’appli s’utilise mieux avec VoiceOver et au clavier (repère de focus, tous les éléments activables).','Installation plus légère : les photos d’exercices se téléchargent quand tu les ouvres.'],'22':['Ton personnage vit avec toi : il dort si tu ne viens plus, souffle après une séance et fait la fête quand ton objectif de la semaine est tenu.','Passage de rang : une animation quand une stat monte d’un rang, avec de nouveaux gestes quand ton personnage progresse.','Objets à gagner en t’entraînant : bandeau or (niveau 5), brassard de capitaine (6 semaines d’affilée), maillot or (niveau 8).'],'21':['Premier bilan en 2 minutes (accueil ou Progrès → Fiche) : poids, détente, squat, sprint. Ton personnage reçoit son rang tout de suite.','Les nouveaux joueurs créent leur personnage dès l’arrivée dans l’appli.'],'20':['Personnage encore plus détaillé et des animations plus fluides : clignements d’yeux, poussière à l’atterrissage, image fantôme et aura de flammes quand tu maîtrises.','Personnalisation : 6 teints, 8 coupes, 8 couleurs de cheveux, couleur des yeux, couleur du maillot, numéro, bandeau et poignets. Et un bouton « Au hasard ».'],'19':['Appli allégée : le niveau n’a plus de titre (c’est ton rang qui en porte un), l’accueil n’a plus de doublons, un seul bouton de partage, et l’historique montre tes 10 dernières journées.'],'18':['Ton personnage est redessiné : plus détaillé, avec ombres, contour et vraies animations.','Il évolue avec ton rang : au début il rate son smash, perd son dribble ou fait tomber le ballon ; plus tu progresses, plus son geste devient propre, puis explosif.','Les rangs racontent ta progression : Premiers pas, Apprenti, Solide, Redoutable, Prodige, puis Maître de ton sport.'],'17':['Ton personnage en pixel art : il smashe, dribble, jongle ou court selon ton sport, et grandit avec tes stats. Choisis son apparence dans Profil.','Les rangs changent selon ton sport : de Plume à Ciel au volley, de Parquet à Mythe au basket, de Crampon à Légende au foot, de Boue à Légende au rugby.','Écrans allégés : accueil plus simple, Progrès en 4 onglets, Profil rangé en sections.'],'16':['Nouvelle fiche de personnage (Progrès → Fiche) : 5 stats de E à S, un radar et ton archétype, comme « Le petit sauteur » ou « L’éclair ». Tu peux la partager.','Plus d’animations : transitions en cases de manga, impact sur les records, tampon à chaque série validée, chrono qui s’emballe sur les 3 dernières secondes.'],'15':['L’appli s’appelle maintenant Yosha (よっしゃ !). Tes données ne bougent pas. Pour voir la nouvelle icône sur iPhone, supprime puis réinstalle l’appli : fais d’abord une sauvegarde (Profil → Sauvegarder) ou vérifie que ton compte est synchronisé.','Le vert veut dire « validé » ou « équilibré » ; le rouge n’est plus utilisé pour les bonnes nouvelles.','Supprimer ton compte efface maintenant aussi tes réglages de notification, tes messages et tes séances partagées avec le coach.','La page Confidentialité a été corrigée : relis-la avant d’accepter.'],'14':['Le vert veut dire « validé » ou « équilibré » ; le rouge n’est plus utilisé pour les bonnes nouvelles.','Supprimer ton compte efface maintenant aussi tes réglages de notification, tes messages et tes séances partagées avec le coach.','La page Confidentialité a été corrigée : relis-la avant d’accepter.','La mesure vidéo du saut affiche une marge d’erreur réaliste.'],'13':['Les mises à jour s’installent d’un seul bouton : plus besoin de fermer l’appli deux fois.','Ton niveau en salle (débutant, intermédiaire, confirmé) adapte tes séances : Profil → Mon niveau.','Une page claire sur tes données et tes droits : Profil → Confidentialité.']};
 const SPORTS={
  volley:{n:'Volley',ic:'ball',prog:'volley',de:'de volleyeur',bar:'filet',barD:'du filet',barL:'le filet',postes:POSTES.slice(),
   types:{entr:'Entraînement',match:'Match',beach:'Beach'},stk:[['att','Attaques tentées'],['kill','Attaques gagnantes'],['blk','Contres gagnants'],['ace','Aces'],['err','Fautes de service']],
@@ -1381,7 +1382,7 @@ function gameStats(){if(gC)return gC;
   const t=todayStr(),wkNow=monday(t),nd=needs(),P=nd?nd.P:0,goalT=(+profile.goalGym||0)+(+profile.goalVb||0)||1,vbGoal=+profile.goalVb||0;
   const dates=sessionDates(),sbd={};let sets=0,kg=0;
   Object.values(logs).forEach(e=>{if(!EX[e.exId])return;const n=e.sets.filter(s=>s.d&&isDone(s)).length;sets+=n;sbd[e.date]=(sbd[e.date]||0)+n;kg+=volOf(e)});
-  const recs=recordEvents(),protD=P?Object.keys(prot).filter(d=>protSum(d)>=P):[],readyD=Object.keys(ready);
+  const recs=recordEvents(),protD=P?[...new Set(Object.keys(prot).concat(Object.keys(nut.f)))].filter(d=>dayProt(d)>=P):[],readyD=Object.keys(ready);
   const vbD=volley.map(v=>v.date),jD=jumps.map(j=>j.date),wD=weights.map(x=>x.date),rD=recs.map(r=>r.d);
   const inW=(arr,w)=>{const e=addDays(w,6);return arr.filter(d=>d>=w&&d<=e).length};
   const all=[...dates,...vbD,...jD,...wD,...readyD,...Object.keys(prot)].sort(),weeks=[];
@@ -2360,7 +2361,7 @@ function bodyForm(){const p=profile;return `<div class="card warn"><span class="
 let nsub='rec',ntm=null,pperf='courbes';
 const momentNow=()=>{const hr=new Date().getHours();return hr<10?'Petit-déj':hr<14?'Midi':hr<18?'Collation':'Soir'};
 // Protéines du jour : ajouts rapides + produits scannés ou repas notés
-const dayProt=d=>protSum(d)+foodOf(d).reduce((a,x)=>a+(+x.pr||0),0);
+const dayProt=d=>protSum(d)+foodOf(d).reduce((a,x)=>a+(x.q&&!x.fid?0:(+x.pr||0)),0);
 function ringBox(p,col,big,unit,lab,act){return `<button class="nring" ${act?`data-act="${act}"`:''} aria-label="${lab} : ${big} ${unit}">${ring(p,74,7,col,`<b style="font-size:15px">${big}</b>`)}<span>${lab}<small>${unit}</small></span></button>`}
 function todayNutri(nd,g){const t=todayStr(),kc=kcalSum(t),pr=dayProt(t),w=nut.w[t]||0,mt=matchIn(),wg=Math.ceil(nd.water*4)+(mt===0?2:0),mom=ntm||momentNow();
   let h='';
@@ -2368,7 +2369,7 @@ function todayNutri(nd,g){const t=todayStr(),kc=kcalSum(t),pr=dayProt(t),w=nut.w
   h+=`<div class="card"><div class="lvrow" style="justify-content:space-between"><span class="t" style="margin:0">${ic('target')} Ma journée</span><button class="iconbtn" data-act="scan" aria-label="Scanner un produit" style="width:38px;height:38px;border-color:var(--yel);color:var(--yel)">${ic('scan')}</button></div>
    <div class="nrings">${ringBox(kc/nd.kcal,kc>nd.kcal*1.1?'var(--ora)':'var(--yel)',kc.toLocaleString('fr-FR'),'/ '+nd.kcal.toLocaleString('fr-FR')+' kcal','Calories')}
     ${ringBox(pr/nd.P,'var(--acc)',pr,'/ '+nd.P+' g','Protéines','prot')}${ringBox(w/wg,'var(--blu)',fr(w*0.25,2),'/ '+fr(wg*0.25,2)+' L','Eau')}</div>
-   <div class="small muted" style="margin-top:10px">${kc||pr?(kc<nd.kcal?'Il te reste ≈ '+(nd.kcal-kc).toLocaleString('fr-FR')+' kcal'+(pr<nd.P?' et '+(nd.P-pr)+' g de protéines':'')+'.':'Objectif calories atteint ✓'):'Note tes repas en un appui ci-dessous, ou scanne un produit.'}</div></div>`;
+   <div class="small muted" style="margin-top:10px">${kc||pr?(kc<nd.kcal?'Il te reste ≈ '+(nd.kcal-kc).toLocaleString('fr-FR')+' kcal'+(pr<nd.P?' et '+(nd.P-pr)+' g de protéines':'')+'.':'Objectif calories atteint ✓'):'Cherche ce que tu as mangé ci-dessous, ou scanne un produit.'}</div>${foodSearch()}</div>`;
   // Idée de repas pour maintenant, notée en un appui
   const L=MEALS[g][mom]||[];
   h+=`<div class="sect-h"><h3>Idées pour ${mom==='Petit-déj'?'le petit-déj':mom==='Midi'?'midi':mom==='Collation'?'la collation':'ce soir'}</h3></div>
@@ -2449,12 +2450,315 @@ function corpsView(){const g=profile.ngoal||'maintien';let h=photoCard();
   return h}
 // Journal du jour : produits scannés et calories ajoutées à la main
 const foodOf=d=>nut.f[d]||[],kcalSum=d=>foodOf(d).reduce((a,x)=>a+(+x.kc||0),0);
+// Banque d’aliments : valeurs moyennes par portion habituelle (repères des tables Ciqual). Recherche, portions et récents : prog.js (testés)
+const FOODS=`Riz blanc cuit|150|1 assiette|195|4|
+Riz complet cuit|150|1 assiette|185|4|
+Riz basmati cuit|150|1 assiette|180|4|
+Pâtes cuites|200|1 assiette|300|11|spaghetti coquillettes penne
+Pâtes complètes cuites|200|1 assiette|280|12|spaghetti
+Semoule cuite|150|1 assiette|170|6|couscous graine
+Boulgour cuit|150|1 assiette|165|5|
+Quinoa cuit|150|1 assiette|180|7|
+Blé précuit cuit|150|1 assiette|195|7|ebly
+Vermicelles de riz cuits|150|1 assiette|165|2|nouilles
+Gnocchis|200|1 assiette|280|7|
+Polenta cuite|200|1 assiette|140|3|
+Pommes de terre à l’eau|200|2 moyennes|160|4|patate vapeur
+Purée de pommes de terre|200|1 assiette|180|4|patate
+Frites|120|1 cornet moyen|350|4|patate
+Patate douce cuite|200|1 moyenne|170|3|
+Lentilles cuites|200|1 assiette|230|18|
+Pois chiches cuits|150|1 portion|210|12|
+Haricots rouges cuits|150|1 portion|175|13|
+Haricots blancs cuits|150|1 portion|165|10|
+Pois cassés cuits|150|1 portion|180|12|
+Maïs doux|100|1/2 boîte|100|3|
+Flocons d’avoine|50|1 bol|185|7|porridge avoine
+Porridge (avoine + lait)|240|1 bol|240|12|flocons
+Muesli|50|1 bol|185|5|cereales
+Granola|50|1 bol|225|5|cereales
+Céréales (pétales de maïs)|40|1 bol|150|3|corn flakes
+Céréales chocolatées|40|1 bol|160|3|
+Céréales fourrées|40|1 bol|180|3|
+Baguette|60|1/4 de baguette|160|5|pain
+Pain complet|60|2 tranches|145|5|
+Pain de mie|50|2 tranches|135|4|
+Pain de mie complet|50|2 tranches|125|5|
+Pain aux céréales|60|2 tranches|155|5|
+Biscottes|20|2 biscottes|80|2|pain
+Galette de riz|10|1 galette|38|1|
+Wrap (tortilla)|60|1 galette|180|5|tortilla
+Pain à burger|60|1 pain|160|5|bun
+Pain pita|70|1 pain|190|6|
+Tartine beurre confiture|60|1 tartine|185|4|pain
+Tartine pâte à tartiner|55|1 tartine|190|4|nutella pain
+Pain perdu|80|1 tranche|200|6|
+Croissant|60|1 croissant|245|5|viennoiserie
+Pain au chocolat|70|1 pain|295|5|chocolatine viennoiserie
+Brioche|50|2 tranches|180|4|
+Chausson aux pommes|90|1 chausson|300|4|viennoiserie
+Chouquettes|40|4 chouquettes|160|4|
+Blanc de poulet cuit|120|1 filet|198|37|escalope volaille
+Poulet rôti avec peau|150|1 portion|330|38|cuisse volaille
+Cuisse de poulet sans peau|120|1 cuisse|228|31|volaille
+Escalope de dinde cuite|120|1 escalope|168|35|volaille
+Blanc de dinde (tranches)|60|2 tranches|63|13|charcuterie volaille
+Nuggets de poulet|100|6 nuggets|260|15|
+Cordon bleu|100|1 cordon bleu|240|14|
+Steak haché 5 %|100|1 steak|150|26|boeuf viande
+Steak haché 15 %|100|1 steak|240|25|boeuf viande
+Rumsteck grillé|150|1 pièce|240|42|boeuf steak viande
+Rôti de bœuf|100|2 tranches|160|28|viande
+Bœuf bourguignon|300|1 assiette|330|36|plat viande
+Côte de porc grillée|120|1 côte|264|34|viande
+Filet mignon de porc|150|1 portion|218|41|viande
+Rôti de porc|100|2 tranches|180|28|viande
+Escalope de veau cuite|120|1 escalope|180|36|viande
+Blanquette de veau|300|1 assiette|360|36|plat
+Gigot d’agneau|150|1 portion|345|40|viande
+Magret de canard|150|1/2 magret|345|38|viande
+Jambon blanc|80|2 tranches|92|16|charcuterie
+Jambon cru|40|2 tranches|100|11|charcuterie
+Lardons cuits|50|1 poignée|135|8|bacon
+Saucisse de Toulouse|100|1 saucisse|300|16|
+Merguez|100|2 merguez|300|15|saucisse
+Saucisses de Strasbourg|70|2 saucisses|190|8|knacki
+Saucisson sec|30|6 rondelles|123|8|charcuterie
+Chorizo|30|8 rondelles|135|7|charcuterie
+Saumon cuit|120|1 pavé|240|30|poisson
+Saumon fumé|50|2 tranches|90|11|poisson
+Thon au naturel|100|1 boîte égouttée|110|25|poisson conserve
+Thon à l’huile égoutté|100|1 boîte égouttée|190|26|poisson conserve
+Cabillaud cuit|150|1 pavé|135|30|poisson
+Colin cuit|150|1 pavé|143|31|lieu poisson
+Truite cuite|120|1 filet|180|28|poisson
+Dorade cuite|150|1 filet|195|33|poisson
+Sardines à l’huile|90|1 boîte égouttée|198|22|poisson conserve
+Maquereau en conserve|100|1 boîte|200|18|poisson
+Crevettes cuites|100|1 portion|95|20|fruits de mer
+Moules cuites|150|1 portion (chair)|165|26|fruits de mer
+Poisson pané|100|2 pièces|210|13|
+Surimi|60|4 bâtonnets|63|5|poisson
+Œuf|55|1 œuf|80|7|oeuf dur coque
+Œuf au plat|60|1 œuf|100|7|oeuf
+Omelette (2 œufs)|120|2 œufs|190|13|oeufs brouilles
+Blanc d’œuf|33|1 blanc|16|4|oeuf
+Tofu nature|100|1 portion|120|13|vegetarien
+Tempeh|100|1 portion|190|19|vegetarien
+Seitan|100|1 portion|140|25|vegetarien
+Steak végétal|100|1 galette|200|14|vegetarien soja
+Edamame|100|1 bol|125|11|soja
+Lait demi-écrémé|250|1 verre|115|8|
+Lait entier|250|1 verre|163|8|
+Lait écrémé|250|1 verre|85|9|
+Lait chocolaté|250|1 verre|175|8|chocolat
+Boisson soja|250|1 verre|100|8|lait vegetal
+Boisson amande|250|1 verre|38|1|lait vegetal
+Boisson avoine|250|1 verre|113|3|lait vegetal
+Kéfir|250|1 verre|138|8|lait
+Yaourt nature|125|1 pot|63|5|
+Yaourt nature 0 %|125|1 pot|56|6|
+Yaourt aux fruits|125|1 pot|119|4|
+Yaourt à la grecque|125|1 pot|150|5|
+Yaourt à boire|180|1 bouteille|135|5|
+Skyr nature|150|1 pot|95|16|yaourt
+Fromage blanc 3 %|100|1 portion|75|8|
+Fromage blanc 0 %|100|1 portion|45|8|
+Petits-suisses|120|2 pots|132|11|fromage blanc
+Cottage cheese|100|1 portion|100|11|fromage
+Crème dessert chocolat|125|1 pot|163|4|danette
+Riz au lait|125|1 pot|150|4|dessert
+Mousse au chocolat|60|1 pot|138|3|dessert
+Emmental (ou râpé)|30|1 portion|114|9|fromage rape gruyere
+Comté|30|1 portion|123|8|fromage
+Camembert|30|1 portion|81|6|fromage
+Mozzarella|60|1/2 boule|150|11|fromage
+Feta|30|1 portion|78|5|fromage
+Chèvre (bûche)|30|1 portion|90|6|fromage
+Parmesan|15|1 c. à soupe râpé|60|5|fromage
+Fromage fondu (portion)|18|1 portion|40|2|fromage
+Fromage à tartiner|30|1 portion|75|2|fromage
+Raclette (fromage)|200|1 repas|680|46|fromage
+Ricotta|50|2 c. à soupe|75|5|fromage
+Beurre|10|1 noisette|74|0|
+Crème fraîche|30|2 c. à soupe|90|1|
+Crème fraîche légère|30|2 c. à soupe|48|1|
+Brocoli cuit|150|1 portion|53|4|legume
+Haricots verts cuits|150|1 portion|45|3|legume
+Carottes cuites|150|1 portion|45|1|legume
+Crudités (carottes râpées, chou)|100|1 portion|35|1|legume salade
+Courgettes cuites|200|1 portion|40|2|legume
+Épinards cuits|150|1 portion|38|5|legume
+Tomate|120|1 tomate|22|1|legume
+Tomates cerises|100|1 poignée|20|1|legume
+Salade verte|50|1 bol|8|1|legume laitue
+Concombre|150|1/2 concombre|20|1|legume
+Poivron|150|1 poivron|38|2|legume
+Champignons cuits|100|1 portion|25|2|legume
+Petits pois cuits|150|1 portion|120|8|legume
+Chou-fleur cuit|150|1 portion|38|3|legume
+Aubergine cuite|150|1 portion|45|1|legume
+Asperges cuites|150|1 portion|38|4|legume
+Poireaux cuits|150|1 portion|38|2|legume
+Choux de Bruxelles cuits|150|1 portion|60|5|legume
+Betterave cuite|100|1 portion|45|2|legume
+Endive|100|1 endive|15|1|legume
+Ratatouille|200|1 portion|120|2|legume
+Poêlée de légumes|200|1 portion|120|4|legume
+Soupe de légumes|300|1 bol|105|3|potage veloute
+Avocat|80|1/2 avocat|128|2|
+Olives|30|1 poignée|45|0|
+Banane|120|1 banane|108|1|fruit
+Pomme|150|1 pomme|80|0|fruit
+Poire|150|1 poire|83|1|fruit
+Orange|150|1 orange|68|1|fruit
+Clémentines|120|2 clémentines|54|1|fruit mandarine
+Kiwi|80|1 kiwi|44|1|fruit
+Fraises|150|1 bol|45|1|fruit
+Framboises|125|1 barquette|56|2|fruit
+Myrtilles|125|1 barquette|69|1|fruit
+Raisin|150|1 grappe|105|1|fruit
+Ananas|150|1 portion|75|1|fruit
+Mangue|150|1/2 mangue|98|1|fruit
+Pêche|150|1 pêche|60|1|fruit nectarine
+Abricots|120|3 abricots|54|1|fruit
+Cerises|150|1 bol|90|2|fruit
+Melon|200|1/4 de melon|70|2|fruit
+Pastèque|300|1 tranche|90|2|fruit
+Compote sans sucre ajouté|100|1 pot ou gourde|60|0|fruit
+Compote sucrée|100|1 pot|85|0|fruit
+Fruits au sirop|150|1 portion|105|1|fruit
+Dattes|25|3 dattes|70|1|fruit sec
+Raisins secs|30|1 poignée|90|1|fruit sec
+Abricots secs|30|4 abricots|72|1|fruit sec
+Pruneaux|30|4 pruneaux|72|1|fruit sec
+Jus d’orange|200|1 verre|90|1|boisson
+Smoothie|250|1 bouteille|138|2|boisson fruit
+Amandes|30|1 poignée|180|6|oleagineux
+Noix|30|1 poignée|205|5|oleagineux
+Noix de cajou|30|1 poignée|177|5|oleagineux
+Cacahuètes grillées|30|1 poignée|180|8|arachide oleagineux
+Noisettes|30|1 poignée|192|4|oleagineux
+Pistaches|30|1 poignée|180|6|oleagineux
+Mélange fruits secs et noix|40|1 poignée|192|5|
+Beurre de cacahuète|20|1 c. à soupe|120|5|arachide
+Purée d’amande|20|1 c. à soupe|126|4|
+Graines de chia|15|1 c. à soupe|74|3|
+Graines de courge|15|1 c. à soupe|86|5|
+Huile d’olive|10|1 c. à soupe|90|0|
+Huile (colza, tournesol)|10|1 c. à soupe|90|0|
+Vinaigrette|15|1 c. à soupe|68|0|sauce
+Mayonnaise|15|1 c. à soupe|105|0|sauce
+Ketchup|15|1 c. à soupe|17|0|sauce
+Moutarde|10|1 c. à café|15|1|sauce
+Pesto|30|2 c. à soupe|135|2|sauce
+Sauce tomate|100|1 portion|50|2|
+Sauce bolognaise|150|1 portion|150|11|
+Houmous|50|2 c. à soupe|140|4|
+Guacamole|50|2 c. à soupe|75|1|
+Lait de coco|100|1 portion|180|2|
+Chocolat noir|20|2 carrés|114|2|
+Chocolat au lait|20|2 carrés|108|1|
+Pâte à tartiner chocolat|20|1 c. à soupe|108|1|nutella
+Confiture|20|1 c. à soupe|50|0|
+Miel|20|1 c. à soupe|64|0|
+Sucre|5|1 morceau|20|0|
+Biscuits secs|32|4 biscuits|141|2|petit beurre gateau
+Cookies|40|2 cookies|196|2|gateau biscuit
+Biscuits fourrés chocolat|30|2 biscuits|144|2|gateau
+Madeleine|25|1 madeleine|113|2|gateau
+Pain d’épices|30|1 tranche|99|1|
+Gâteau au chocolat|80|1 part|336|5|
+Brownie|60|1 brownie|270|3|gateau
+Muffin|80|1 muffin|320|5|gateau
+Donut|60|1 donut|252|3|beignet
+Tarte aux pommes|120|1 part|312|4|
+Éclair au chocolat|90|1 éclair|234|5|patisserie
+Crêpe nature|60|1 crêpe|132|4|
+Gaufre|70|1 gaufre|245|5|
+Pancakes|80|2 pancakes|184|5|
+Glace|100|2 boules|200|4|
+Barre de céréales|25|1 barre|100|2|
+Barre protéinée|60|1 barre|210|20|proteine
+Barre chocolatée caramel|50|1 barre|240|3|
+Bonbons|30|1 poignée|102|2|
+Pâtes de fruits|30|2 pâtes|90|0|
+Gel énergétique|32|1 gel|90|0|sport
+Chips|30|1 petit paquet|162|2|
+Tortilla chips|30|1 poignée|150|2|
+Crackers salés|30|1 poignée|141|2|biscuit apero
+Bretzels|30|1 poignée|114|3|
+Pop-corn|30|1 bol|140|3|
+Whey (1 dose)|30|1 dose|114|23|proteine shake
+Caséine (1 dose)|30|1 dose|110|24|proteine shake
+Gainer (1 dose)|100|1 dose|380|20|proteine shake
+Soda|330|1 canette|139|0|coca boisson
+Soda zéro|330|1 canette|1|0|coca light boisson
+Jus de pomme|200|1 verre|90|0|boisson
+Boisson isotonique|500|1 bouteille|125|0|sport boisson
+Café ou thé|150|1 tasse|2|0|infusion
+Café au lait|200|1 tasse|50|3|
+Cappuccino|200|1 tasse|80|4|cafe
+Chocolat chaud|250|1 bol|188|8|
+Bière|250|1 demi|108|1|alcool
+Vin|125|1 verre|106|0|alcool
+Pizza margherita|175|1/2 pizza|420|18|
+Pizza 4 fromages|175|1/2 pizza|473|21|
+Pizza jambon champignons|175|1/2 pizza|403|19|reine
+Cheeseburger|120|1 burger|300|15|hamburger fast food
+Burger double|220|1 burger|550|26|hamburger fast food
+Kebab (sandwich complet)|350|1 kebab|800|35|fast food
+Tacos français|400|1 tacos (M)|950|40|fast food
+Hot-dog|120|1 hot-dog|312|11|
+Sandwich jambon beurre|175|1 sandwich|460|19|
+Sandwich poulet crudités|250|1 sandwich|450|25|
+Wrap au poulet|200|1 wrap|440|22|
+Croque-monsieur|150|1 croque|390|23|
+Galette complète (sarrasin)|250|1 galette|450|27|crepe jambon oeuf fromage
+Quiche lorraine|150|1 part|405|15|
+Lasagnes|300|1 part|420|24|
+Hachis parmentier|300|1 part|390|21|
+Gratin dauphinois|200|1 portion|260|7|
+Tartiflette|350|1 assiette|700|28|
+Couscous (plat complet)|400|1 assiette|600|36|
+Paella|350|1 assiette|525|30|
+Chili con carne|300|1 assiette|330|24|
+Riz cantonais|300|1 assiette|480|15|
+Nouilles sautées|300|1 assiette|450|15|
+Pâtes carbonara|350|1 assiette|630|28|
+Pâtes bolognaise|350|1 assiette|490|25|
+Raviolis en boîte|300|1/2 boîte|255|9|
+Salade de pâtes|200|1 portion|320|10|
+Taboulé|150|1 portion|240|5|
+Salade César|300|1 saladier|390|27|
+Sushis / makis|150|6 pièces|230|9|japonais
+Poke bowl saumon|400|1 bol|560|30|`.split('\n').map(l=>{const [n,g,u,kc,pr,k]=l.split('|');return{id:Prog.fnorm(n).replace(/ /g,'-'),n,g:+g,u,kc:+kc,pr:+pr,k}}),FOODID=Object.fromEntries(FOODS.map(f=>[f.id,f]));
+const FDEF=['oeuf','banane','blanc-de-poulet-cuit','riz-blanc-cuit','pates-cuites','skyr-nature'];
+let fpk=null,fpm=1;
+const fUnit=f=>/verre|canette|bouteille|tasse|demi$/.test(f.u)||/^(Soupe|Chocolat chaud)/.test(f.n)?'ml':'g';
+const foodSearch=()=>`<div class="search" style="margin-top:14px">${ic('search')}<input id="fq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Un aliment ou des kcal" aria-label="Chercher un aliment ou taper des kcal"></div><div id="fres" aria-live="polite">${foodRes('')}</div>`;
+function foodRes(q){q=String(q||'').trim();
+  if(!q){const r=Prog.foodRecent(nut.f).filter(id=>FOODID[id]),l=(r.length?r:FDEF).map(id=>FOODID[id]).filter(Boolean);
+    return `<div class="small muted" style="margin-top:12px">${r.length?'Récents : un appui ajoute la même quantité':'Souvent notés'}</div><div class="chips" style="margin:8px 0 0;padding:0;flex-wrap:wrap;overflow:visible">${l.map(f=>`<button class="chip" data-act="${r.length?'frec':'fpick'}" data-id="${f.id}">${esc(f.n)}</button>`).join('')}</div>`}
+  if(/^\d+$/.test(q))return `<div style="margin-top:8px"><button class="jrow frow" data-act="fkc" data-v="${q}"><span><b>Ajouter ${q} kcal à la main</b><small>Pour un plat que tu ne trouves pas</small></span>${ic('plus')}</button></div>`;
+  const l=Prog.foodFind(q,FOODS);
+  return l.length?`<div style="margin-top:8px">${l.map(f=>`<button class="jrow frow" data-act="fpick" data-id="${f.id}"><span><b>${esc(f.n)}</b><small>${esc(f.u)} · ${f.kc} kcal · ${f.pr} g de prot.</small></span>${ic('plus')}</button>`).join('')}</div>`:`<div class="small muted" style="margin-top:12px">Pas trouvé. Tape ses kcal (ex. 250) ou scanne le produit.</div>`}
+function fpV(){const f=FOODID[fpk];if(!f)return'';const i=$('#fpg'),g=i?num(i.value):null,p=Prog.foodPortion(f,g?{g}:{m:fpm});return p?`<b>${p.kc} kcal</b> · ${p.pr} g de protéines <span class="muted small">(${p.q} ${fUnit(f)})</span>`:'<span class="muted">Choisis une quantité</span>'}
+function foodSheet(id){const f=FOODID[id];if(!f)return;fpk=id;fpm=1;const un=fUnit(f);
+  openSheet(esc(f.n),`<div class="small muted">1 portion = ${esc(f.u)} (${f.g} ${un})</div>
+   <div class="opts" style="margin-top:14px">${[[.5,'½'],[1,'1'],[1.5,'1½'],[2,'2']].map(([m,l])=>`<button class="${m===1?'on':''}" data-act="fpm" data-v="${m}" aria-pressed="${m===1}">${l}<small>portion${m>1?'s':''}</small></button>`).join('')}</div>
+   <div class="row" style="margin-top:12px;align-items:center"><input id="fpg" inputmode="numeric" placeholder="ou quantité en ${un}" aria-label="Quantité en ${un}"><span class="muted small" style="flex:none">${un}</span></div>
+   <div id="fpv" class="fpv">${fpV()}</div>
+   <button class="btn acc block" data-act="fadd" style="margin-top:14px">${ic('plus')} Ajouter à ma journée</button>`)}
+function foodLog(f,p){const t0=todayStr(),nd=needs(),before=dayProt(t0),e={id:uid(),fid:f.id,n:f.n,kc:p.kc,pr:p.pr,q:p.q};
+  nut.f[t0]=foodOf(t0).concat(e);saveNut();nseg='auj';if(tab!=='nutri')go('nutri');else render();
+  const hit=nd&&before<nd.P&&dayProt(t0)>=nd.P;
+  undoBar(`${f.n} : +${p.kc} kcal${p.pr?' · +'+p.pr+' g de prot.':''}${hit?' · objectif protéines ✓':''}`,()=>{nut.f[t0]=foodOf(t0).filter(x=>x.id!==e.id);if(!nut.f[t0].length)delete nut.f[t0];saveNut();render()})}
 function foodCard(nd){const t=todayStr(),l=foodOf(t),kc=kcalSum(t),pr=l.reduce((a,x)=>a+(+x.pr||0),0);
   return `<div class="card"><div class="lvrow" style="justify-content:space-between"><div><span class="t" style="margin:0">${ic('flame')} Calories aujourd’hui</span><div style="font-size:28px;font-weight:800;margin-top:4px">${kc.toLocaleString('fr-FR')}<span class="muted" style="font-size:15px;font-weight:650"> / ${nd.kcal.toLocaleString('fr-FR')} kcal</span></div></div><button class="btn sm" data-act="scan">${ic('scan')} Scanner</button></div>
    <div class="pbar"><i style="width:${Math.min(100,Math.round(kc/nd.kcal*100))}%;background:${kc>nd.kcal*1.1?'var(--ora)':'var(--yel)'}"></i></div>
-   ${l.length?`<div style="margin-top:12px">${l.map(x=>`<div class="jrow"><span>${esc(x.n)}${x.q?` <span class="muted">· ${x.q} g</span>`:''}</span><b>${x.kc} kcal</b>${x.pr?`<span class="muted small" style="flex:none">${x.pr} g prot.</span>`:''}<button class="xbtn" data-act="jdel" data-id="${x.id}" aria-label="Retirer">${ic('x')}</button></div>`).join('')}</div>`:`<div class="small muted" style="margin-top:10px">Scanne ce que tu manges : calories et protéines s’ajoutent ici automatiquement.${pr?'':''}</div>`}
-   <div class="row" style="margin-top:12px"><input id="jkc" inputmode="numeric" placeholder="Ajouter des kcal à la main" aria-label="Calories à ajouter"><button class="btn sm" data-act="jadd" style="flex:none">${ic('plus')}</button></div>
-   <div class="small muted" style="margin-top:8px">${kc?(kc<nd.kcal?`Il te reste ≈ ${(nd.kcal-kc).toLocaleString('fr-FR')} kcal pour la journée.`:kc>nd.kcal*1.1?'Tu as dépassé ton objectif du jour.':'Objectif du jour atteint ✓'):'Repère : les repas maison non scannés ne sont pas comptés, ajoute-les à la main si tu veux.'}</div></div>`}
+   ${l.length?`<div style="margin-top:12px">${l.map(x=>`<div class="jrow"><span>${esc(x.n)}${x.q?` <span class="muted">· ${x.q} g</span>`:''}</span><b>${x.kc} kcal</b>${x.pr?`<span class="muted small" style="flex:none">${x.pr} g prot.</span>`:''}<button class="xbtn" data-act="jdel" data-id="${x.id}" aria-label="Retirer">${ic('x')}</button></div>`).join('')}</div>`:`<div class="small muted" style="margin-top:10px">Cherche un aliment en haut de l’écran ou scanne un produit : il s’ajoute ici.${pr?'':''}</div>`}
+   <div class="small muted" style="margin-top:8px">${kc?(kc<nd.kcal?`Il te reste ≈ ${(nd.kcal-kc).toLocaleString('fr-FR')} kcal pour la journée.`:kc>nd.kcal*1.1?'Tu as dépassé ton objectif du jour.':'Objectif du jour atteint ✓'):'Note ce que tu manges avec la recherche en haut de l’écran.'}</div></div>`}
 // Hydratation : verres de 25 cl, objectif plus haut les jours de match
 function waterCard(nd){const t=todayStr(),n=nut.w[t]||0,mt=matchIn()===0,goal=Math.ceil(nd.water*4)+(mt?2:0);
   return `<div class="card"><div class="lvrow" style="justify-content:space-between"><div><span class="t" style="margin:0;color:var(--blu)">${ic('drop')} Eau aujourd’hui</span><div style="font-size:28px;font-weight:800;margin-top:4px">${fr(n*0.25,2)} L<span class="muted" style="font-size:15px;font-weight:650"> / ${fr(goal*0.25,2)} L</span></div></div>
@@ -2810,7 +3114,7 @@ function readySheet(){const o=ready[todayStr()]||{};draft={s:o.s??2,c:o.c??2,e:o
   <div class="field"><span>Ton énergie</span>${optsHtml('e',[[0,'🪫','À plat'],[1,'🔋','Normale'],[2,'⚡','À bloc']],draft.e)}</div>
   <details class="avmore" style="margin:-4px 0 14px"${draft.p<2?' open':''}><summary><span class="small">Une douleur (genou, cheville, épaule) ?</span>${ic('chev')}</summary>${optsHtml('p',[[0,'Oui'],[1,'Légère'],[2,'Non']],draft.p)}</details>
   <button class="btn acc block" data-act="rsave">${ic('check')} Valider</button><button class="btn block" data-act="closesheet" style="margin-top:10px">Passer</button>`)}
-function protBody(){const nd=needs(),cur=protSum(todayStr()),P=nd?nd.P:0;
+function protBody(){const nd=needs(),cur=dayProt(todayStr()),P=nd?nd.P:0;
   return `<div style="display:flex;justify-content:center;margin:16px 0 6px">${ring(P?cur/P:0,128,10,'var(--acc)',`<b>${cur} g</b><small>${P?'sur '+P+' g':'aujourd’hui'}</small>`)}</div>
   <div class="small muted center" style="margin-bottom:10px">${P&&cur>=P?'Objectif atteint ✓':'Touche ce que tu viens de manger'}</div>
   <div class="pgrid">${PROTF.map(([n,gr])=>`<button data-act="padd" data-v="${gr}"><b>+${gr} g</b><small>${esc(n)}</small></button>`).join('')}</div>
@@ -3323,13 +3627,18 @@ document.addEventListener('click',ev=>{
   case 'scgo':{scanStop();scanBusy=true;scanLookup($('#scode').value);break}
   case 'scre':{scanStop();const p=scans[+d.v];if(p){scans=[p].concat(scans.filter(x=>x!==p));LS.set('gym_scans',scans);productSheet(p)}break}
   case 'scq':t.parentNode.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===t));$('#scqty').value=d.v;scanQtySet(d.v);break;
-  case 'scadd':{const c=prodCalc(scanCur,scanQty),g=Math.round(c.pr||0),kc=Math.round(c.kc||0);if(!g&&!kc)break;const t0=todayStr(),nd=needs(),before=protSum(t0);
+  case 'scadd':{const c=prodCalc(scanCur,scanQty),g=Math.round(c.pr||0),kc=Math.round(c.kc||0);if(!g&&!kc)break;const t0=todayStr(),nd=needs(),before=dayProt(t0);
     if(g){prot[t0]=prot[t0]||[];prot[t0].push(g);LS.set('gym_prot',prot)}
     nut.f[t0]=foodOf(t0).concat({id:uid(),n:scanCur.n,kc,pr:g,q:scanQty});saveNut();
     closeSheet();nseg='auj';if(tab!=='nutri')go('nutri');else render();toast(nd&&g&&before<nd.P&&before+g>=nd.P?'Objectif protéines atteint ✓ +20 XP':'+'+kc+' kcal'+(g?' · +'+g+' g de protéines':''),2600);break}
   case 'jdel':{const t0=todayStr(),x=foodOf(t0).find(y=>y.id===d.id);if(!x)break;nut.f[t0]=foodOf(t0).filter(y=>y.id!==d.id);if(!nut.f[t0].length)delete nut.f[t0];
-    if(x.pr&&prot[t0]){const j=prot[t0].lastIndexOf(x.pr);if(j>=0)prot[t0].splice(j,1);if(!prot[t0].length)delete prot[t0];LS.set('gym_prot',prot)}saveNut();render();
-    undoBar('Retiré du journal',()=>{nut.f[t0]=foodOf(t0).concat(x);saveNut();if(x.pr){prot[t0]=(prot[t0]||[]).concat(x.pr);LS.set('gym_prot',prot)}});break}
+    if(x.pr&&x.q&&!x.fid&&prot[t0]){const j=prot[t0].lastIndexOf(x.pr);if(j>=0)prot[t0].splice(j,1);if(!prot[t0].length)delete prot[t0];LS.set('gym_prot',prot)}saveNut();render();
+    undoBar('Retiré du journal',()=>{nut.f[t0]=foodOf(t0).concat(x);saveNut();if(x.pr&&x.q&&!x.fid){prot[t0]=(prot[t0]||[]).concat(x.pr);LS.set('gym_prot',prot)}render()});break}
+  case 'fpick':foodSheet(d.id);break;
+  case 'fpm':{fpm=+d.v;const i=$('#fpg');if(i)i.value='';document.querySelectorAll('[data-act=fpm]').forEach(b=>{const on=+b.dataset.v===fpm;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#fpv').innerHTML=fpV();break}
+  case 'fadd':{const f=FOODID[fpk],g=num($('#fpg').value),p=f&&Prog.foodPortion(f,g?{g}:{m:fpm});if(!p||p.q>3000){toast('Choisis une quantité');break}closeSheet();foodLog(f,p);break}
+  case 'frec':{const f=FOODID[d.id];if(!f)break;const last=Object.keys(nut.f).sort().reverse().flatMap(k=>[...nut.f[k]].reverse()).find(x=>x.fid===f.id);foodLog(f,Prog.foodPortion(f,last&&last.q?{g:last.q}:{m:1}));break}
+  case 'fkc':{const v=Math.round(+d.v);if(!(v>0&&v<=5000)){toast('Entre un nombre de kcal entre 1 et 5000');break}const t0=todayStr(),e={id:uid(),n:'Ajout manuel',kc:v,pr:0};nut.f[t0]=foodOf(t0).concat(e);saveNut();render();undoBar('+'+v+' kcal',()=>{nut.f[t0]=foodOf(t0).filter(x=>x.id!==e.id);if(!nut.f[t0].length)delete nut.f[t0];saveNut();render()});break}
   case 'jadd':{const v=Math.round(num($('#jkc').value)||0);if(v<=0||v>5000){toast('Entre un nombre de kcal');break}const t0=todayStr();nut.f[t0]=foodOf(t0).concat({id:uid(),n:'Ajout manuel',kc:v,pr:0});saveNut();render();toast('+'+v+' kcal');break}
   case 'wat':{const t0=todayStr(),v=Math.max(0,Math.min(30,(nut.w[t0]||0)+(+d.v)));if(v)nut.w[t0]=v;else delete nut.w[t0];saveNut();render();if(+d.v>0)toast('+25 cl 💧');break}
   case 'acct':acctSheet(d.v);break;
@@ -3410,8 +3719,8 @@ document.addEventListener('click',ev=>{
   case 'nodl':profile.nodl=monday(todayStr());if(profile.dlWk===profile.nodl){profile.dlWk=profile.dlPrev||null;delete profile.dlWhy}saveProfile();openEx.clear();autoKey='';render();toast('Semaine normale');break;
   case 'stp':{const v=Math.max(0,(draft.st[d.k]||0)+(+d.v));draft.st[d.k]=v;$('#st-'+d.k).textContent=v;break}
   case 'prot':protSheet();break;
-  case 'padd':case 'pundo':{const t0=todayStr(),nd=needs(),before=protSum(t0);prot[t0]=prot[t0]||[];if(a==='padd')prot[t0].push(+d.v);else prot[t0].pop();if(!prot[t0].length)delete prot[t0];LS.set('gym_prot',prot);
-    if(!d.keep)render();const pb=$('#protbody');if(pb)pb.innerHTML=protBody();const af=protSum(t0);if(nd&&before<nd.P&&af>=nd.P)toast('Objectif protéines atteint ✓ +20 XP');else if(a==='padd')toast('+'+d.v+' g');break}
+  case 'padd':case 'pundo':{const t0=todayStr(),nd=needs(),before=dayProt(t0);prot[t0]=prot[t0]||[];if(a==='padd')prot[t0].push(+d.v);else prot[t0].pop();if(!prot[t0].length)delete prot[t0];LS.set('gym_prot',prot);
+    if(!d.keep)render();const pb=$('#protbody');if(pb)pb.innerHTML=protBody();const af=dayProt(t0);if(nd&&before<nd.P&&af>=nd.P)toast('Objectif protéines atteint ✓ +20 XP');else if(a==='padd')toast('+'+d.v+' g');break}
   case 'shopck':shop[d.v]=!shop[d.v];if(!shop[d.v])delete shop[d.v];LS.set('gym_shop',shop);render();break;
   case 'shopclear':{const g=profile.ngoal||'maintien';Object.keys(shop).forEach(x=>{if(x.startsWith(g+'|'))delete shop[x]});LS.set('gym_shop',shop);render();break}
   case 'shopshare':{const g=profile.ngoal||'maintien',txt='Courses ('+NGOALS[g].n+')\n'+SHOP[g].map(([c,items])=>{const l=items.filter(it=>!shop[g+'|'+it]);return l.length?'\n'+c+'\n'+l.map(x=>'• '+x).join('\n'):''}).join('\n');
@@ -3511,6 +3820,8 @@ document.addEventListener('input',ev=>{
   else if(d.note){getEntry(d.note).note=t.value;saveLogs()}
   else if(d.pf){const v=t.value;profile[d.pf]=['taille','poids','reach','net','age'].includes(d.pf)?(num(v)??''):v;saveProfile()}
   else if(t.id==='scqty'){scanQtySet(t.value);document.querySelectorAll('[data-act=scq]').forEach(b=>b.classList.toggle('on',+b.dataset.v===scanQty))}
+  else if(t.id==='fq'){const r=$('#fres');if(r)r.innerHTML=foodRes(t.value)}
+  else if(t.id==='fpg'){const v=$('#fpv');if(v)v.innerHTML=fpV();document.querySelectorAll('[data-act=fpm]').forEach(b=>b.classList.toggle('on',!t.value&&+b.dataset.v===fpm))}
   else if(t.id==='edq'){edQ=t.value;$('#edcand').innerHTML=editCand(candFor())}
   else if(t.id==='libq'){libQ=t.value;$('#libl').innerHTML=libList();document.querySelectorAll('.chip[data-act=grp]').forEach(c=>c.classList.toggle('on',!libQ&&c.dataset.v===grp))}
   else if(t.id==='vjr')vjSeek(+t.value/1000);

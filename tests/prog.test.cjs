@@ -198,3 +198,47 @@ test('les mesures de plus de 4 semaines sont ignorées',()=>{
   const r=Prog.bodyRead({today:'2026-12-28',w:[P('2026-10-01',90),P('2026-12-01',75),P('2026-12-28',75.3)],wa:[C('2026-10-01',95),C('2026-12-01',84),C('2026-12-28',82)]});
   assert.equal(r.kind,'recompo');
 });
+
+// Banque d'aliments : recherche, portions, récents
+const BANK=[
+  {id:'riz',n:'Riz blanc cuit',g:150,u:'1 assiette',kc:195,pr:4},
+  {id:'rizc',n:'Riz complet cuit',g:150,u:'1 assiette',kc:185,pr:4},
+  {id:'galriz',n:'Galette de riz',g:10,u:'1 galette',kc:38,pr:1},
+  {id:'poulet',n:'Blanc de poulet cuit',g:120,u:'1 filet',kc:198,pr:37},
+  {id:'oeuf',n:'Œuf',g:55,u:'1 œuf',kc:80,pr:7},
+  {id:'pate',n:'Pâtes cuites',g:200,u:'1 assiette',kc:300,pr:11},
+  {id:'skyr',n:'Skyr nature',g:150,u:'1 pot',kc:95,pr:16,k:'yaourt'}
+];
+const ids=l=>l.map(f=>f.id);
+test('recherche : sans accents ni majuscules, œ = oe',()=>{
+  assert.deepEqual(ids(Prog.foodFind('PATES',BANK)),['pate']);
+  assert.deepEqual(ids(Prog.foodFind('oeuf',BANK)),['oeuf']);
+});
+test('recherche : le nom qui commence par le mot passe en premier',()=>{
+  assert.deepEqual(ids(Prog.foodFind('riz',BANK)),['riz','rizc','galriz']);
+});
+test('recherche : plusieurs mots doivent tous correspondre, début de mot',()=>{
+  assert.deepEqual(ids(Prog.foodFind('riz comp',BANK)),['rizc']);
+  assert.deepEqual(ids(Prog.foodFind('oulet',BANK)),[]);
+});
+test('recherche : mots-clés cachés, vide = rien, limite du nombre',()=>{
+  assert.deepEqual(ids(Prog.foodFind('yaourt',BANK)),['skyr']);
+  assert.deepEqual(Prog.foodFind('  ',BANK),[]);
+  assert.equal(Prog.foodFind('r',BANK,2).length,2);
+});
+test('portions : ½, 1, 2 portions avec arrondis',()=>{
+  assert.deepEqual(Prog.foodPortion(BANK[0],{m:1}),{kc:195,pr:4,q:150});
+  assert.deepEqual(Prog.foodPortion(BANK[0],{m:.5}),{kc:98,pr:2,q:75});
+  assert.deepEqual(Prog.foodPortion(BANK[3],{m:2}),{kc:396,pr:74,q:240});
+});
+test('portions : en grammes',()=>{
+  assert.deepEqual(Prog.foodPortion(BANK[3],{g:200}),{kc:330,pr:62,q:200});
+  assert.deepEqual(Prog.foodPortion(BANK[4],{g:0}),null);
+});
+test('récents : 6 derniers aliments différents, du plus récent au plus ancien',()=>{
+  const f={'2026-12-05':[{fid:'riz'},{fid:'poulet'}],'2026-12-06':[{fid:'oeuf'},{n:'Ajout manuel',kc:200},{fid:'riz'}],'2026-12-07':[{fid:'skyr'}]};
+  assert.deepEqual(Prog.foodRecent(f),['skyr','riz','oeuf','poulet']);
+  const big={'2026-12-07':['a','b','c','d','e','f','g','h'].map(x=>({fid:x}))};
+  assert.deepEqual(Prog.foodRecent(big),['h','g','f','e','d','c']);
+  assert.deepEqual(Prog.foodRecent({}),[]);
+});
