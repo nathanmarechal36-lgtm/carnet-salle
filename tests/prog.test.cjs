@@ -307,7 +307,16 @@ test('budget : remplace les repas chers jusqu’à passer sous le budget, sans b
   const r0=Prog.weekFit({...base,budget:null}),r=Prog.weekFit({...base,budget:r0.cost-8});
   assert.equal(r.ok,true);assert.ok(r.cost<=r0.cost-8,r.cost+' / '+r0.cost);
   r.days.forEach((d,i)=>assert.ok(d.pr>=Math.min(140,r0.days[i].pr),'jour '+i));
-  r.days.forEach((d,i)=>{if(i)MO.forEach(m=>assert.notEqual(d.m[m],r.days[i-1].m[m]))});
+});
+const plat3=days=>days.some((d,i)=>i>=2&&['Midi','Soir'].some(k=>d.m[k]===days[i-1].m[k]&&d.m[k]===days[i-2].m[k]));
+test('budget : un plat peut revenir 2 jours de suite (cuisiné pour 2 jours), jamais 3, et midi ≠ soir',()=>{
+  const r=Prog.weekFit({...base,budget:1});
+  assert.equal(plat3(r.days),false);r.days.forEach(d=>assert.notEqual(d.m.Midi,d.m.Soir));
+});
+test('budget : les répétitions permettent de descendre plus bas qu’avec la variété stricte',()=>{
+  const r=Prog.weekFit({...base,budget:1}),strict=Prog.weekFit({...base,budget:1,strict:true});
+  assert.ok(r.cost<strict.cost,r.cost+' / '+strict.cost);
+  strict.days.forEach((d,i)=>{if(i)MO.forEach(m=>assert.notEqual(d.m[m],strict.days[i-1].m[m]))});
 });
 test('budget : un repas choisi à la main n’est jamais remplacé',()=>{
   const r=Prog.weekFit({...base,budget:1,sw:{'0-Midi':'X'},lock:['0-Midi']});
