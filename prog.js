@@ -98,6 +98,17 @@
       return [{id:p+'-1',name:'Full body',sub:'Jambes · Haut · Prévention',rt:U[0].rt,warm:L.warm,ex:l.filter((x,i)=>x&&l.indexOf(x)===i)}]}
     if(n===4)return [{id:p+'-4a',name:'Bas A',sub:L.sub,legs:true,warm:L.warm,ex:half(0)},U[0],{id:p+'-4b',name:'Bas B',sub:L.sub,legs:true,warm:L.warm,ex:half(1)},U[1]];
     return ss}
-  const Prog={nextLoad,splitSessions,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
+  // Mini-jeu « Le coup décisif » : points d'un tir selon la distance au centre de la zone (c : centre, h : demi-largeur)
+  function gameShot(pos,{c,h}){const d=Math.abs(pos-c);return d<=h*.4+1e-9?100:d<=h+1e-9?60:0}
+  const gameTotal=l=>l.reduce((a,x)=>a+x,0);
+  // Score du rival au mini-jeu : selon son niveau (0 à 100), avec un écart fixe propre à la semaine
+  function rivalGame(ovr,wk){let hs=0;for(const ch of String(wk))hs=(hs*31+ch.charCodeAt(0))%9973;
+    return Math.max(0,Math.min(500,Math.round((150+ovr*3+(hs%9-4)*10)/10)*10))}
+  // Essais de la semaine : un par jour d'entraînement, moins les parties jouées ; meilleur score retenu
+  function gameWeek({days,plays,from,to}){const inW=d=>d>=from&&d<=to,nd=new Set(days.filter(inW)).size,pw=plays.filter(p=>inW(p.d));
+    return{left:Math.max(0,nd-pw.length),best:pw.reduce((a,p)=>Math.max(a,p.s),0),played:pw.length}}
+  const gameRound=(u,v)=>u>v?1:u<v?-1:0;
+  const gameSpeed=i=>Math.min(1.4,Math.round(.6*Math.pow(1.18,i)*1000)/1000);
+  const Prog={nextLoad,gameShot,gameTotal,gameSpeed,rivalGame,gameWeek,gameRound,splitSessions,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);

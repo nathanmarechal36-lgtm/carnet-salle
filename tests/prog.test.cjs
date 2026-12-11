@@ -417,3 +417,33 @@ test('découpage : nombre hors 1 à 4, programme sans séance jambes : rien ne c
   assert.deepEqual(Prog.splitSessions(SES,0),SES);assert.deepEqual(Prog.splitSessions(SES,5),SES);
   const ppl=SES.map(s=>({...s,legs:false}));assert.deepEqual(Prog.splitSessions(ppl,2),ppl);
 });
+
+// ===== v50 : mini-jeu « Le coup décisif » (zones validées : points par tir, accélération, score du rival, essais et manche)
+test('points par tir : parfait 100 près du centre, bon 60 dans la zone, raté 0 dehors ; total sur 5 tirs',()=>{
+  const z={c:.5,h:.1};
+  assert.equal(Prog.gameShot(.52,z),100);assert.equal(Prog.gameShot(.46,z),100);
+  assert.equal(Prog.gameShot(.58,z),60);assert.equal(Prog.gameShot(.4,z),60);
+  assert.equal(Prog.gameShot(.65,z),0);assert.equal(Prog.gameShot(.2,z),0);
+  assert.equal(Prog.gameTotal([100,60,0,100,100]),360);
+});
+test('accélération : la vitesse (allers-retours par seconde) monte à chaque tir, plafonnée à 1,4',()=>{
+  assert.equal(Prog.gameSpeed(0),.6);
+  const v=[0,1,2,3,4].map(Prog.gameSpeed);for(let i=1;i<5;i++)assert.ok(v[i]>v[i-1]);
+  assert.ok(v[4]<=1.4);assert.equal(Prog.gameSpeed(20),1.4);
+});
+test('score du rival : fixe pour une semaine, plus haut si son niveau est plus haut, entre 0 et 500 par pas de 10',()=>{
+  const wk='2026-12-07',a=Prog.rivalGame(50,wk);
+  assert.equal(Prog.rivalGame(50,wk),a);assert.ok(a>=260&&a<=340);assert.equal(a%10,0);
+  assert.ok(Prog.rivalGame(80,wk)>Prog.rivalGame(30,wk));
+  assert.ok(Prog.rivalGame(200,wk)<=500);assert.ok(Prog.rivalGame(0,wk)>=0);
+});
+test('essais : un par jour d’entraînement de la semaine, moins les parties jouées ; meilleur score retenu',()=>{
+  const g=Prog.gameWeek({days:['2026-12-07','2026-12-09','2026-12-09'],plays:[{d:'2026-12-07',s:200},{d:'2026-12-08',s:340},{d:'2026-11-30',s:480}],from:'2026-12-07',to:'2026-12-13'});
+  assert.equal(g.left,0);assert.equal(g.best,340);
+  const g2=Prog.gameWeek({days:['2026-12-07','2026-12-10'],plays:[{d:'2026-12-10',s:120}],from:'2026-12-07',to:'2026-12-13'});
+  assert.equal(g2.left,1);assert.equal(g2.best,120);
+});
+test('manche mini-jeu : gagnée, perdue ou nulle ; sans partie jouée, ton score vaut 0',()=>{
+  assert.equal(Prog.gameRound(300,250),1);assert.equal(Prog.gameRound(200,250),-1);assert.equal(Prog.gameRound(250,250),0);
+  assert.equal(Prog.gameWeek({days:[],plays:[],from:'2026-12-07',to:'2026-12-13'}).best,0);
+});
