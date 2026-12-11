@@ -78,6 +78,11 @@
       if(!best)return;days=best.ds;c=best.c}};
     if(budget!=null){run(use);run(ds=>pack(ds)*1000+use(ds))}
     const list=shop(days),cost=weekCost(list,storeF);return{days,list,cost,ok:budget==null||cost<=budget}}
-  const Prog={nextLoad,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
+  // Séries d'échauffement avant la charge de travail w (bar : poids de la barre, inc : cran de charge)
+  function warmSets({w,bar,inc}){if(!(w>0))return [];bar=bar||0;
+    const steps=!bar?[[.5,10],[.75,5]]:w<=40?[[.6,5]]:[[.5,5],[.7,3],[.85,1]],out=bar&&w>bar?[{w:bar,r:10}]:[];
+    steps.forEach(([p,r])=>{const x=Math.round(Math.round(w*p/inc)*inc*100)/100,lo=out.length?out[out.length-1].w:0;if(x>lo&&x>=bar&&x<w)out.push({w:x,r})});
+    return out}
+  const Prog={nextLoad,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);

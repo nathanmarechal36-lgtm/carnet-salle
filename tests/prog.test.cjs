@@ -326,3 +326,33 @@ test('budget trop bas : semaine la moins chère possible et ok = faux',()=>{
   const r0=Prog.weekFit({...base,budget:null}),r=Prog.weekFit({...base,budget:1});
   assert.equal(r.ok,false);assert.ok(r.cost<r0.cost);
 });
+
+// ===== v45 : séries d'échauffement (zones validées : barre lourde, charge légère, haltères/machine, arrondis et cas vides)
+test('échauffement barre lourde : barre × 10 puis 50, 70 et 85 %',()=>{
+  assert.deepEqual(Prog.warmSets({w:100,bar:20,inc:2.5}),[{w:20,r:10},{w:50,r:5},{w:70,r:3},{w:85,r:1}]);
+});
+test('échauffement charge légère (40 kg ou moins) : barre × 10 puis un seul palier',()=>{
+  assert.deepEqual(Prog.warmSets({w:40,bar:20,inc:2.5}),[{w:20,r:10},{w:25,r:5}]);
+});
+test('barre seule : pas d’échauffement',()=>{
+  assert.deepEqual(Prog.warmSets({w:20,bar:20,inc:2.5}),[]);
+});
+test('échauffement machine (pas de barre) : 50 % × 10 puis 75 % × 5, au cran de la machine',()=>{
+  assert.deepEqual(Prog.warmSets({w:60,inc:5}),[{w:30,r:10},{w:45,r:5}]);
+});
+test('échauffement haltères : paliers arrondis au cran des haltères',()=>{
+  assert.deepEqual(Prog.warmSets({w:30,inc:2}),[{w:16,r:10},{w:22,r:5}]);
+});
+test('charge inconnue ou nulle : pas d’échauffement',()=>{
+  assert.deepEqual(Prog.warmSets({w:null,bar:20,inc:2.5}),[]);
+  assert.deepEqual(Prog.warmSets({w:0,inc:2}),[]);
+});
+test('palier égal à la charge de travail ou en double : retiré',()=>{
+  assert.deepEqual(Prog.warmSets({w:10,inc:5}),[{w:5,r:10}]);
+});
+test('palier plus léger que la barre : retiré',()=>{
+  assert.deepEqual(Prog.warmSets({w:24,bar:20,inc:2.5}),[{w:20,r:10}]);
+});
+test('arrondi au disque possible à la barre (2,5 kg)',()=>{
+  assert.deepEqual(Prog.warmSets({w:62.5,bar:20,inc:2.5}).map(x=>x.w),[20,32.5,45,52.5]);
+});
