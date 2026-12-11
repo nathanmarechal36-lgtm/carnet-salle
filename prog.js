@@ -83,6 +83,12 @@
     const steps=!bar?[[.5,10],[.75,5]]:w<=40?[[.6,5]]:[[.5,5],[.7,3],[.85,1]],out=bar&&w>bar?[{w:bar,r:10}]:[];
     steps.forEach(([p,r])=>{const x=Math.round(Math.round(w*p/inc)*inc*100)/100,lo=out.length?out[out.length-1].w:0;if(x>lo&&x>=bar&&x<w)out.push({w:x,r})});
     return out}
-  const Prog={nextLoad,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
+  // Séries par muscle sur une période : 1 par série validée (muscles principaux), 0,5 (secondaires)
+  const MSETS=['pec','dor','epa','bic','tri','qua','isc','fes','mol','abs'];
+  function muscleSets({entries,ex,from,to}){const n={};MSETS.forEach(m=>n[m]=0);
+    entries.forEach(e=>{const x=ex[e.exId];if(!x||x.g==='plyo'||x.g==='vit'||e.date<from||e.date>to)return;const d=e.sets.filter(s=>s.d).length;
+      x.mp.forEach(m=>{if(m in n)n[m]+=d});x.ms.forEach(m=>{if(m in n)n[m]+=d/2})});
+    return MSETS.map(m=>({m,n:n[m],z:n[m]<10?'low':n[m]>20?'high':'ok'}))}
+  const Prog={nextLoad,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);

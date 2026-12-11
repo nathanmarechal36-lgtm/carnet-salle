@@ -356,3 +356,25 @@ test('palier plus léger que la barre : retiré',()=>{
 test('arrondi au disque possible à la barre (2,5 kg)',()=>{
   assert.deepEqual(Prog.warmSets({w:62.5,bar:20,inc:2.5}).map(x=>x.w),[20,32.5,45,52.5]);
 });
+
+// ===== v46 : séries par muscle et par semaine (zones validées : comptage, semaine, verdict, muscles affichés)
+const MEX={dc:{mp:['pec'],ms:['tri','epa'],g:'pecs'},cmj:{mp:['qua','fes'],ms:['mol'],g:'plyo'},sdt:{mp:['isc','fes'],ms:['lom','avb'],g:'jambes'},rotext:{mp:['coi'],ms:['epa'],g:'prev'}};
+const S=(d,n)=>Array.from({length:n},(_,i)=>({d:i<d}));
+const nOf=(r,m)=>r.find(x=>x.m===m).n;
+test('séries par muscle : 1 par série validée pour les principaux, 0,5 pour les secondaires, pliométrie ignorée',()=>{
+  const r=Prog.muscleSets({entries:[{date:'2026-12-08',exId:'dc',sets:S(3,4)},{date:'2026-12-08',exId:'cmj',sets:S(4,4)}],ex:MEX,from:'2026-12-07',to:'2026-12-13'});
+  assert.equal(nOf(r,'pec'),3);assert.equal(nOf(r,'tri'),1.5);assert.equal(nOf(r,'epa'),1.5);assert.equal(nOf(r,'qua'),0);
+});
+test('séries par muscle : seules les séances du lundi au dimanche demandés comptent',()=>{
+  const r=Prog.muscleSets({entries:[{date:'2026-12-06',exId:'dc',sets:S(4,4)},{date:'2026-12-07',exId:'dc',sets:S(2,2)},{date:'2026-12-13',exId:'dc',sets:S(1,1)},{date:'2026-12-14',exId:'dc',sets:S(5,5)}],ex:MEX,from:'2026-12-07',to:'2026-12-13'});
+  assert.equal(nOf(r,'pec'),3);
+});
+test('verdict : moins de 10 à renforcer, 10 à 20 bonne zone, plus de 20 beaucoup',()=>{
+  const z=n=>Prog.muscleSets({entries:[{date:'2026-12-08',exId:'dc',sets:S(n,n)}],ex:MEX,from:'2026-12-07',to:'2026-12-13'}).find(x=>x.m==='pec').z;
+  assert.equal(z(9),'low');assert.equal(z(10),'ok');assert.equal(z(20),'ok');assert.equal(z(21),'high');
+});
+test('muscles affichés : les 10 grands toujours listés (même à 0), les petits jamais',()=>{
+  const r=Prog.muscleSets({entries:[{date:'2026-12-08',exId:'rotext',sets:S(3,3)},{date:'2026-12-08',exId:'sdt',sets:S(2,2)}],ex:MEX,from:'2026-12-07',to:'2026-12-13'});
+  assert.deepEqual(r.map(x=>x.m),['pec','dor','epa','bic','tri','qua','isc','fes','mol','abs']);
+  assert.equal(nOf(r,'epa'),1.5);assert.equal(nOf(r,'isc'),2);assert.equal(nOf(r,'bic'),0);
+});
