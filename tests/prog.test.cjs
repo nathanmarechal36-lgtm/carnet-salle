@@ -476,3 +476,21 @@ test('progression : cartes obtenues par rareté et pourcentage arrondi',()=>{
   assert.deepEqual(Prog.cardProgress({have:{a:2,c:1,zz:1},frag:0},deck),{by:[[1,2],[1,1],[0,1]],n:2,tot:4,pct:50});
   assert.deepEqual(Prog.cardProgress({have:{},frag:0},deck).pct,0);
 });
+
+// v52 : compagnon esprit
+test('compagnon : une forme par rang, Légende réservée au rang Maître',()=>{
+  assert.deepEqual([-1,0,1,2,3,4,5].map(Prog.spiritStage),[1,1,2,3,4,4,5]);
+});
+test('compagnon : humeur reprise de l’humeur du jour',()=>{
+  assert.equal(Prog.spiritMood('proud'),'happy');
+  assert.equal(Prog.spiritMood('tired'),'happy');   // séance faite aujourd’hui
+  assert.equal(Prog.spiritMood('sleep'),'tired');   // 5 jours ou plus sans entraînement
+  assert.equal(Prog.spiritMood(null),'norm');
+});
+test('compagnon du rival : tiré au sort mais fixe pour un même rival',()=>{
+  const a=Prog.rivalSpirit('2026-03-02|Kenji'),b=Prog.rivalSpirit('2026-03-02|Kenji');
+  assert.deepEqual(a,b);
+  assert.ok(a.sp>=0&&a.sp<3&&a.body>=0&&a.body<8&&a.acc>=0&&a.acc<8&&a.eye>=0&&a.eye<6);
+  const sps=new Set(['a','b','c','d','e','f','g','h','i','j'].map(s=>Prog.rivalSpirit(s).sp));
+  assert.ok(sps.size>1);
+});

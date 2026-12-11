@@ -119,7 +119,11 @@
   function cardCraft(coll,id){if(coll.frag<5||coll.have[id])return null;return{have:{...coll.have,[id]:1},frag:coll.frag-5}}
   // Progression : [obtenues, total] par rareté, cartes inconnues du jeu ignorées
   function cardProgress(coll,deck){const by=[[0,0],[0,0],[0,0]];let n=0;for(const c of deck){by[c.r][1]++;if(coll.have[c.id]){by[c.r][0]++;n++}}return{by,n,tot:deck.length,pct:deck.length?Math.round(n/deck.length*100):0}}
+  // v52 : compagnon esprit. Rang (tierIdx −1..5) → forme 1..5 ; humeur du jour → expression ; compagnon du rival fixe par graine
+  const spiritStage=t=>t<=0?1:t===1?2:t===2?3:t<=4?4:5;
+  const spiritMood=m=>m==='proud'||m==='tired'?'happy':m==='sleep'?'tired':'norm';
+  function rivalSpirit(seed){const u=k=>cardHash(seed,10+k);return{sp:Math.floor(u(0)*3),body:Math.floor(u(1)*8),acc:Math.floor(u(2)*8),eye:Math.floor(u(3)*6)}}
   const gameSpeed=i=>Math.min(1.4,Math.round(.6*Math.pow(1.18,i)*1000)/1000);
-  const Prog={nextLoad,gameShot,gameTotal,gameSpeed,rivalGame,gameWeek,gameRound,cardBoosters,cardDraw,cardAdd,cardCraft,cardProgress,splitSessions,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
+  const Prog={nextLoad,gameShot,gameTotal,gameSpeed,rivalGame,gameWeek,gameRound,cardBoosters,cardDraw,cardAdd,cardCraft,cardProgress,spiritStage,spiritMood,rivalSpirit,splitSessions,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);
