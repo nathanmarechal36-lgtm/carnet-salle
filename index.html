@@ -88,6 +88,7 @@ h3{font-size:18px;margin:0;font-weight:750;letter-spacing:-.01em}
 .seg::-webkit-scrollbar{display:none}
 .seg button{flex:1;border:0;background:none;color:var(--mute);border-radius:999px;padding:10px 12px;font-size:14px;font-weight:650;white-space:nowrap;cursor:pointer}
 .seg button.on{background:var(--acc);color:var(--acc-ink)}
+@media (max-width:380px){.seg button{padding:10px 9px}}
 .seg .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:2px}.seg .on .dot{background:var(--acc-ink)}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:12px -20px;padding:0 20px 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -147,7 +148,7 @@ textarea{min-height:90px;font-size:14px}
 .ck{height:50px;border-radius:15px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;cursor:pointer;color:var(--mute)}
 .set.nx .ck{border-color:var(--acc);color:var(--acc)}
 .ck.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.ck .i{stroke-width:3;width:22px;height:22px}
-.xbtn{border:0;background:none;color:#5c5763;cursor:pointer;padding:4px;display:grid;place-items:center}.xbtn .i{width:16px;height:16px}
+.xbtn{border:0;background:none;color:#5c5763;cursor:pointer;padding:8px;margin:-4px;display:grid;place-items:center}.xbtn .i{width:16px;height:16px}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
 .goal{display:flex;gap:9px;align-items:flex-start;color:var(--acc);font-size:14px;font-weight:600;margin:16px 0 0;line-height:1.4}.goal .i{width:17px;height:17px;margin-top:2px}
 .last{font-size:13.5px;color:var(--mute);margin:8px 0 0 26px}.last b{color:var(--ink);font-weight:650}
@@ -426,7 +427,7 @@ h1{font-size:36px;line-height:1.02;margin-top:6px}h2{font-size:30px;line-height:
 .gm .gshots{display:flex;gap:8px;margin:6px 0 20px}.gm .gshots span{width:40px;height:26px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:800;display:grid;place-items:center}
 .gm .gbtn{width:min(320px,86vw);height:84px;font-size:24px}
 /* ---- v48 : histoire manga ---- */
-.storyl{background:none;border:0;padding:0;font:inherit;color:var(--ink);font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.storyl{background:none;border:0;padding:8px 0;margin:-8px 0;font:inherit;color:var(--ink);font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 .mg-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0 12px}.mg-h b{font-family:var(--disp);font-size:20px;letter-spacing:.02em}
 .mg-pl{display:grid;gap:10px}
 .mg-p{position:relative;background:#f3efe6;color:#141414;border:3px solid #111;border-radius:4px;padding:12px;display:flex;gap:10px;align-items:flex-start;box-shadow:4px 4px 0 rgba(0,0,0,.45);animation:mgIn .35s ease both}
@@ -514,7 +515,7 @@ body.offline #off{display:block}
 .fmk{width:46px;height:46px;border-radius:13px;background:linear-gradient(180deg,#ff5a4c,#d9231b);color:#fff;display:grid;place-items:center;font:900 24px/1 var(--jp);flex:none;transform:rotate(-6deg)}
 .frk{display:flex;gap:4px}.frk i{font-size:18px}
 /* ---- v17 : personnage, sections ---- */
-.spw{display:block;position:relative}.spw svg.spirit{display:block;width:100%;height:100%;overflow:visible}.sprite{display:block}
+.spw{display:block;position:relative}.spw svg.spirit{display:block;width:100%;height:100%;overflow:visible}
 .perso{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;overflow:visible}
 .perso .psp{flex:none;width:136px;margin:-22px -18px -16px -22px}.perso .pmain{flex:1;min-width:0}
 .bubble{position:relative;background:#fff;color:#0b0a0d;font-size:13px;font-weight:700;line-height:1.35;padding:8px 11px;border-radius:12px;margin-bottom:9px}
@@ -954,9 +955,9 @@ const INTENS=[[3,'Tranquille'],[5,'Normal'],[7,'Intense'],[9,'À fond']];
 const POSTES=['','Réceptionneur-attaquant','Pointu','Central','Passeur','Libéro'];
 
 // ----- Sports : programme, postes, stats de match, tests et explications -----
-const APP='Yosha',APP_V='52',TERMS_V=2;
+const APP='Yosha',APP_V='53',TERMS_V=2;
 // Nouveautés montrées une fois après la mise à jour
-const NEWS={'52':['Nouveau : ton compagnon esprit remplace le personnage. Renard, loup ou chat, à toi de choisir son pelage, son aura, ses yeux, son accessoire et son nom (Profil > Moi et mon compagnon).','Il évolue avec ton rang en 5 formes : Flamme, Petit, Jeune, Adulte, puis Légende au rang Maître. Il est content quand tu tiens ton objectif, endormi après 5 jours sans séance.','Ton rival a aussi son compagnon.'],'51':['Cartes à collectionner : 30 cartes manga (communes, rares, légendaires) : les gestes de ton sport, ton coach, ton rival, la vie de salle.','Un booster quand tu atteins ton objectif de la semaine, un autre quand tu gagnes le duel. Doublon = 1 fragment, 5 fragments = la carte de ton choix. Collection dans Progrès > Perso > Mes cartes.'],'50':['Mini-jeu « Le coup décisif » : 5 tirs de timing, aux couleurs de ton sport. Chaque séance ou entraînement débloque un essai.','Ton meilleur score de la semaine devient la 4e manche du duel contre ton rival. On y joue depuis « Séance terminée » ou depuis la carte du rival (Progrès > Perso).'],'49':['Pages plus courtes. Séance : les exercices d’abord, bilan forme, douleur, échauffement et muscles rangés dans « Avant de commencer » ; prévention et routine se replient une fois faites.','Progrès > Perfs : 6 pastilles (Résumé, Muscles, Exercices, Records, Historique, Charge) au lieu de deux longues pages ; historique limité aux 5 dernières séances avec « Voir plus ».','Fiche Perso, Recettes (6 affichées puis « Voir les autres ») et Profil (rubriques fermées) allégés.'],'48':['Histoire manga : touche le nom de ton chapitre sur ta carte d’accueil. Un épisode par semaine d’entraînement, avec ton coach, Lou, ton rival… et tes vrais chiffres (records, détente, duels). 8 chapitres, 32 épisodes.'],'47':['Ton programme suit ton nombre de séances de salle (Profil > Mes objectifs) : 1 séance = Full body, 2 = Full body A et B, 3 = Jambes + 2 séances du haut, 4 = Bas A, Haut, Bas B, Haut. Mêmes exercices de ton sport.','Tu préfères garder les 3 séances en rotation ? Onglet sport > Ton programme.'],'46':['Progrès > Perfs : « Séries par muscle cette semaine ». Une barre par grand muscle, la bonne zone (10 à 20 séries) marquée, et ce qu’il faut renforcer.','Sous la courbe d’un exercice : tes 5 dernières séances avec toutes les séries, le record en évidence.'],'45':['Échauffement calculé : en plein écran, avant ta 1re série d’un exercice à la barre (et du 1er exercice chargé), l’appli te donne tes séries de montée en charge, avec les disques de chaque côté.','Réglage machine gardé : sur les exercices machine et poulie, « Noter le réglage » (siège, dossier, poulie…). Il s’affiche à chaque séance.'],'44':['En plein écran, « Changer d’exercice » : machine prise ? Un appui et l’appli te propose les exercices les plus proches (mêmes muscles), avec le matériel. Même chose sur la carte de l’exercice.','En plein écran, dans la liste des exercices : « Ajouter un exercice ». Il arrive juste après celui en cours.','« Modifier la séance » plus simple : ta séance d’abord, puis l’ajout par muscle (Pecs, Dos, Jambes…) et par matériel.'],'43':['43 exercices de salle en plus : chest press, soulevé de terre, curl haltères, triceps à la poulie (barre), élévations latérales à la poulie, squat guidé, fentes marchées, crunch machine…','La recherche comprend les noms de salle et anglais : « pushdown », « chest press », « lat pulldown »… et ignore les accents.','Filtre par matériel (Machine, Poulie, Haltères, Barre, Poids du corps) dans Exercices et dans « Modifier la séance ».','Correctif : un exercice ajouté à ta séance pouvait être remplacé en silence par une autre version (niveau débutant, douleur signalée). Il reste maintenant celui que tu as choisi.'],'42':['Petit budget : avec un budget (par exemple 40 € par semaine), l’appli choisit les repas les moins chers qui gardent tes protéines (lentilles, œufs, hauts de cuisse de poulet, sardines, flocons d’avoine…) et peut prévoir un plat cuisiné pour 2 jours.','11 nouveaux repas économiques dans ta semaine.'],'41':['Correctif : l’onglet Nutrition pouvait ne plus s’ouvrir juste après la mise à jour précédente. Les mises à jour chargent maintenant toujours la bonne version de tous les fichiers.'],'40':['Ta semaine de repas (Nutrition → Mon plan) : 7 jours de repas calés sur tes calories et tes protéines, un peu plus les jours d’entraînement, et un bouton pour changer un repas.','Budget et magasin (Leclerc, Auchan, Carrefour…) : l’appli remplace les repas les plus chers pour tenir ton budget sans baisser tes protéines, et la liste de courses se remplit avec un prix estimé. Coche les repas pris dehors (cantine) pour ne pas les acheter.'],'39':['Banque de 280 aliments courants : dans Nutrition → Aujourd’hui, tape « riz », « poulet » ou « kebab », choisis ½, 1, 1½ ou 2 portions (ou les grammes) et c’est noté avec calories et protéines.','Tes aliments récents s’ajoutent en un appui avec la même quantité que la dernière fois. Tape un nombre pour ajouter des kcal à la main.'],'38':['11 nouvelles photos d’exercices : gainage Copenhague, Y-T-W, landmine press, épaulé, push press, marche du fermier, poussée de traîneau, nuque, soulevé roumain unijambiste, A-skip et changements de direction. Touche le nom d’un exercice pour la voir.'],'37':['Appli réorganisée pour s’y retrouver d’un coup d’œil : l’accueil montre ta séance avec le bilan forme et la prévention à cocher, puis une seule liste « À faire » (match, duel, examen, photo…).','Progrès en 3 onglets : Perso (ta fiche, techniques, rival, niveau), Corps (poids, tour de taille, photos, IMC) et Perfs (courbes, records, historique). Tous les tests sont dans l’onglet sport, et Nutrition passe à Aujourd’hui, Mon plan, Recettes, Courses.'],'36':['Photos d’évolution (Progrès → Tests & corps) : face et profil toutes les 4 semaines, comparaison avant / après avec un curseur. Elles restent sur ton téléphone, jamais envoyées.','Tour de taille à côté du poids : l’appli lit les deux ensemble sur 4 semaines (recomposition, sèche, prise de masse propre ou trop de gras).'],'35':['Mode match en direct : chrono, score Nous / Eux adapté à ton sport (sets, +1 +2 +3, essais…) et gros boutons pour tes stats pendant le match. « Annuler » corrige le dernier appui, et rien n’est perdu si l’appli se ferme.','À la fin : ton bilan, le résultat déduit du score et une note du match sur 10, gardée dans ton historique.'],'34':['Prévention des blessures propre à ton sport : 10 minutes, 2 fois par semaine (volley : chevilles et épaules ; basket : chevilles et tendon rotulien ; foot : ischios et adducteurs ; rugby : nuque, ischios, équilibre).','Le bloc s’ajoute en tête de séance, ou se fait seul depuis l’accueil avant ton entraînement. Version douce la veille d’un match, et les exercices qui touchent une douleur déclarée sont retirés.'],'33':['Bilan forme du matin en 3 appuis : sommeil, courbatures, énergie (la douleur reste en option). Cuit : séance allégée. Au top : une série bonus sur tes 2 premiers exercices de muscu.','L’appli suit la tendance : après 3 bilans bas ou 3 mauvaises nuits d’affilée, elle te conseille récup ou sommeil, et peut passer ta semaine en légère d’un appui.'],'32':['Charges proposées plus intelligentes : l’appli monte la charge quand toutes tes séries sont au max, garde et vise une répétition de plus sinon, redescend si c’était trop lourd, et tient compte de ton ressenti (« À fond » = on consolide).','Semaine légère au bon moment (fatigue, stagnation, 6 à 8 semaines), reprise en douceur après une pause, puis retour direct à tes charges.'],'31':['Ton personnage passe de face, en style chibi à l’encre manga : grands yeux expressifs, mèches de cheveux, vraie tenue de ton sport (maillot, short, chaussettes, crampons au foot et au rugby).','Garçon ou fille au choix, nouvelle coupe « Dégradé », et toutes ses animations refaites de face : smash, dribble et crossover, jongles et frappe, course ballon en main, humeurs.'],'30':['Ton personnage n’est plus en pixel art : nouveau style chibi dessiné, lisse et net, avec contours propres, ombres franches et grands yeux manga brillants. Toutes ses animations et ta personnalisation sont conservées.'],'29':['Ton personnage passe en style chibi manga : grosse tête, grands yeux expressifs, cheveux en épis, et des animations plus fluides (mouvements adoucis, écrasement à la réception).','Scan : le verdict du produit pour ton objectif (sèche, masse, maintien), avec les raisons, et sa note santé (Nutri-Score, transformation).'],'28':['Nouveau rendu du personnage : vu de profil, proportions d’athlète, volumes ombrés, et toutes ses animations refaites (smash, crossover, frappe, course, humeurs).','Personnalisation : gabarit (fin, athlétique, costaud), gaucher ou droitier, barbe, 2e couleur et motif du maillot, chaussures, chaussettes, manchon et genouillères.'],'27':['Un rival apparaît : un personnage original calé sur ton niveau, qui progresse un peu chaque semaine.','Duel de la semaine en 3 manches (séances, séries, niveau), résultat chaque lundi, et ses répliques selon que tu mènes ou non. Dans Progrès → Fiche, avec un rappel sur l’accueil.'],'26':['Techniques spéciales : 4 par sport (Frappe éclair, Dunk du ciel, Frappe canon, Raffut…), débloquées par tes rangs, chacune avec son animation. Dans Progrès → Fiche.','Examen de fin d’arc : toutes les 4 semaines d’entraînement, refais tes mesures et découvre ta progression, avec une planche manga à partager.'],'25':['Nutrition en 3 parties : Aujourd’hui (ta journée en 3 anneaux et des idées de repas à noter en un appui), Mon plan, Cuisine (recettes et courses).','Progrès : bilan des 28 derniers jours comparé au mois d’avant, records récents en tête, et l’analyse du corps rangée dans « Tests & corps ».'],'24':['Onglet sport repensé en 3 parties : Aujourd’hui, Matchs, Progresser.','Note ton entraînement en un appui (même durée que la dernière fois, annulable).','Matchs : résultat et score, bilan de ta saison (victoires, défaites, forme sur 5 matchs) et courbe de tes stats.','Jour de match : échauffement guidé avec chrono, conseils de la veille et du lendemain.'],'23':['Finitions : les boutons s’enfoncent sous le doigt, les feuilles glissent à la fermeture et les changements d’écran sont plus vifs.','Accessibilité : l’appli s’utilise mieux avec VoiceOver et au clavier (repère de focus, tous les éléments activables).','Installation plus légère : les photos d’exercices se téléchargent quand tu les ouvres.'],'22':['Ton personnage vit avec toi : il dort si tu ne viens plus, souffle après une séance et fait la fête quand ton objectif de la semaine est tenu.','Passage de rang : une animation quand une stat monte d’un rang, avec de nouveaux gestes quand ton personnage progresse.','Objets à gagner en t’entraînant : bandeau or (niveau 5), brassard de capitaine (6 semaines d’affilée), maillot or (niveau 8).'],'21':['Premier bilan en 2 minutes (accueil ou Progrès → Fiche) : poids, détente, squat, sprint. Ton personnage reçoit son rang tout de suite.','Les nouveaux joueurs créent leur personnage dès l’arrivée dans l’appli.'],'20':['Personnage encore plus détaillé et des animations plus fluides : clignements d’yeux, poussière à l’atterrissage, image fantôme et aura de flammes quand tu maîtrises.','Personnalisation : 6 teints, 8 coupes, 8 couleurs de cheveux, couleur des yeux, couleur du maillot, numéro, bandeau et poignets. Et un bouton « Au hasard ».'],'19':['Appli allégée : le niveau n’a plus de titre (c’est ton rang qui en porte un), l’accueil n’a plus de doublons, un seul bouton de partage, et l’historique montre tes 10 dernières journées.'],'18':['Ton personnage est redessiné : plus détaillé, avec ombres, contour et vraies animations.','Il évolue avec ton rang : au début il rate son smash, perd son dribble ou fait tomber le ballon ; plus tu progresses, plus son geste devient propre, puis explosif.','Les rangs racontent ta progression : Premiers pas, Apprenti, Solide, Redoutable, Prodige, puis Maître de ton sport.'],'17':['Ton personnage en pixel art : il smashe, dribble, jongle ou court selon ton sport, et grandit avec tes stats. Choisis son apparence dans Profil.','Les rangs changent selon ton sport : de Plume à Ciel au volley, de Parquet à Mythe au basket, de Crampon à Légende au foot, de Boue à Légende au rugby.','Écrans allégés : accueil plus simple, Progrès en 4 onglets, Profil rangé en sections.'],'16':['Nouvelle fiche de personnage (Progrès → Fiche) : 5 stats de E à S, un radar et ton archétype, comme « Le petit sauteur » ou « L’éclair ». Tu peux la partager.','Plus d’animations : transitions en cases de manga, impact sur les records, tampon à chaque série validée, chrono qui s’emballe sur les 3 dernières secondes.'],'15':['L’appli s’appelle maintenant Yosha (よっしゃ !). Tes données ne bougent pas. Pour voir la nouvelle icône sur iPhone, supprime puis réinstalle l’appli : fais d’abord une sauvegarde (Profil → Sauvegarder) ou vérifie que ton compte est synchronisé.','Le vert veut dire « validé » ou « équilibré » ; le rouge n’est plus utilisé pour les bonnes nouvelles.','Supprimer ton compte efface maintenant aussi tes réglages de notification, tes messages et tes séances partagées avec le coach.','La page Confidentialité a été corrigée : relis-la avant d’accepter.'],'14':['Le vert veut dire « validé » ou « équilibré » ; le rouge n’est plus utilisé pour les bonnes nouvelles.','Supprimer ton compte efface maintenant aussi tes réglages de notification, tes messages et tes séances partagées avec le coach.','La page Confidentialité a été corrigée : relis-la avant d’accepter.','La mesure vidéo du saut affiche une marge d’erreur réaliste.'],'13':['Les mises à jour s’installent d’un seul bouton : plus besoin de fermer l’appli deux fois.','Ton niveau en salle (débutant, intermédiaire, confirmé) adapte tes séances : Profil → Mon niveau.','Une page claire sur tes données et tes droits : Profil → Confidentialité.']};
+const NEWS={'53':['Appli allégée : l’ancien moteur du personnage est retiré, l’appli démarre un peu plus vite.','Boutons plus faciles à toucher : suppression d’une série, lien vers l’histoire, page Confidentialité. Les onglets de Nutrition tiennent sur un petit écran.'],'52':['Nouveau : ton compagnon esprit remplace le personnage. Renard, loup ou chat, à toi de choisir son pelage, son aura, ses yeux, son accessoire et son nom (Profil > Moi et mon compagnon).','Il évolue avec ton rang en 5 formes : Flamme, Petit, Jeune, Adulte, puis Légende au rang Maître. Il est content quand tu tiens ton objectif, endormi après 5 jours sans séance.','Ton rival a aussi son compagnon.'],'51':['Cartes à collectionner : 30 cartes manga (communes, rares, légendaires) : les gestes de ton sport, ton coach, ton rival, la vie de salle.','Un booster quand tu atteins ton objectif de la semaine, un autre quand tu gagnes le duel. Doublon = 1 fragment, 5 fragments = la carte de ton choix. Collection dans Progrès > Perso > Mes cartes.'],'50':['Mini-jeu « Le coup décisif » : 5 tirs de timing, aux couleurs de ton sport. Chaque séance ou entraînement débloque un essai.','Ton meilleur score de la semaine devient la 4e manche du duel contre ton rival. On y joue depuis « Séance terminée » ou depuis la carte du rival (Progrès > Perso).'],'49':['Pages plus courtes. Séance : les exercices d’abord, bilan forme, douleur, échauffement et muscles rangés dans « Avant de commencer » ; prévention et routine se replient une fois faites.','Progrès > Perfs : 6 pastilles (Résumé, Muscles, Exercices, Records, Historique, Charge) au lieu de deux longues pages ; historique limité aux 5 dernières séances avec « Voir plus ».','Fiche Perso, Recettes (6 affichées puis « Voir les autres ») et Profil (rubriques fermées) allégés.'],'48':['Histoire manga : touche le nom de ton chapitre sur ta carte d’accueil. Un épisode par semaine d’entraînement, avec ton coach, Lou, ton rival… et tes vrais chiffres (records, détente, duels). 8 chapitres, 32 épisodes.'],'47':['Ton programme suit ton nombre de séances de salle (Profil > Mes objectifs) : 1 séance = Full body, 2 = Full body A et B, 3 = Jambes + 2 séances du haut, 4 = Bas A, Haut, Bas B, Haut. Mêmes exercices de ton sport.','Tu préfères garder les 3 séances en rotation ? Onglet sport > Ton programme.'],'46':['Progrès > Perfs : « Séries par muscle cette semaine ». Une barre par grand muscle, la bonne zone (10 à 20 séries) marquée, et ce qu’il faut renforcer.','Sous la courbe d’un exercice : tes 5 dernières séances avec toutes les séries, le record en évidence.'],'45':['Échauffement calculé : en plein écran, avant ta 1re série d’un exercice à la barre (et du 1er exercice chargé), l’appli te donne tes séries de montée en charge, avec les disques de chaque côté.','Réglage machine gardé : sur les exercices machine et poulie, « Noter le réglage » (siège, dossier, poulie…). Il s’affiche à chaque séance.'],'44':['En plein écran, « Changer d’exercice » : machine prise ? Un appui et l’appli te propose les exercices les plus proches (mêmes muscles), avec le matériel. Même chose sur la carte de l’exercice.','En plein écran, dans la liste des exercices : « Ajouter un exercice ». Il arrive juste après celui en cours.','« Modifier la séance » plus simple : ta séance d’abord, puis l’ajout par muscle (Pecs, Dos, Jambes…) et par matériel.'],'43':['43 exercices de salle en plus : chest press, soulevé de terre, curl haltères, triceps à la poulie (barre), élévations latérales à la poulie, squat guidé, fentes marchées, crunch machine…','La recherche comprend les noms de salle et anglais : « pushdown », « chest press », « lat pulldown »… et ignore les accents.','Filtre par matériel (Machine, Poulie, Haltères, Barre, Poids du corps) dans Exercices et dans « Modifier la séance ».','Correctif : un exercice ajouté à ta séance pouvait être remplacé en silence par une autre version (niveau débutant, douleur signalée). Il reste maintenant celui que tu as choisi.'],'42':['Petit budget : avec un budget (par exemple 40 € par semaine), l’appli choisit les repas les moins chers qui gardent tes protéines (lentilles, œufs, hauts de cuisse de poulet, sardines, flocons d’avoine…) et peut prévoir un plat cuisiné pour 2 jours.','11 nouveaux repas économiques dans ta semaine.'],'41':['Correctif : l’onglet Nutrition pouvait ne plus s’ouvrir juste après la mise à jour précédente. Les mises à jour chargent maintenant toujours la bonne version de tous les fichiers.'],'40':['Ta semaine de repas (Nutrition → Mon plan) : 7 jours de repas calés sur tes calories et tes protéines, un peu plus les jours d’entraînement, et un bouton pour changer un repas.','Budget et magasin (Leclerc, Auchan, Carrefour…) : l’appli remplace les repas les plus chers pour tenir ton budget sans baisser tes protéines, et la liste de courses se remplit avec un prix estimé. Coche les repas pris dehors (cantine) pour ne pas les acheter.'],'39':['Banque de 280 aliments courants : dans Nutrition → Aujourd’hui, tape « riz », « poulet » ou « kebab », choisis ½, 1, 1½ ou 2 portions (ou les grammes) et c’est noté avec calories et protéines.','Tes aliments récents s’ajoutent en un appui avec la même quantité que la dernière fois. Tape un nombre pour ajouter des kcal à la main.'],'38':['11 nouvelles photos d’exercices : gainage Copenhague, Y-T-W, landmine press, épaulé, push press, marche du fermier, poussée de traîneau, nuque, soulevé roumain unijambiste, A-skip et changements de direction. Touche le nom d’un exercice pour la voir.'],'37':['Appli réorganisée pour s’y retrouver d’un coup d’œil : l’accueil montre ta séance avec le bilan forme et la prévention à cocher, puis une seule liste « À faire » (match, duel, examen, photo…).','Progrès en 3 onglets : Perso (ta fiche, techniques, rival, niveau), Corps (poids, tour de taille, photos, IMC) et Perfs (courbes, records, historique). Tous les tests sont dans l’onglet sport, et Nutrition passe à Aujourd’hui, Mon plan, Recettes, Courses.'],'36':['Photos d’évolution (Progrès → Tests & corps) : face et profil toutes les 4 semaines, comparaison avant / après avec un curseur. Elles restent sur ton téléphone, jamais envoyées.','Tour de taille à côté du poids : l’appli lit les deux ensemble sur 4 semaines (recomposition, sèche, prise de masse propre ou trop de gras).'],'35':['Mode match en direct : chrono, score Nous / Eux adapté à ton sport (sets, +1 +2 +3, essais…) et gros boutons pour tes stats pendant le match. « Annuler » corrige le dernier appui, et rien n’est perdu si l’appli se ferme.','À la fin : ton bilan, le résultat déduit du score et une note du match sur 10, gardée dans ton historique.'],'34':['Prévention des blessures propre à ton sport : 10 minutes, 2 fois par semaine (volley : chevilles et épaules ; basket : chevilles et tendon rotulien ; foot : ischios et adducteurs ; rugby : nuque, ischios, équilibre).','Le bloc s’ajoute en tête de séance, ou se fait seul depuis l’accueil avant ton entraînement. Version douce la veille d’un match, et les exercices qui touchent une douleur déclarée sont retirés.'],'33':['Bilan forme du matin en 3 appuis : sommeil, courbatures, énergie (la douleur reste en option). Cuit : séance allégée. Au top : une série bonus sur tes 2 premiers exercices de muscu.','L’appli suit la tendance : après 3 bilans bas ou 3 mauvaises nuits d’affilée, elle te conseille récup ou sommeil, et peut passer ta semaine en légère d’un appui.'],'32':['Charges proposées plus intelligentes : l’appli monte la charge quand toutes tes séries sont au max, garde et vise une répétition de plus sinon, redescend si c’était trop lourd, et tient compte de ton ressenti (« À fond » = on consolide).','Semaine légère au bon moment (fatigue, stagnation, 6 à 8 semaines), reprise en douceur après une pause, puis retour direct à tes charges.'],'31':['Ton personnage passe de face, en style chibi à l’encre manga : grands yeux expressifs, mèches de cheveux, vraie tenue de ton sport (maillot, short, chaussettes, crampons au foot et au rugby).','Garçon ou fille au choix, nouvelle coupe « Dégradé », et toutes ses animations refaites de face : smash, dribble et crossover, jongles et frappe, course ballon en main, humeurs.'],'30':['Ton personnage n’est plus en pixel art : nouveau style chibi dessiné, lisse et net, avec contours propres, ombres franches et grands yeux manga brillants. Toutes ses animations et ta personnalisation sont conservées.'],'29':['Ton personnage passe en style chibi manga : grosse tête, grands yeux expressifs, cheveux en épis, et des animations plus fluides (mouvements adoucis, écrasement à la réception).','Scan : le verdict du produit pour ton objectif (sèche, masse, maintien), avec les raisons, et sa note santé (Nutri-Score, transformation).'],'28':['Nouveau rendu du personnage : vu de profil, proportions d’athlète, volumes ombrés, et toutes ses animations refaites (smash, crossover, frappe, course, humeurs).','Personnalisation : gabarit (fin, athlétique, costaud), gaucher ou droitier, barbe, 2e couleur et motif du maillot, chaussures, chaussettes, manchon et genouillères.'],'27':['Un rival apparaît : un personnage original calé sur ton niveau, qui progresse un peu chaque semaine.','Duel de la semaine en 3 manches (séances, séries, niveau), résultat chaque lundi, et ses répliques selon que tu mènes ou non. Dans Progrès → Fiche, avec un rappel sur l’accueil.'],'26':['Techniques spéciales : 4 par sport (Frappe éclair, Dunk du ciel, Frappe canon, Raffut…), débloquées par tes rangs, chacune avec son animation. Dans Progrès → Fiche.','Examen de fin d’arc : toutes les 4 semaines d’entraînement, refais tes mesures et découvre ta progression, avec une planche manga à partager.'],'25':['Nutrition en 3 parties : Aujourd’hui (ta journée en 3 anneaux et des idées de repas à noter en un appui), Mon plan, Cuisine (recettes et courses).','Progrès : bilan des 28 derniers jours comparé au mois d’avant, records récents en tête, et l’analyse du corps rangée dans « Tests & corps ».'],'24':['Onglet sport repensé en 3 parties : Aujourd’hui, Matchs, Progresser.','Note ton entraînement en un appui (même durée que la dernière fois, annulable).','Matchs : résultat et score, bilan de ta saison (victoires, défaites, forme sur 5 matchs) et courbe de tes stats.','Jour de match : échauffement guidé avec chrono, conseils de la veille et du lendemain.'],'23':['Finitions : les boutons s’enfoncent sous le doigt, les feuilles glissent à la fermeture et les changements d’écran sont plus vifs.','Accessibilité : l’appli s’utilise mieux avec VoiceOver et au clavier (repère de focus, tous les éléments activables).','Installation plus légère : les photos d’exercices se téléchargent quand tu les ouvres.'],'22':['Ton personnage vit avec toi : il dort si tu ne viens plus, souffle après une séance et fait la fête quand ton objectif de la semaine est tenu.','Passage de rang : une animation quand une stat monte d’un rang, avec de nouveaux gestes quand ton personnage progresse.','Objets à gagner en t’entraînant : bandeau or (niveau 5), brassard de capitaine (6 semaines d’affilée), maillot or (niveau 8).'],'21':['Premier bilan en 2 minutes (accueil ou Progrès → Fiche) : poids, détente, squat, sprint. Ton personnage reçoit son rang tout de suite.','Les nouveaux joueurs créent leur personnage dès l’arrivée dans l’appli.'],'20':['Personnage encore plus détaillé et des animations plus fluides : clignements d’yeux, poussière à l’atterrissage, image fantôme et aura de flammes quand tu maîtrises.','Personnalisation : 6 teints, 8 coupes, 8 couleurs de cheveux, couleur des yeux, couleur du maillot, numéro, bandeau et poignets. Et un bouton « Au hasard ».'],'19':['Appli allégée : le niveau n’a plus de titre (c’est ton rang qui en porte un), l’accueil n’a plus de doublons, un seul bouton de partage, et l’historique montre tes 10 dernières journées.'],'18':['Ton personnage est redessiné : plus détaillé, avec ombres, contour et vraies animations.','Il évolue avec ton rang : au début il rate son smash, perd son dribble ou fait tomber le ballon ; plus tu progresses, plus son geste devient propre, puis explosif.','Les rangs racontent ta progression : Premiers pas, Apprenti, Solide, Redoutable, Prodige, puis Maître de ton sport.'],'17':['Ton personnage en pixel art : il smashe, dribble, jongle ou court selon ton sport, et grandit avec tes stats. Choisis son apparence dans Profil.','Les rangs changent selon ton sport : de Plume à Ciel au volley, de Parquet à Mythe au basket, de Crampon à Légende au foot, de Boue à Légende au rugby.','Écrans allégés : accueil plus simple, Progrès en 4 onglets, Profil rangé en sections.'],'16':['Nouvelle fiche de personnage (Progrès → Fiche) : 5 stats de E à S, un radar et ton archétype, comme « Le petit sauteur » ou « L’éclair ». Tu peux la partager.','Plus d’animations : transitions en cases de manga, impact sur les records, tampon à chaque série validée, chrono qui s’emballe sur les 3 dernières secondes.'],'15':['L’appli s’appelle maintenant Yosha (よっしゃ !). Tes données ne bougent pas. Pour voir la nouvelle icône sur iPhone, supprime puis réinstalle l’appli : fais d’abord une sauvegarde (Profil → Sauvegarder) ou vérifie que ton compte est synchronisé.','Le vert veut dire « validé » ou « équilibré » ; le rouge n’est plus utilisé pour les bonnes nouvelles.','Supprimer ton compte efface maintenant aussi tes réglages de notification, tes messages et tes séances partagées avec le coach.','La page Confidentialité a été corrigée : relis-la avant d’accepter.'],'14':['Le vert veut dire « validé » ou « équilibré » ; le rouge n’est plus utilisé pour les bonnes nouvelles.','Supprimer ton compte efface maintenant aussi tes réglages de notification, tes messages et tes séances partagées avec le coach.','La page Confidentialité a été corrigée : relis-la avant d’accepter.','La mesure vidéo du saut affiche une marge d’erreur réaliste.'],'13':['Les mises à jour s’installent d’un seul bouton : plus besoin de fermer l’appli deux fois.','Ton niveau en salle (débutant, intermédiaire, confirmé) adapte tes séances : Profil → Mon niveau.','Une page claire sur tes données et tes droits : Profil → Confidentialité.']};
 const SPORTS={
  volley:{n:'Volley',ic:'ball',prog:'volley',de:'de volleyeur',bar:'filet',barD:'du filet',barL:'le filet',postes:POSTES.slice(),
   types:{entr:'Entraînement',match:'Match',beach:'Beach'},stk:[['att','Attaques tentées'],['kill','Attaques gagnantes'],['blk','Contres gagnants'],['ace','Aces'],['err','Fautes de service']],
@@ -1649,7 +1650,7 @@ function gameStats(){if(gC)return gC;
   let lvl=1;while(xp>=lvlXp(lvl+1))lvl++;
   return gC={xp,lvl,title:titleOf(lvl),into:xp-lvlXp(lvl),need:lvlXp(lvl+1)-lvlXp(lvl),streak,best,ch:chOf(wkNow),badges,nb,chDone,goalT}}
 // Compare les rangs et les objets débloqués avec la dernière fois ; annonce ce qui a monté
-function tierSnap(){const {o}=ficheStats(),s={};STATN.forEach(([k])=>s[k]=tierIdx(o[k]));s.ovr=tierIdx(ovrOf(o));s.st=stageOf(o);s.sp=Prog.spiritStage(s.ovr);const G=gameStats(),u=[];Object.entries(UNL).forEach(([k,L])=>Object.entries(L).forEach(([i,x])=>{if(x.ok(G))u.push(k+i)}));s.u=u;s.tech=techsOf(o);return s}
+function tierSnap(){const {o}=ficheStats(),s={};STATN.forEach(([k])=>s[k]=tierIdx(o[k]));s.ovr=tierIdx(ovrOf(o));s.sp=Prog.spiritStage(s.ovr);const G=gameStats(),u=[];Object.entries(UNL).forEach(([k,L])=>Object.entries(L).forEach(([i,x])=>{if(x.ok(G))u.push(k+i)}));s.u=u;s.tech=techsOf(o);return s}
 function checkTiers(delay){const now=tierSnap(),old=LS.get('gym_tiers',null);LS.set('gym_tiers',now);if(!old)return;
   const ups=STATN.filter(([k])=>now[k]>old[k]&&old[k]>=0).map(([k,n])=>({n,from:old[k]>=0?tiersOf()[old[k]]:null,to:tiersOf()[now[k]]}));
   const newU=(now.u||[]).filter(x=>!(old.u||[]).includes(x)).map(x=>UNL[x[0]][x.slice(1)].n);
@@ -1719,319 +1720,11 @@ const tierIdx=v=>v==null?-1:[20,40,60,75,90].filter(x=>v>=x).length;
 const tierOf=v=>v==null?'?':tiersOf()[tierIdx(v)];
 // Rang global du personnage : moyenne des stats mesurées
 const ovrOf=o=>{const v=STATN.map(([k])=>o[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null};
-// Stade d’animation : 0 = galère (Premiers pas, Apprenti), 1 = à l’aise (Solide, Redoutable), 2 = maîtrise (Prodige, Maître)
-const stageOf=o=>{const i=tierIdx(ovrOf(o));return i<=1?0:i<=3?1:2};
-const STAGEN=['Il galère encore un peu : chaque séance le fait progresser.','Il est à l’aise : le geste devient propre.','Il maîtrise : le geste est explosif.'];
-// ----- Personnage en pixel art : dessiné sur canvas (48 × 64, contour et ombres), animé selon le sport et le rang -----
-// Options d’apparence. Les nouvelles valeurs sont ajoutées en fin de liste pour ne pas changer les personnages déjà créés ;
-// « ord » donne l’ordre d’affichage dans l’écran de personnalisation.
-const AV={skin:['#f3cfb0','#dba57f','#a8724c','#6a4430','#fde3cf','#4a2c1e'],skinOrd:[4,0,1,2,3,5],
- hair:['#1c1512','#5a3520','#c8923f','#d9d4cc','#b5452a','#f2dc8a','#3a6fd8','#f28bb8'],hairOrd:[0,1,4,2,5,3,6,7],
- style:['Court','Attaché','Bouclé','Rasé','Mèche','Afro','Chignon','Long','Dégradé'],styleOrd:[0,8,4,2,5,1,6,7,3],girl:['Garçon','Fille'],
- eyes:['#3a2418','#8a5a2b','#3a7bd5','#3d9a5a','#c8902f'],
- kit:['#ff3b30','#2f6fe0','#1d1a22','#f2efe9','#20a464','#ff8a1f','#7b4ddb','#d4a72c'],
- acc:['Aucun','Bandeau','Poignets','Les deux','Brassard','Bandeau or'],
- build:['Fin','Athlétique','Costaud'],hand:['Droitier','Gaucher'],facial:['Aucune','Barbe','Moustache','Bouc'],
- pattern:['Uni','Bandes','Épaules'],shoe:['#f2efe9','#24202a','#ff3b30','#2f6fe0','#f0b021','#20a464'],socks:['Hautes','Basses'],gear:['Aucun','Manchon','Genouillères','Les deux']};
 // Récompenses : certains objets se gagnent en s’entraînant
-const UNL={k:{7:{n:'Maillot or',t:'Atteins le niveau 8',ok:G=>G.lvl>=8}},a:{4:{n:'Brassard de capitaine',t:'Tiens ton objectif 6 semaines d’affilée',ok:G=>G.best>=6},5:{n:'Bandeau or',t:'Atteins le niveau 5',ok:G=>G.lvl>=5}}};
+const UNL={i:{4:{n:'Masque de renard',t:'Atteins le niveau 5',ok:G=>G.lvl>=5}}};
 const avLocked=(k,i)=>{const u=UNL[k]&&UNL[k][i];return !!u&&!u.ok(gameStats())};
 const AURA=['#5c5763','#8f8a96','#3ad0ff','#3ddc97','#ff3b30','#ffc83d'];
-// ===================== v28 : personnage de profil (squelette, ombrage en 3 tons) =====================
-// Le personnage est un squelette (hanches, genoux, épaules, coudes…) que le moteur « habille » pixel par pixel.
-// Une animation = quelques poses clés ; les images intermédiaires sont calculées.
-const SPW=240,SPH=300,GROUND=74;
-// Les poses ont été écrites pour un grand gabarit (sol à 94) : on les ramène à l’échelle du chibi
-const CK=.62,cbx=x=>30+(x-32)*CK,cby=y=>GROUND-(94-y)*CK;
-const mixC=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
-const KITN={volley:4,basket:7,foot:9,rugby:8};
-const DIG={0:['111','101','101','101','111'],1:['010','110','010','010','111'],2:['111','001','111','100','111'],3:['111','001','111','001','111'],4:['101','101','111','001','001'],
- 5:['111','100','111','001','111'],6:['111','100','111','101','111'],7:['111','001','010','010','010'],8:['111','101','111','101','111'],9:['111','101','111','001','111']};
-const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-const tone=(h,d)=>[rgb(mixC(h,'#1a0f14',d||.34)),rgb(h),rgb(mixC(h,'#ffffff',.24))];
-const rad=a=>a*Math.PI/180,vec=(a,l)=>[Math.sin(rad(a))*l,Math.cos(rad(a))*l];
-const SPL={thigh:8.5,shin:8,up:7,fore:6.5,torso:13};
-// Pose → positions des articulations (vue de trois-quarts, face à droite ; angles : 0 = bas, 90 = avant, 180 = haut)
-function spSolve(p){const hip=[cbx(p.x==null?32:p.x),40],t=vec(180+(p.lean||0)*.8,SPL.torso),sh=[hip[0]+t[0],hip[1]+t[1]];
-  const leg=(th,sn)=>{const k=[hip[0]+vec(th,SPL.thigh)[0],hip[1]+vec(th,SPL.thigh)[1]];return{k,a:[k[0]+vec(sn,SPL.shin)[0],k[1]+vec(sn,SPL.shin)[1]],sn}};
-  const arm=(u,f)=>{const e=[sh[0]+vec(u,SPL.up)[0],sh[1]+vec(u,SPL.up)[1]];return{e,h:[e[0]+vec(f,SPL.fore)[0],e[1]+vec(f,SPL.fore)[1]]}};
-  const n=leg(p.nt||0,p.ns||0),f=leg(p.ft||0,p.fs||0),na=arm(p.nu||0,p.nf||0),fa=arm(p.fu||0,p.ff||0);
-  const dy=GROUND-2.5-Math.max(n.a[1],f.a[1])-(p.air?p.air*CK*1.1:0),mv=q=>[q[0],q[1]+dy],hd=vec(180+(p.lean||0)*.45+(p.head||0)*.6,11.5);
-  const S={hip:mv(hip),sh:mv(sh),head:[sh[0]+hd[0]+1.5,sh[1]+hd[1]+dy],n:{k:mv(n.k),a:mv(n.a),sn:n.sn},f:{k:mv(f.k),a:mv(f.a),sn:f.sn},na:{e:mv(na.e),h:mv(na.h)},fa:{e:mv(fa.e),h:mv(fa.h)},air:p.air||0};
-  const toe=g=>{const v=vec(g.sn+90,4.5);return[g.a[0]+v[0],g.a[1]+v[1]]};
-  const b=p.ball;S.ball=p.bxy?p.bxy:!b?null:Array.isArray(b)?[cbx(b[0]),cby(b[1])]:b==='nh'?[S.na.h[0]+.5,S.na.h[1]+3]:b==='fh'?[S.fa.h[0]+.5,S.fa.h[1]+3]:b==='head'?[S.head[0],S.head[1]-14]:b==='foot'?[toe(S.n)[0],toe(S.n)[1]-3]:b==='ffoot'?[toe(S.f)[0],toe(S.f)[1]-3]:b==='carry'?[S.na.h[0]-1.5,S.na.h[1]]:null;
-  return S}
-const mix=mixC;
-// ===================== v31 : personnage chibi de face, encre manga =====================
-// Dessin vectoriel : trait d’encre sombre teinté, aplat, ombre franche violacée, reflets. Coordonnées : origine au bassin, y vers le bas.
-const FPX=120,FPY=206,FGR=66;                        // bassin dans le cadre 240 × 300, sol sous le bassin
-const INK='#1c1420';
-const fLine=c=>mix(mix(c,INK,.72),'#000000',.1),fShade=c=>mix(c,'#5b4a86',.3),fLite=c=>mix(c,'#ffffff',.32);
-const fVec=(a,l)=>[Math.sin(a*Math.PI/180)*l,Math.cos(a*Math.PI/180)*l],fPlus=(p,v)=>[p[0]+v[0],p[1]+v[1]];
-function chibiF(X,p,C){
-  const boy=!C.girl,sk=C.sk,hc=C.hc,ey=C.ey,kit=C.kit,K2=C.kit2||(C.kit==='#f2efe9'?'#1d1a22':'#f2efe9'),sp=C.sp,st=C.hs|0,sway=p.sway||0,f=p.face||'norm';
-  const bw=[.9,1,1.15][C.b==null?1:C.b]*(1+(C.s||0)*.03),SW=(boy?1.1:.95)*bw,pat=C.pat==null?(sp==='rugby'?1:0):C.pat,gear=C.gear|0,acc=C.acc|0;
-  const shortsC=sp==='basket'?kit:sp==='foot'?(kit==='#f2efe9'?'#1d1a22':'#f2efe9'):(kit==='#1d1a22'?'#3a3540':'#1d1a22');
-  const sockC=sp==='foot'||sp==='rugby'?kit:'#f2efe9',shoeC=C.shoe||(sp==='volley'||sp==='basket'?'#f2efe9':'#24202a'),cleats=sp==='foot'||sp==='rugby';
-  const ink=(path,fill,base,o)=>{o=o||{};X.save();path();X.fillStyle=fill;X.fill();
-    X.save();path();X.clip();X.translate(o.sx==null?2:o.sx,o.sy==null?2.4:o.sy);X.beginPath();X.rect(-400,-400,800,800);path();X.fillStyle=fShade(base);X.fill('evenodd');X.restore();
-    path();X.lineWidth=o.lw||2.2;X.strokeStyle=fLine(base);X.lineJoin='round';X.lineCap='round';X.stroke();X.restore()};
-  const cap2=(a,b,r0,r1)=>()=>{const th=Math.atan2(b[1]-a[1],b[0]-a[0]),nx=-Math.sin(th),ny=Math.cos(th);X.beginPath();X.moveTo(a[0]+nx*r0,a[1]+ny*r0);X.lineTo(b[0]+nx*r1,b[1]+ny*r1);
-    X.arc(b[0],b[1],r1,th+Math.PI/2,th-Math.PI/2,true);X.lineTo(a[0]-nx*r0,a[1]-ny*r0);X.arc(a[0],a[1],r0,th-Math.PI/2,th+Math.PI/2,true);X.closePath()};
-  const el=(cx,cy,rx,ry,r)=>()=>{X.beginPath();X.ellipse(cx,cy,rx,ry,r||0,0,Math.PI*2)};
-  const stripe=(pts,c,w)=>{X.save();X.strokeStyle=c;X.lineWidth=w;X.lineCap='round';X.lineJoin='round';X.beginPath();pts.forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.stroke();X.restore()};
-  X.save();X.translate(p.x||0,(p.bob||0)-(p.air||0));
-  // ---------- Jambes ----------
-  const leg=(side,hip,knee,lift)=>{const h=[side*11*bw,6],k=fPlus(h,fVec(hip,23*(1-(lift||0)*.45))),fo=fPlus(k,fVec(knee,21)),sm=t=>[h[0]+(k[0]-h[0])*t,h[1]+(k[1]-h[1])*t],ss=t=>[k[0]+(fo[0]-k[0])*t,k[1]+(fo[1]-k[1])*t];
-    ink(cap2(h,k,9.5*bw,8.2*bw),sk,sk);ink(cap2(k,fo,8.2*bw,7*bw),sk,sk);
-    // short (long au basket), chaussettes, genouillères
-    const shEnd=sp==='basket'?1.02:.62;ink(cap2(h,sm(shEnd),11*bw,(sp==='basket'?10:10.4)*bw),shortsC,shortsC);
-    if(sp==='basket')stripe([[h[0]+side*9*bw,h[1]],sm(1.0).map((v,i)=>i?v:v+side*8.8*bw)],mix(shortsC,'#ffffff',.6),1.6);
-    const sT=C.socks===1?.78:sp==='foot'?.12:sp==='rugby'?.3:.58;ink(cap2(ss(sT),fo,7.9*bw,7.3*bw),sockC,sockC);
-    if(sp==='rugby'||sp==='foot')stripe([ss(sT+.06).map((v,i)=>i?v:v-7*bw),ss(sT+.06).map((v,i)=>i?v:v+7*bw)],sp==='rugby'?K2:mix(sockC,'#000000',.25),2.2);
-    if(gear>=2||(sp==='volley'&&C.gear==null))ink(el(k[0],k[1]+1,9*bw,6.4),'#2a2631','#2a2631',{sx:0,sy:1.4});
-    // chaussure vue de face
-    const shoe=()=>{X.beginPath();X.moveTo(fo[0]-11,fo[1]+10);X.quadraticCurveTo(fo[0]-12,fo[1]+1,fo[0]-5,fo[1]-1);X.lineTo(fo[0]+5,fo[1]-1);X.quadraticCurveTo(fo[0]+12,fo[1]+1,fo[0]+11,fo[1]+10);X.closePath()};
-    ink(shoe,shoeC,shoeC,{sx:0,sy:2.2});
-    X.save();X.fillStyle=cleats?'#111015':mix(shoeC,'#000000',.18);X.fillRect(fo[0]-11,fo[1]+8,22,2.6);if(cleats){X.fillStyle='#d6d1dc';[-7,-1,5].forEach(dx=>X.fillRect(fo[0]+dx,fo[1]+10.4,2.4,1.6))}
-    X.strokeStyle=fLine(shoeC);X.lineWidth=1;X.beginPath();for(let i=0;i<3;i++){X.moveTo(fo[0]-3,fo[1]+1.6+i*2);X.lineTo(fo[0]+3,fo[1]+1.6+i*2)}X.stroke();
-    X.fillStyle=mix(kit,'#ffffff',.15);X.fillRect(fo[0]+side*4.5-1.5,fo[1]+2,3,5);X.restore();return fo};
-  const fL=leg(-1,p.lh==null?-4:p.lh,p.lk==null?-2:p.lk,p.ll),fR=leg(1,p.rh==null?4:p.rh,p.rk==null?2:p.rk,p.rl);
-  // ---------- Torse (maillot du sport) ----------
-  X.save();X.rotate((p.lean||0)*Math.PI/180);
-  const tank=sp==='basket',torso=()=>{X.beginPath();X.moveTo(-20*SW,-40);X.quadraticCurveTo(-25*SW,-20,-22*bw,4);X.quadraticCurveTo(0,10,22*bw,4);X.quadraticCurveTo(25*SW,-20,20*SW,-40);X.quadraticCurveTo(0,-46,-20*SW,-40);X.closePath()};
-  ink(torso,kit,kit,{sx:2.4,sy:2.2});
-  X.save();torso();X.clip();
-  if(pat===1){X.fillStyle=K2;[-30,-18,-6].forEach(y=>X.fillRect(-40,y,80,6))}
-  if(pat===2){X.fillStyle=K2;X.beginPath();X.ellipse(-24*SW,-38,13,10,0,0,Math.PI*2);X.ellipse(24*SW,-38,13,10,0,0,Math.PI*2);X.fill()}
-  // ombre sous la poitrine et bas du maillot
-  X.fillStyle='rgba(91,74,134,.22)';X.fillRect(-40,-4,80,12);X.restore();
-  if(tank){ink(()=>{X.beginPath();X.moveTo(-10,-43);X.quadraticCurveTo(0,-27,10,-43);X.quadraticCurveTo(0,-38,-10,-43)},sk,sk,{sx:0,sy:1});stripe([[-11,-43],[0,-28],[11,-43]],K2,2)}
-  else{ink(()=>{X.beginPath();X.moveTo(-9,-43);X.quadraticCurveTo(0,-30,9,-43);X.quadraticCurveTo(0,-38,-9,-43)},sk,sk,{sx:0,sy:1});stripe([[-10,-43],[0,-31],[10,-43]],K2,2.4)}
-  if(C.num!=null&&C.num!==''){X.save();X.font='900 14px -apple-system,system-ui,sans-serif';X.textAlign='center';X.textBaseline='middle';X.lineWidth=3;X.strokeStyle=fLine(kit);X.strokeText(C.num,0,-18);X.fillStyle=pat===1?kit:K2;X.fillText(C.num,0,-18);X.restore()}
-  // ---------- Bras ----------
-  const arm=(side,sh,elb)=>{const s=[side*20*SW,-35],e=fPlus(s,fVec(sh,16)),h=fPlus(e,fVec(elb,15)),man=gear===1||gear===3;
-    ink(cap2(s,e,7.4*bw,6.6*bw),man&&tank?'#2a2631':sk,sk);ink(cap2(e,h,6.6*bw,5.8*bw),man?'#2a2631':sk,sk);
-    if(!tank)ink(cap2(s,[s[0]+(e[0]-s[0])*.62,s[1]+(e[1]-s[1])*.62],8.6*bw,7.8*bw),kit,kit);
-    if(acc===2||acc===3)ink(cap2([e[0]+(h[0]-e[0])*.6,e[1]+(h[1]-e[1])*.6],[e[0]+(h[0]-e[0])*.82,e[1]+(h[1]-e[1])*.82],6.4*bw,6.2*bw),K2,K2,{sx:0,sy:1});
-    if(acc===4&&side<0)ink(cap2([s[0]+(e[0]-s[0])*.55,s[1]+(e[1]-s[1])*.55],[s[0]+(e[0]-s[0])*.8,s[1]+(e[1]-s[1])*.8],7.4*bw,7.2*bw),'#ffc83d','#ffc83d',{sx:0,sy:1});
-    ink(el(h[0],h[1]+2.4,6.6*bw,6.4*bw),sk,sk,{sx:1.2,sy:1.4});return h};
-  const hL=arm(-1,p.la==null?-16:p.la,p.le==null?-6:p.le),hR=arm(1,p.ra==null?16:p.ra,p.re==null?6:p.re);
-  X.restore();
-  // ---------- Tête ----------
-  X.save();X.translate(0,-40);X.rotate((p.tilt||0)*Math.PI/180);X.translate(0,40);
-  const hg=()=>{const g=X.createLinearGradient(0,-150,0,-30);g.addColorStop(0,fLite(hc));g.addColorStop(.25,hc);g.addColorStop(1,mix(hc,'#3b2f6a',.3));return g};
-  const hair=(path,o)=>ink(path,hg(),hc,o||{sx:2.4,sy:2.8});
-  // cheveux de derrière
-  if(st===5)hair(()=>{X.beginPath();for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=i%2?54:58;X.lineTo(Math.cos(a)*r,-106+Math.sin(a)*r*.92)}X.closePath()});
-  if(st===7)hair(()=>{X.beginPath();X.moveTo(-42,-112);X.bezierCurveTo(-60,-60,-56,-22+sway,-40,4+sway);X.bezierCurveTo(-30,8,-22,-10,-20,-32);X.lineTo(20,-32);X.bezierCurveTo(22,-10,30,8,40,4-sway);X.bezierCurveTo(56,-22-sway,60,-60,42,-112);X.closePath()});
-  if(st===1)hair(()=>{X.beginPath();X.moveTo(-8,-144);X.bezierCurveTo(-56,-152,-68,-102,-58,-64+sway);X.bezierCurveTo(-52,-36+sway,-64,-16+sway,-54,0+sway);X.bezierCurveTo(-42,-12,-40,-44,-42,-72);X.bezierCurveTo(-38,-112,-28,-130,-8,-144)});
-  if(st===2)hair(()=>{X.beginPath();for(let i=0;i<18;i++){const a=i/18*Math.PI*2,r=i%2?44:48;X.lineTo(Math.cos(a)*r,-100+Math.sin(a)*r*.95)}X.closePath()});
-  if(st!==5&&st!==2&&st!==3&&st!==8)hair(el(0,-100,46,43));
-  if(st===6)hair(el(0,-147,14,12));
-  // oreilles et visage
-  [-1,1].forEach(s=>ink(el(s*40,-86,5.6,7.6),sk,sk,{sx:-s*1.2,sy:1}));
-  const face=()=>{const j=boy?[41,-70,26,-56]:[41,-74,20,-56];X.beginPath();X.moveTo(-41,-98);X.bezierCurveTo(-41,-140,41,-140,41,-98);X.bezierCurveTo(j[0],j[1],j[2],j[3],0,-55);X.bezierCurveTo(-j[2],j[3],-j[0],j[1],-41,-98);X.closePath()};
-  ink(face,sk,sk,{sx:1.2,sy:1.6});
-  // pilosité
-  if(C.fac){X.save();face();X.clip();X.fillStyle=mix(hc,sk,.18);X.beginPath();
-    if(C.fac===1){X.moveTo(-40,-82);X.quadraticCurveTo(-30,-56,0,-52);X.quadraticCurveTo(30,-56,40,-82);X.quadraticCurveTo(30,-64,12,-66);X.quadraticCurveTo(0,-60,-12,-66);X.quadraticCurveTo(-30,-64,-40,-82)}
-    else if(C.fac===2){X.ellipse(-4.5,-67.5,5,2,.2,0,Math.PI*2);X.ellipse(4.5,-67.5,5,2,-.2,0,Math.PI*2)}else X.ellipse(0,-56,6,4,0,0,Math.PI*2);X.fill();X.restore()}
-  // joues
-  X.save();X.fillStyle=boy?'rgba(255,110,120,.16)':'rgba(255,110,120,.34)';if(f==='happy'||f==='shout')X.fillStyle='rgba(255,100,110,.42)';[-1,1].forEach(s=>{X.beginPath();X.ellipse(s*25,-69,7,3.8,0,0,Math.PI*2);X.fill()});X.restore();
-  // yeux
-  const eye=s=>{const cx=s*17,cy=-77;X.save();X.strokeStyle=INK;X.lineCap='round';X.lineJoin='round';
-    if(f==='happy'){X.lineWidth=3;X.beginPath();X.moveTo(cx-8,cy+2);X.quadraticCurveTo(cx,cy-9,cx+8,cy+2);X.stroke();X.restore();return}
-    if(f==='blink'||f==='sleep'){X.lineWidth=2.6;X.beginPath();X.moveTo(cx-8,cy);X.quadraticCurveTo(cx,cy+6,cx+8,cy);X.stroke();X.restore();return}
-    if(f==='shout'||f==='strain'){X.lineWidth=3;X.beginPath();X.moveTo(cx-s*7,cy-7);X.lineTo(cx+s*6,cy);X.lineTo(cx-s*7,cy+7);X.stroke();X.restore();return}
-    if(f==='dizzy'){X.lineWidth=2;X.beginPath();for(let a=0;a<14;a+=.5){const r=a*.55;X.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}X.stroke();X.restore();return}
-    if(boy){X.translate(cx,cy);X.scale(1.04,.8);X.translate(-cx,-cy)}
-    const sh=()=>{X.beginPath();X.moveTo(cx-9,cy-6);X.quadraticCurveTo(cx,cy-11,cx+9,cy-6);X.quadraticCurveTo(cx+10,cy+10,cx,cy+11);X.quadraticCurveTo(cx-10,cy+10,cx-9,cy-6);X.closePath()};
-    X.save();sh();X.fillStyle='#ffffff';X.fill();X.clip();
-    const g=X.createLinearGradient(0,cy-11,0,cy+11);g.addColorStop(0,mix(ey,'#140c22',.72));g.addColorStop(.48,ey);g.addColorStop(1,mix(ey,'#ffffff',.55));
-    X.fillStyle=g;X.beginPath();X.ellipse(cx+s*.5,cy+1.5,8,10.5,0,0,Math.PI*2);X.fill();
-    X.fillStyle=mix(ey,'#100818',.78);X.beginPath();X.ellipse(cx+s*.5,cy-.5,4,5.5,0,0,Math.PI*2);X.fill();
-    X.fillStyle='#ffffff';X.beginPath();X.ellipse(cx-3+s*.5,cy-4,3.2,3.8,-.3,0,Math.PI*2);X.fill();X.beginPath();X.arc(cx+4,cy+6,1.6,0,Math.PI*2);X.fill();
-    X.fillStyle='rgba(255,255,255,.5)';X.beginPath();X.arc(cx-1,cy+4,1,0,Math.PI*2);X.fill();
-    if(f==='focus'||f==='tired'||f==='worried'){X.fillStyle=sk;X.beginPath();const lid=f==='tired'?-1:-6;X.moveTo(cx-12,cy-14);X.lineTo(cx+12,cy-14);X.lineTo(cx+12,cy+lid+(f==='focus'?s*3:0));X.lineTo(cx-12,cy+lid-(f==='focus'?s*3:0));X.closePath();X.fill()}
-    X.restore();
-    X.lineWidth=boy?2.8:3.2;X.beginPath();
-    if(f==='focus'){X.moveTo(cx-10,cy-6-s*3);X.lineTo(cx+10,cy-6+s*3)}else if(f==='tired'){X.moveTo(cx-10,cy-1);X.quadraticCurveTo(cx,cy-3,cx+10,cy-1)}else{X.moveTo(cx-10,cy-5);X.quadraticCurveTo(cx,cy-12,cx+10,cy-5);if(!boy)X.lineTo(cx+s*12.5,cy-8)}X.stroke();
-    X.lineWidth=1.2;X.strokeStyle=mix(INK,'#ffffff',.25);X.beginPath();X.moveTo(cx-6,cy+11.5);X.quadraticCurveTo(cx,cy+13,cx+6,cy+11.5);X.stroke();
-    if(!boy){X.strokeStyle='#e0566b';X.lineWidth=1.3;X.beginPath();X.moveTo(cx+s*7,cy-5.5);X.lineTo(cx+s*11,cy-7.5);X.stroke()}X.restore()};
-  eye(-1);eye(1);
-  // sourcils
-  X.save();X.strokeStyle=mix(hc,INK,.45);X.lineWidth=boy?3.2:2;X.lineCap='round';[-1,1].forEach(s=>{X.beginPath();
-    if(f==='focus'||f==='shout'||f==='strain'){X.moveTo(s*26,-96);X.lineTo(s*10,-89)}else if(f==='worried'||f==='tired'){X.moveTo(s*26,-89);X.lineTo(s*10,-95)}else if(boy){X.moveTo(s*26,-93);X.lineTo(s*10,-92)}else{X.moveTo(s*25,-93);X.quadraticCurveTo(s*17,-96,s*10,-93)}X.stroke()});X.restore();
-  // bouche et nez
-  X.save();X.strokeStyle=INK;X.fillStyle='#6e2433';X.lineWidth=1.6;X.lineCap='round';
-  if(f==='happy'){X.beginPath();X.moveTo(-5.5,-66);X.quadraticCurveTo(0,-57,5.5,-66);X.closePath();X.fill();X.stroke();X.fillStyle='#ff8a95';X.beginPath();X.ellipse(0,-61,2.4,1.3,0,0,Math.PI*2);X.fill()}
-  else if(f==='shout'||f==='strain'){X.beginPath();X.ellipse(0,-63,4.6,4.2,0,0,Math.PI*2);X.fill();X.stroke();X.fillStyle='#ff8a95';X.beginPath();X.ellipse(0,-61,2.6,1.6,0,0,Math.PI*2);X.fill()}
-  else if(f==='tired'){X.beginPath();X.ellipse(0,-63,2.6,2.2,0,0,Math.PI*2);X.fill();X.stroke()}
-  else if(f==='worried'||f==='dizzy'){X.beginPath();X.moveTo(-4,-63);X.quadraticCurveTo(-2,-66,0,-63);X.quadraticCurveTo(2,-60,4,-63);X.stroke()}
-  else{X.beginPath();X.moveTo(-3,-64);X.quadraticCurveTo(0,-62,3,-64);X.stroke()}
-  X.strokeStyle=mix(sk,'#9a4a40',.5);X.lineWidth=1.2;X.beginPath();X.moveTo(0,-74);X.lineTo(-1,-72);X.stroke();X.restore();
-  // calotte et frange (selon la coiffure)
-  const fringe=(tips,root)=>{tips.forEach(([tx,ty],i)=>{const ln=i%2?-3:3;X.quadraticCurveTo(tx+7+ln,ty-12,tx+sway*.2+ln*.6,ty);X.quadraticCurveTo(tx-1,ty-14,tx-9,root)})};
-  const capF=()=>{X.beginPath();
-    if(st===3){X.moveTo(-43,-102);X.bezierCurveTo(-46,-150,46,-150,43,-102);X.quadraticCurveTo(0,-118,-43,-102);X.closePath();return}
-    if(st===8){X.moveTo(-36,-108);X.lineTo(-40,-126);X.lineTo(-30,-138);X.lineTo(-24,-150);X.lineTo(-10,-144);X.lineTo(-2,-156);X.lineTo(10,-146);X.lineTo(22,-152);X.lineTo(28,-138);X.lineTo(40,-128);X.lineTo(37,-108);fringe([[26,-110],[14,-106],[2,-110],[-10,-106],[-22,-110]],-120);X.closePath();return}
-    X.moveTo(-44,-92);
-    if(st===0){X.lineTo(-48,-120);X.lineTo(-36,-128);X.lineTo(-38,-142);X.lineTo(-20,-136);X.lineTo(-14,-152);X.lineTo(0,-140);X.lineTo(12,-154);X.lineTo(18,-138);X.lineTo(36,-144);X.lineTo(36,-128);X.lineTo(50,-122);X.lineTo(44,-92)}
-    else if(st===2||st===5){for(let i=0;i<=10;i++){const a=Math.PI+i/10*Math.PI,r=i%2?48:52;X.lineTo(Math.cos(a)*r,-100+Math.sin(a)*r*.98)}}
-    else X.bezierCurveTo(-50,-150,50,-150,44,-92);
-    X.quadraticCurveTo(46,-70,40,-58+sway*.3);X.quadraticCurveTo(38,-80,32,-94);
-    fringe(st===4?[[26,-84],[14,-90],[2,-96],[-10,-102],[-22,-106]]:st===0?[[22,-93],[10,-90],[-2,-95],[-14,-91],[-26,-96]]:st===2||st===5?[[22,-98],[8,-94],[-6,-98],[-20,-95]]:[[22,-95],[10,-92],[-2,-97],[-14,-93],[-26,-98]],-116);
-    X.quadraticCurveTo(-34,-96,-34,-90);X.quadraticCurveTo(-40,-72,-40,-58-sway*.3);X.quadraticCurveTo(-46,-72,-44,-92);X.closePath()};
-  if(st===8){X.save();X.globalAlpha=.3;X.fillStyle=hc;[-1,1].forEach(s=>{X.beginPath();X.ellipse(s*36,-104,9,15,s*.25,0,Math.PI*2);X.fill()});X.restore()}
-  if(st===3){X.save();X.globalAlpha=.35;face();X.clip();X.fillStyle=hc;X.beginPath();X.ellipse(0,-118,46,18,0,0,Math.PI*2);X.fill();X.restore()}else hair(capF,{sx:2.6,sy:3});
-  if(st!==3){X.save();capF();X.clip();X.strokeStyle='rgba(255,255,255,.42)';X.lineWidth=4;X.lineCap='round';X.beginPath();X.ellipse(0,-112,30,22,0,Math.PI*1.12,Math.PI*1.45);X.stroke();X.lineWidth=2;X.beginPath();X.ellipse(0,-112,30,22,0,Math.PI*1.55,Math.PI*1.68);X.stroke();X.restore()}
-  if(st===1)ink(el(-32,-140,6,5),K2,K2,{sx:0,sy:1});
-  if(acc===1||acc===3||acc===5){const bc=acc===5?'#ffc83d':K2;ink(()=>{X.beginPath();X.moveTo(-43,-104);X.quadraticCurveTo(0,-122,43,-104);X.lineTo(44,-97);X.quadraticCurveTo(0,-115,-44,-97);X.closePath()},bc,bc,{sx:0,sy:1.2})}
-  X.restore();
-  X.restore();
-  return{head:[(p.x||0),-96+(p.bob||0)-(p.air||0)],hL:[hL[0]+(p.x||0),hL[1]+(p.bob||0)-(p.air||0)],hR:[hR[0]+(p.x||0),hR[1]+(p.bob||0)-(p.air||0)],feet:[fL,fR]}}
-// Ballon (coordonnées du terrain, origine au bassin au repos)
-function ballF(X,sp,b,air){const [bx,by]=b,r=sp==='rugby'?0:13,ln=(w,c)=>{X.lineWidth=w;X.strokeStyle=c};
-  X.save();X.lineJoin='round';
-  if(sp==='rugby'){X.translate(bx,by);X.rotate(-.5);X.beginPath();X.ellipse(0,0,14,9.5,0,0,Math.PI*2);const g=X.createRadialGradient(-4,-4,2,0,0,14);g.addColorStop(0,'#d08a4a');g.addColorStop(1,'#8a5226');X.fillStyle=g;X.fill();ln(2.2,INK);X.stroke();
-    ln(1.6,'#ffffff');X.beginPath();X.moveTo(-6,-1);X.lineTo(6,-1);for(let i=-4;i<=4;i+=2.6){X.moveTo(i,-3.4);X.lineTo(i,1.4)}X.stroke()}
-  else{const c={basket:['#ffb27a','#ee7a36'],volley:['#ffffff','#e8e2ee'],foot:['#ffffff','#e6e0ea']}[sp]||['#ffffff','#dddddd'];const g=X.createRadialGradient(bx-5,by-6,2,bx,by,r);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);
-    X.beginPath();X.arc(bx,by,r,0,Math.PI*2);X.fillStyle=g;X.fill();X.save();X.clip();
-    if(sp==='basket'){ln(1.5,'#7a3410');X.beginPath();X.moveTo(bx-r,by);X.lineTo(bx+r,by);X.moveTo(bx,by-r);X.lineTo(bx,by+r);X.stroke();X.beginPath();X.ellipse(bx-r*.95,by,r*.55,r*.95,0,-1.2,1.2);X.stroke();X.beginPath();X.ellipse(bx+r*.95,by,r*.55,r*.95,0,Math.PI-1.2,Math.PI+1.2);X.stroke()}
-    else if(sp==='volley'){ln(4,'#3a6fd8');X.beginPath();X.arc(bx+9,by-9,13,1.7,3.3);X.stroke();ln(4,'#ffc83d');X.beginPath();X.arc(bx-10,by+6,13,-.7,.9);X.stroke()}
-    else{X.fillStyle='#1b1418';X.beginPath();for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;X.lineTo(bx+Math.cos(a)*4.6,by+Math.sin(a)*4.6)}X.fill();[[0,-12],[11,-4],[7,10],[-7,10],[-11,-4]].forEach(([dx,dy])=>{X.beginPath();X.arc(bx+dx,by+dy,3.4,0,Math.PI*2);X.fill()})}
-    X.restore();X.beginPath();X.arc(bx,by,r,0,Math.PI*2);ln(2.2,INK);X.stroke();X.fillStyle='rgba(255,255,255,.5)';X.beginPath();X.ellipse(bx-4.5,by-5.5,3.6,2.2,-.6,0,Math.PI*2);X.fill()}
-  X.restore()}
-// Effets manga
-function fxF(X,p,R,sp){const H=R.head,B=p.ball&&!p.bb?p.ball:p.ball&&p.bb?[p.ball[0]+(p.x||0),p.ball[1]+(p.bob||0)-(p.air||0)]:null;
-  const star=(cx,cy,r,c)=>{X.fillStyle=c;X.beginPath();X.moveTo(cx,cy-r);X.quadraticCurveTo(cx,cy,cx+r,cy);X.quadraticCurveTo(cx,cy,cx,cy+r);X.quadraticCurveTo(cx,cy,cx-r,cy);X.quadraticCurveTo(cx,cy,cx,cy-r);X.fill()};
-  (p.fx||[]).forEach(e=>{X.save();X.lineCap='round';
-    if(e==='speed'){X.strokeStyle='rgba(255,255,255,.55)';[[-100,-120,40],[-104,-60,52],[-96,10,34],[66,-100,40],[60,-30,48],[70,30,30]].forEach(([x0,y0,l],i)=>{X.lineWidth=i%2?1.6:2.4;X.strokeStyle=i%3?'rgba(255,255,255,.55)':'rgba(255,90,76,.75)';X.beginPath();X.moveTo(x0,y0);X.lineTo(x0+l,y0);X.stroke()})}
-    else if(e==='hit'&&B){for(let i=0;i<10;i++){const a=i*Math.PI/5;X.strokeStyle=i%2?'#ffc83d':'#ffffff';X.lineWidth=i%2?2:3;X.beginPath();X.moveTo(B[0]+Math.cos(a)*17,B[1]+Math.sin(a)*17);X.lineTo(B[0]+Math.cos(a)*27,B[1]+Math.sin(a)*27);X.stroke()}}
-    else if(e==='bolt'&&B){const Z=[[B[0]+26,B[1]-40],[B[0]+12,B[1]-20],[B[0]+30,B[1]-16],[B[0]+8,B[1]+8]];[['#ffc83d',6],['#ffffff',2.4]].forEach(([c,w])=>{X.strokeStyle=c;X.lineWidth=w;X.lineJoin='round';X.beginPath();Z.forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.stroke()})}
-    else if(e==='bonk'&&B){star(B[0]-18,B[1]+4,6,'#ffffff');star(B[0]+18,B[1]+2,5,'#ffffff')}
-    else if(e==='trail'&&B){const tr=p.tr||[-14,-10];for(let i=1;i<=3;i++){X.globalAlpha=.42-i*.11;X.fillStyle=sp==='basket'?'#ff8a3d':sp==='rugby'?'#a0652f':'#ffffff';X.beginPath();X.arc(B[0]+tr[0]*i,B[1]+tr[1]*i,12-i*2,0,Math.PI*2);X.fill()}}
-    else if(e==='stars')[[H[0]-30,H[1]-58],[H[0]+4,H[1]-70],[H[0]+36,H[1]-56]].forEach(([a,b],i)=>star(a,b,i===1?8:6,i===1?'#ffffff':'#ffc83d'));
-    else if(e==='sweat'){[[H[0]-50,H[1]-20,4.6],[H[0]+52,H[1]-28,3.6]].forEach(([a,b,r])=>{X.fillStyle='#9fe0ff';X.strokeStyle='#2f86c4';X.lineWidth=1.6;X.beginPath();X.moveTo(a,b-r*2.3);X.quadraticCurveTo(a+r*1.3,b,a,b+r);X.quadraticCurveTo(a-r*1.3,b,a,b-r*2.3);X.fill();X.stroke()})}
-    else if(e==='puff'){X.fillStyle='rgba(255,255,255,.75)';[[H[0]+12,H[1]+40,6],[H[0]+22,H[1]+36,4.4],[H[0]+30,H[1]+33,3]].forEach(([a,b,r])=>{X.beginPath();X.arc(a,b,r,0,Math.PI*2);X.fill()})}
-    else if(e==='spark'){star(H[0]+58,H[1]-46,11,'#ffffff');star(H[0]-56,H[1]-30,7,'#ffc83d');star(H[0]+46,H[1]+10,5,'#ffc83d')}
-    else if(e==='dust'){X.fillStyle='rgba(214,209,220,.6)';[[-34,FGR-4,6],[-46,FGR-10,4],[34,FGR-4,6],[46,FGR-10,4]].forEach(([a,b,r])=>{X.beginPath();X.arc(a+(p.x||0),b,r,0,Math.PI*2);X.fill()})}
-    else if(e==='shock'){const c=B||[(p.x||0),0];X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=2.4;for(let i=0;i<10;i++){const a=i*Math.PI/5;X.beginPath();X.moveTo(c[0]+Math.cos(a)*34,c[1]+Math.sin(a)*34);X.lineTo(c[0]+Math.cos(a)*46,c[1]+Math.sin(a)*46);X.stroke()}}
-    else if(e==='z1'||e==='z2'){X.fillStyle='#d6d1dc';X.strokeStyle=INK;X.lineWidth=3;X.font='900 16px -apple-system,system-ui,sans-serif';X.strokeText('z',H[0]+40,H[1]-44);X.fillText('z',H[0]+40,H[1]-44);if(e==='z2'){X.font='900 24px -apple-system,system-ui,sans-serif';X.strokeText('Z',H[0]+52,H[1]-62);X.fillText('Z',H[0]+52,H[1]-62)}}
-    X.restore()})}
-// ---------- Animations de face (poses clés) ----------
-const ks=(o,ms)=>Object.assign({},o,{ms});
-const CR={bob:6,lh:-16,lk:8,rh:16,rk:-8};
-const DR={bob:4,lh:-14,lk:6,rh:14,rk:-6,face:'focus'};
-const RN=[{bob:-3,ll:.75,lh:-8,lk:-6,rh:6,rk:4,la:-34,le:-70},{bob:0},{bob:-3,rl:.75,rh:8,rk:6,lh:-6,lk:-4,la:-10,le:-30},{bob:0}];
-const CAR={ra:22,re:-64,ball:[22,-16],bb:1};
-const FANIM={
- volley:[
-  [ks(Object.assign({},CR,{la:-36,le:-24,ra:36,re:24,face:'focus',ball:[22,-210]}),240),ks({air:10,lh:-6,lk:8,rh:6,rk:-8,la:-150,le:-170,ra:160,re:190,face:'strain',ball:[18,-176]},160),
-   ks({air:10,la:-150,le:-170,ra:120,re:60,face:'dizzy',ball:[4,-150],fx:['bonk']},150),ks({tilt:-8,la:-60,le:-90,ra:60,re:90,face:'dizzy',ball:[70,-80],fx:['stars']},220),
-   ks({tilt:-6,la:-60,le:-90,ra:60,re:90,face:'dizzy',ball:[76,53],fx:['stars']},220),ks({face:'worried',ball:[82,53],fx:['sweat']},700)],
-  [ks(Object.assign({},CR,{la:-38,le:-26,ra:38,re:26,face:'focus',ball:[26,-200]}),220),ks({air:24,lh:-6,lk:10,rh:6,rk:-10,la:-150,le:-170,ra:160,re:200,face:'focus',ball:[28,-150]},200),
-   ks({air:28,lh:-6,lk:12,rh:6,rk:-12,la:-120,le:-140,ra:150,re:120,face:'shout',ball:[32,-126],fx:['hit']},110),ks({air:20,la:-40,le:-20,ra:40,re:20,face:'shout',ball:[60,20],fx:['trail'],tr:[-9,-14]},140),
-   ks(Object.assign({},CR,{face:'happy',sq:[1.06,.95],fx:['dust']}),180),ks({face:'happy'},560)],
-  [ks(Object.assign({},CR,{bob:8,la:-44,le:-34,ra:44,re:34,face:'focus',ball:[30,-214]}),220),ks({air:40,lh:-6,lk:10,rh:6,rk:-10,la:-150,le:-170,ra:165,re:205,face:'focus',ball:[32,-160]},200),
-   ks({air:46,lh:-6,lk:12,rh:6,rk:-12,la:-120,le:-140,ra:150,re:120,face:'shout',ball:[34,-136],fx:['hit','speed']},90),ks({air:32,la:-40,le:-20,ra:40,re:20,face:'shout',ball:[80,40],fx:['trail','speed'],tr:[-12,-18]},110),
-   ks(Object.assign({},CR,{face:'happy',sq:[1.08,.93],fx:['dust']}),170),ks({face:'happy',ra:150,re:175,fx:['spark']},620)]],
- basket:[
-  [ks(Object.assign({},DR,{ra:40,re:-20,ball:[44,14]}),180),ks(Object.assign({},DR,{ra:30,re:10,ball:[44,40]}),140),ks(Object.assign({},DR,{ra:26,re:24,ball:[30,53],face:'worried'}),140),
-   ks(Object.assign({},DR,{ra:60,re:60,ball:[66,53],face:'worried'}),160),ks(Object.assign({},DR,{x:10,tilt:8,ra:80,re:80,ball:[96,53],face:'worried',fx:['sweat']}),220),ks({face:'worried',ball:[104,53],fx:['sweat']},600)],
-  [ks(Object.assign({},DR,{ra:40,re:-20,ball:[44,14]}),160),ks(Object.assign({},DR,{bob:5,ra:30,re:10,ball:[44,38]}),130),ks(Object.assign({},DR,{bob:5.5,ra:26,re:22,ball:[44,53]}),110),ks(Object.assign({},DR,{bob:5,ra:30,re:8,ball:[44,34]}),130)],
-  [ks(Object.assign({},DR,{ra:40,re:-20,ball:[44,14]}),110),ks(Object.assign({},DR,{bob:6,ra:26,re:24,ball:[2,53],fx:['speed']}),90),ks(Object.assign({},DR,{la:-40,le:20,ra:16,re:6,ball:[-44,14]}),110),
-   ks(Object.assign({},DR,{bob:6,la:-26,le:-24,ball:[-2,53],fx:['speed']}),90),ks(Object.assign({},DR,{ra:40,re:-20,ball:[44,14]}),110),ks(Object.assign({},DR,{bob:6,ra:26,re:24,ball:[44,53]}),90),
-   ks({face:'happy',ra:150,re:175,ball:[44,53],fx:['spark']},560)]],
- foot:[
-  [ks({la:-30,le:10,ra:30,re:-10,face:'focus',ball:[0,-40]},220),ks({ball:[12,20]},140),ks({rl:.85,rh:10,rk:-2,face:'strain',ball:[14,28]},110),ks({tilt:-10,lean:-8,la:-120,le:-150,ra:120,re:150,face:'worried',ball:[-90,-90]},170),
-   ks({tilt:-8,lean:-10,x:-6,lh:-12,lk:-6,rh:20,rk:14,la:-100,le:-130,ra:100,re:130,face:'worried',ball:[-90,53]},200),ks({face:'worried',ball:[-96,53],fx:['sweat']},700)],
-  [ks({la:-24,le:8,ra:24,re:-8,face:'focus',ball:[12,-30]},170),ks({ball:[13,14]},120),ks({rl:.85,rh:10,rk:-2,face:'focus',ball:[14,26]},120),ks({ball:[0,-24]},170),
-   ks({ball:[-12,14]},120),ks({ll:.85,lh:-10,lk:2,face:'focus',ball:[-14,26]},120),ks({ball:[2,-26]},170)],
-  [ks({la:-24,le:8,ra:24,re:-8,face:'focus',ball:[12,-30]},150),ks({ball:[13,14]},100),ks({rl:.85,rh:10,rk:-2,face:'focus',ball:[14,26]},100),ks({ball:[0,-120]},170),
-   ks({tilt:-4,face:'focus',ball:[0,-160],fx:['hit']},110),ks({ball:[16,10]},150),ks({rh:62,rk:74,lean:-8,la:-50,le:-20,face:'shout',ball:[40,40],fx:['hit','speed']},90),
-   ks({rh:70,rk:84,lean:-10,la:-60,le:-30,face:'shout',ball:[110,10],fx:['trail','speed'],tr:[-16,6]},90),ks({face:'happy',ra:150,re:175,fx:['spark']},560)]],
- rugby:[
-  [ks(Object.assign({},RN[0],CAR,{face:'focus'}),160),ks(Object.assign({},RN[2],CAR,{face:'focus'}),160),ks({tilt:12,lean:10,x:8,la:-110,le:-150,ra:110,re:150,face:'worried',ball:[60,-30]},150),
-   ks({tilt:8,lean:6,x:6,la:-80,le:-110,ra:80,re:110,face:'worried',ball:[70,53]},170),ks({face:'worried',ball:[76,53],fx:['sweat']},700)],
-  RN.map(r=>ks(Object.assign({},r,CAR,{face:'focus'}),110)),
-  RN.map((r,i)=>ks(Object.assign({},r,CAR,{x:[0,-12,0,12][i],face:i%2?'shout':'focus',fx:['speed']}),80)).concat([ks({la:-150,le:-175,ra:150,re:175,ball:[0,-150],bb:1,face:'happy',fx:['spark']},560)])]};
-const FMOOD={
- sleep:[ks({tilt:12,bob:1,la:-10,le:-4,ra:10,re:4,face:'sleep',fx:['z1']},900),ks({tilt:14,bob:2.4,la:-10,le:-4,ra:10,re:4,face:'sleep',fx:['z1','z2']},900)],
- tired:[ks({bob:12,lh:-22,lk:12,rh:22,rk:-12,la:-8,le:14,ra:8,re:-14,tilt:6,face:'tired',fx:['sweat','puff']},460),ks({bob:13,lh:-22,lk:12,rh:22,rk:-12,la:-8,le:14,ra:8,re:-14,tilt:6,face:'tired',fx:['sweat']},460),
-  ks({bob:12,lh:-22,lk:12,rh:22,rk:-12,la:-8,le:14,ra:8,re:-14,tilt:6,face:'tired',fx:['sweat','puff']},460),ks({ra:150,re:262,face:'tired',fx:['sweat']},360),ks({ra:150,re:262,face:'happy'},600),ks({face:'happy'},500)],
- proud:[ks(Object.assign({},CR,{la:-30,ra:30,face:'happy'}),160),ks({air:30,lh:-10,lk:14,rh:10,rk:-14,la:-160,le:-175,ra:160,re:175,face:'happy',fx:['spark']},240),ks(Object.assign({},CR,{face:'happy',sq:[1.07,.94],fx:['dust']}),160),
-  ks({face:'happy',ra:150,re:175},340),ks({air:22,lh:-10,lk:14,rh:10,rk:-14,la:-160,le:-175,ra:160,re:175,face:'happy'},220),ks(Object.assign({},CR,{face:'happy'}),150),ks({face:'happy',la:-150,le:-170,ra:150,re:170,fx:['spark']},800)]};
-// Techniques : geste maîtrisé du sport avec éclair à l’impact et onde de choc à la réception
-const techAnimF=id=>{const sp={v:'volley',b:'basket',f:'foot',r:'rugby'}[id[0]];return FANIM[sp][2].map(k=>Object.assign({},k,{fx:[...(k.fx||[]),...((k.fx||[]).includes('hit')?['bolt']:[]),...((k.fx||[]).includes('dust')||(k.fx||[]).includes('spark')?['shock']:[])]}))};
-// Interpolation adoucie entre poses clés, clignements pendant les pauses
-function expandF(A){const out=[],num=['x','bob','air','lean','tilt','sway','la','le','ra','re','lh','lk','rh','rk','ll','rl'],dflt={la:-16,le:-6,ra:16,re:6,lh:-4,lk:-2,rh:4,rk:2};
-  A.forEach((a,i)=>{const b=A[i+1]||A[0],n=Math.max(1,Math.round(a.ms/34));
-    for(let j=0;j<n;j++){const t=j/n,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,o=Object.assign({},a,{ms:Math.round(a.ms/n),fx:j===0?a.fx:(a.fx||[]).filter(x=>['speed','stars','sweat','z1','z2','trail'].includes(x))});
-      num.forEach(k=>{const va=a[k]==null?(dflt[k]||0):a[k],vb=b[k]==null?(dflt[k]||0):b[k];o[k]=va+(vb-va)*e});
-      if(a.ball&&b.ball&&!!a.bb===!!b.bb&&Math.hypot(a.ball[0]-b.ball[0],a.ball[1]-b.ball[1])<130)o.ball=[a.ball[0]+(b.ball[0]-a.ball[0])*e,a.ball[1]+(b.ball[1]-a.ball[1])*e];
-      if(a.sq&&j>n/2)o.sq=null;o.sway=Math.sin((out.length)*.35)*2+(o.air||0)*.05;out.push(o)}
-    if(a.ms>=450&&(!a.face||a.face==='norm'||a.face==='focus')){const last=out[out.length-1];out.splice(out.length-1,0,Object.assign({},last,{face:'blink',ms:110}))}});
-  return out}
-// ---------- Animations (poses clés ; balle : [x,y] absolu, ou 'nh' main avant, 'fh' main arrière, 'head', 'foot', 'ffoot', 'carry') ----------
-const SPB={x:32,y:50,lean:8,nt:6,ns:-4,ft:-8,fs:-14,nu:8,nf:26,fu:-8,ff:20};
-const kp=(o,ms)=>Object.assign({},SPB,o,{ms});
-const DRB={lean:22,nt:40,ns:-8,ft:-18,fs:-42,nu:28,nf:8,fu:-30,ff:50};
-const RUN=[{lean:24,nt:55,ns:-10,ft:-30,fs:-70,fu:-40,ff:-10},{lean:22,nt:15,ns:-20,ft:10,fs:-30,fu:10,ff:60},{lean:24,nt:-30,ns:-70,ft:55,fs:-10,fu:40,ff:90},{lean:22,nt:10,ns:-30,ft:15,fs:-20,fu:-10,ff:40}];
-const CARRY={nu:-10,nf:110,ball:'carry'};
-const SPANIM={
- volley:[
-  [kp({lean:10,nt:24,ns:-20,ft:-20,fs:-50,nu:-40,nf:-20,fu:-30,ff:-10,ball:[60,10],face:'focus'},200),kp({lean:22,y:54,nt:40,ns:-10,ft:30,fs:-4,nu:-70,nf:-50,fu:-60,ff:-40,ball:[54,18],face:'focus'},170),
-   kp({air:4,lean:0,nt:14,ns:-30,ft:-4,fs:-36,nu:165,nf:150,fu:30,ff:40,ball:[48,22],face:'strain'},140),kp({air:4,lean:6,nt:14,ns:-30,ft:-4,fs:-36,nu:120,nf:80,fu:20,ff:30,ball:'head',face:'dizzy',fx:['bonk']},140),
-   kp({lean:2,nu:60,nf:100,fu:-60,ff:-100,ball:[18,46],face:'dizzy',fx:['stars']},200),kp({nu:60,nf:100,fu:-60,ff:-100,ball:[8,91],face:'dizzy',fx:['stars']},200),kp({face:'worried',fx:['sweat'],ball:[4,91]},700)],
-  [kp({lean:12,nt:26,ns:-22,ft:-20,fs:-52,nu:-60,nf:-40,fu:-50,ff:-30,ball:[58,12],face:'focus'},180),kp({lean:30,y:55,nt:56,ns:-12,ft:46,fs:-6,nu:-100,nf:-85,fu:-95,ff:-80,ball:[54,16],face:'focus'},150),
-   kp({air:7,lean:-2,nt:22,ns:-55,ft:-6,fs:-62,nu:170,nf:150,fu:172,ff:176,ball:[50,14],face:'strain'},130),kp({air:9,lean:-8,nt:20,ns:-55,ft:-8,fs:-64,nu:195,nf:220,fu:165,ff:170,ball:[49,13],face:'strain'},110),
-   kp({air:9,lean:8,nt:18,ns:-50,ft:-6,fs:-60,nu:140,nf:120,fu:40,ff:30,ball:[52,15],face:'shout',fx:['hit']},80),kp({air:5,lean:18,nt:28,ns:-30,ft:0,fs:-40,nu:50,nf:30,fu:20,ff:10,ball:[66,44],fx:['trail']},100),
-   kp({lean:26,y:55,nt:52,ns:-12,ft:42,fs:-8,nu:30,nf:20,fu:10,ff:30,face:'happy',fx:['dust']},160),kp({lean:8,face:'happy'},500)],
-  [kp({lean:14,nt:28,ns:-26,ft:-24,fs:-58,nu:-70,nf:-50,fu:-60,ff:-40,ball:[58,10],face:'focus'},160),kp({lean:34,y:56,nt:62,ns:-14,ft:52,fs:-6,nu:-115,nf:-95,fu:-110,ff:-90,ball:[55,14],face:'focus'},150),
-   kp({air:11,lean:-6,nt:24,ns:-62,ft:-6,fs:-70,nu:170,nf:150,fu:175,ff:178,ball:[50,12],face:'strain'},120),kp({air:14,lean:-12,nt:20,ns:-60,ft:-10,fs:-72,nu:200,nf:228,fu:165,ff:170,ball:[48,11],face:'strain'},100),
-   kp({air:14,lean:10,nt:18,ns:-55,ft:-6,fs:-68,nu:140,nf:118,fu:40,ff:30,ball:[52,13],face:'shout',fx:['hit']},70),kp({air:8,lean:22,nt:30,ns:-30,ft:0,fs:-40,nu:50,nf:30,fu:20,ff:10,ball:[70,54],fx:['trail','speed'],tr:[-6,-5]},90),
-   kp({lean:30,y:56,nt:58,ns:-12,ft:46,fs:-8,nu:30,nf:20,fu:10,ff:30,face:'happy',fx:['dust']},160),kp({lean:10,nu:150,nf:200,face:'happy',fx:['spark']},520)]],
- basket:[
-  [kp(Object.assign({},DRB,{lean:12,ball:'nh',face:'focus'}),180),kp(Object.assign({},DRB,{lean:12,nf:24,ball:[50,91]}),150),kp(Object.assign({},DRB,{lean:12,nf:34,ball:[44,74],face:'worried'}),150),
-   kp(Object.assign({},DRB,{lean:16,nu:60,nf:60,ball:[56,91],face:'worried'}),150),kp(Object.assign({},DRB,{lean:30,x:35,nu:80,nf:80,ball:[64,91],face:'worried',fx:['sweat']}),200),kp(Object.assign({},DRB,{lean:20,nu:40,nf:40,ball:[69,91],face:'worried',fx:['sweat']}),600)],
-  [kp(Object.assign({},DRB,{ball:'nh',nf:-2,face:'focus'}),140),kp(Object.assign({},DRB,{nf:14,y:51,ball:[51,80],face:'focus'}),120),kp(Object.assign({},DRB,{nf:24,y:52,ball:[51,91],face:'focus'}),110),kp(Object.assign({},DRB,{nf:12,y:51,ball:[51,80],face:'focus'}),120)],
-  [kp(Object.assign({},DRB,{ball:'nh',nf:0,face:'focus'}),120),kp(Object.assign({},DRB,{ball:[45,91],nu:40,nf:40,lean:28,x:30,face:'focus',fx:['speed']}),90),kp(Object.assign({},DRB,{ball:[36,80],nu:10,nf:-10,fu:30,ff:20,lean:30,x:28,ft:-28,face:'focus',fx:['speed']}),90),
-   kp(Object.assign({},DRB,{ball:'fh',fu:35,ff:10,nu:-20,nf:20,x:28,face:'focus'}),140),kp(Object.assign({},DRB,{ball:[37,91],fu:40,ff:30,nu:-20,nf:20,x:28,face:'focus'}),110),kp(Object.assign({},DRB,{ball:'fh',fu:35,ff:10,nu:-20,nf:20,x:28,face:'focus'}),110),
-   kp(Object.assign({},DRB,{ball:[45,91],nu:40,nf:40,lean:28,x:30,face:'focus',fx:['speed']}),90),kp(Object.assign({},DRB,{ball:'nh',nf:0,face:'focus'}),140),kp({lean:6,nu:150,nf:200,ball:[50,91],face:'happy',fx:['spark']},520)]],
- foot:[
-  [kp({lean:4,ball:[44,62],face:'focus'},160),kp({lean:4,ball:[46,80]},120),kp({lean:2,nt:65,ns:45,ball:'foot',face:'strain'},100),kp({lean:-12,nt:20,ns:0,nu:120,nf:160,fu:-120,ff:-150,ball:[12,36],face:'worried'},160),
-   kp({lean:-18,x:30,nt:10,ns:-20,ft:-30,fs:-40,nu:90,nf:120,fu:-90,ff:-120,ball:[4,80],face:'worried'},180),kp({face:'worried',fx:['sweat'],ball:[2,91]},700)],
-  [kp({lean:4,nt:2,ns:-2,ft:2,fs:-2,nu:-10,nf:20,fu:10,ff:30,ball:[48,56],face:'focus'},160),kp({lean:4,ball:[48,72],face:'focus'},120),kp({lean:2,nt:50,ns:20,ball:'foot',face:'focus'},120),kp({lean:4,nt:20,ns:0,ball:[48,56]},160),
-   kp({lean:4,ball:[44,72]},120),kp({lean:2,ft:50,fs:20,nt:2,ns:-2,ball:'ffoot',face:'focus'},120),kp({lean:4,ft:10,fs:0,ball:[46,56]},160)],
-  [kp({lean:8,ft:10,fs:-6,nt:-10,ns:-14,nu:20,nf:40,fu:-20,ff:10,ball:[48,91],face:'focus'},300),kp({lean:6,ft:-6,fs:-4,nt:-40,ns:-95,nu:50,nf:60,fu:-50,ff:-20,ball:[48,91],face:'focus'},160),
-   kp({lean:-4,ft:-2,fs:-6,nt:60,ns:40,nu:60,nf:80,fu:-60,ff:-40,ball:[48,91],face:'shout',fx:['hit']},70),kp({lean:-10,ft:-4,fs:-8,nt:100,ns:110,nu:70,nf:90,fu:-70,ff:-50,ball:[72,68],face:'shout',fx:['trail','speed'],tr:[-6,4]},90),
-   kp({lean:4,nt:30,ns:10,ft:2,fs:-4,nu:150,nf:200,face:'happy',fx:['spark']},460)]],
- rugby:[
-  [kp(Object.assign({},RUN[0],CARRY,{face:'focus'}),160),kp(Object.assign({},RUN[1],CARRY,{face:'focus'}),160),kp({lean:46,nt:70,ns:10,ft:-40,fs:-80,nu:100,nf:140,fu:-100,ff:-80,ball:[62,56],face:'worried'},150),
-   kp({lean:38,y:56,nt:60,ns:-10,ft:20,fs:-30,nu:80,nf:100,fu:-60,ff:-40,ball:[68,84],face:'worried'},150),kp({face:'worried',fx:['sweat'],ball:[72,91]},700)],
-  RUN.map(r=>kp(Object.assign({},r,CARRY,{face:'focus'}),110)),
-  RUN.map((r,i)=>kp(Object.assign({},r,CARRY,{x:[32,29,35,32][i],lean:r.lean+4,face:i===1||i===2?'shout':'focus',fx:['speed']}),80)).concat([kp(Object.assign({},CARRY,{lean:4,face:'happy',fx:['spark']}),420)])]};
-const MOODANIM={
- sleep:[kp({lean:4,head:40,nu:4,nf:6,fu:-4,ff:4,face:'sleep',fx:['z1']},900),kp({lean:6,head:44,y:51,nu:4,nf:6,fu:-4,ff:4,face:'sleep',fx:['z1','z2']},900)],
- tired:[kp({lean:55,nt:30,ns:-10,ft:24,fs:-14,nu:30,nf:10,fu:28,ff:8,face:'tired',fx:['sweat','puff']},450),kp({lean:52,nt:30,ns:-10,ft:24,fs:-14,nu:30,nf:10,fu:28,ff:8,face:'tired',fx:['sweat']},450),
-  kp({lean:55,nt:30,ns:-10,ft:24,fs:-14,nu:30,nf:10,fu:28,ff:8,face:'tired',fx:['sweat','puff']},450),kp({lean:6,nu:150,nf:250,face:'tired',fx:['sweat']},350),kp({lean:4,nu:150,nf:250,face:'happy'},600),kp({face:'happy'},500)],
- proud:[kp({lean:20,y:56,nt:50,ns:-15,ft:40,fs:-10,nu:-40,nf:-20,fu:-40,ff:-20,face:'happy'},160),kp({air:10,lean:-4,nt:20,ns:-50,ft:0,fs:-60,nu:175,nf:180,fu:170,ff:178,face:'happy',fx:['spark']},220),
-  kp({lean:20,y:55,nt:45,ns:-12,ft:38,fs:-8,face:'happy',fx:['dust']},150),kp({lean:4,nu:150,nf:200,face:'happy'},350),kp({air:7,lean:-4,nt:20,ns:-50,ft:0,fs:-60,nu:175,nf:180,fu:170,ff:178,face:'happy'},200),
-  kp({lean:18,y:54,nt:40,ns:-10,ft:34,fs:-6,face:'happy'},140),kp({lean:2,nu:175,nf:180,fu:170,ff:178,face:'happy',fx:['spark']},800)]};
-// Images intermédiaires : interpolation adoucie (accélération puis freinage), écrasement à la réception, étirement à l’impulsion
-const spEase=f=>f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
-function spExpand(A){const res=A.map(k=>Object.assign({},k,{bxy:k.ball?spSolve(k).ball:null,ball:null})),out=[];
-  res.forEach((a,i)=>{const b=res[i+1];
-    if(a.ms>=450&&!['dizzy','happy','worried','sleep','tired'].includes(a.face||'norm')){out.push(Object.assign({},a,{ms:Math.round(a.ms*.55)}),Object.assign({},a,{ms:110,face:'blink'}),Object.assign({},a,{ms:a.ms-Math.round(a.ms*.55)-110}));return}
-    if(!b){out.push(a);return}
-    const n=Math.max(1,Math.round(a.ms/38));for(let j=0;j<n;j++){const f=spEase(j/n),o=Object.assign({},a,{ms:Math.round(a.ms/n),fx:j===0?a.fx:(a.fx||[]).filter(e=>['speed','stars','sweat','z1','z2','trail'].includes(e))});
-      ['x','y','lean','head','nt','ns','ft','fs','nu','nf','fu','ff','air'].forEach(k=>{const va=a[k]||0,vb=b[k]||0;o[k]=va+(vb-va)*f});
-      if(a.bxy&&b.bxy&&Math.hypot(a.bxy[0]-b.bxy[0],a.bxy[1]-b.bxy[1])<26)o.bxy=[a.bxy[0]+(b.bxy[0]-a.bxy[0])*f,a.bxy[1]+(b.bxy[1]-a.bxy[1])*f];else o.bxy=a.bxy;out.push(o)}});
-  // Écrasement / étirement et mèches qui suivent le mouvement
-  out.forEach((o,i)=>{const p=out[i-1]||o,ar=o.air||0,pa=p.air||0;if(pa>2&&ar<=.5)o.sq='land';else if(ar>.5&&pa<=.5)o.sq='jump';o.hl=Math.max(-3,Math.min(3,(ar-pa)*.6))});
-  return out}
+const SPW=240,SPH=300;   // cadre du compagnon (largeur × hauteur de référence)
 // ===================== v26 : techniques spéciales =====================
 // [id, nom, stat requise, rang minimum (2 Solide, 3 Redoutable, 4 Prodige), description]
 const TECH={
@@ -2046,9 +1739,6 @@ const TECH={
 const techList=()=>TECH[profile.sport||'volley']||TECH.volley;
 const techsOf=o=>techList().filter(([,,k,t])=>tierIdx(o[k])>=t).map(x=>x[0]);
 const techById=id=>Object.values(TECH).flat().find(x=>x[0]===id);
-// Animations des techniques : en attendant leurs gestes dédiés (prochaine version), le geste maîtrisé du sport, avec éclair et onde de choc
-const techAnim=id=>{const sp={v:'volley',b:'basket',f:'foot',r:'rugby'}[id[0]],A=SPANIM[sp][2];
-  return A.map(k=>Object.assign({},k,{fx:[...(k.fx||[]),...((k.fx||[]).includes('hit')?['bolt']:[]),...((k.fx||[]).includes('dust')?['shock']:[])]}))};
 // Carte « Techniques spéciales » de la fiche
 function techCard(o){const L=techList(),on=techsOf(o);
   return `<div class="sect-h" style="margin-top:24px"><h3>Techniques spéciales</h3><span class="muted small">${on.length}/${L.length} débloquées</span></div>
@@ -2060,34 +1750,6 @@ function techShow(id,isNew){const T=techById(id);if(!T)return;const {o}=ficheSta
    <div class="lvr" style="font-size:38px">${esc(T[1])}</div><div class="small muted" style="margin-top:10px;max-width:320px">${esc(T[4])}</div>
    <button class="btn acc block" style="margin-top:22px;max-width:320px">Continuer</button>`;
   d.onclick=()=>d.remove();document.body.appendChild(d);if(isNew){beep(2);confetti()}}
-const SPC={};
-// Clé : sport|animation|gabarit stats|teint|coupe|cheveux|yeux|maillot|accessoire|numéro|halo|gabarit|gaucher|pilosité|2e couleur|motif|chaussures|chaussettes|équipement|fille
-function spFrames(key){if(SPC[key])return SPC[key];const v=key.split('|'),sp=v[0],st=+v[1],isT=v[1].startsWith('t:'),num=n=>n===''||n==null||+n<0?null:+n;
-  const C={sp,s:+v[2],sk:AV.skin[+v[3]]||AV.skin[0],hs:+v[4],hc:AV.hair[+v[5]]||AV.hair[0],ey:AV.eyes[+v[6]]||AV.eyes[0],kit:AV.kit[+v[7]]||AV.kit[0],acc:+v[8],num:v[9],
-   flame:st===2||isT?(v[10]||'#ffc83d'):'',b:num(v[11]),fac:+v[13]||0,kit2:num(v[14])!=null?AV.kit[+v[14]]:null,pat:num(v[15]),shoe:num(v[16])!=null?AV.shoe[+v[16]]:null,socks:+v[17]||0,gear:num(v[18]),girl:v[19]==='1'};
-  const A=expandF((isT&&techAnimF(v[1].slice(2)))||FMOOD[v[1]]||(FANIM[sp]||FANIM.volley)[st]||FANIM.volley[1]);
-  return SPC[key]={poses:A,C,lefty:v[12]==='1',fast:st===2||isT,d:A.map(p=>p.ms||34),tot:A.reduce((z,p)=>z+(p.ms||34),0)}}
-// Dessine une image : ombre au sol, image fantôme, personnage, ballon, effets ; halo doré au niveau maîtrise
-function spPaint(c,F,i){const x=c.getContext('2d'),sc=c.width/SPW,p=F.poses[i];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
-  let off=c._off;if(!off||off.width!==c.width||off.height!==c.height){off=c._off=document.createElement('canvas');off.width=c.width;off.height=c.height}
-  const o=off.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,off.width,off.height);o.setTransform(sc,0,0,sc,0,0);
-  if(F.lefty){o.translate(SPW,0);o.scale(-1,1)}
-  o.translate(FPX,FPY);
-  // ombre au sol (plus petite en l’air)
-  o.fillStyle='rgba(0,0,0,.28)';o.beginPath();o.ellipse(p.x||0,FGR,Math.max(22,46-(p.air||0)*.4),7,0,0,Math.PI*2);o.fill();
-  if(p.ball&&!p.bb&&p.ball[1]<FGR-16){o.fillStyle='rgba(0,0,0,.16)';o.beginPath();o.ellipse(p.ball[0],FGR,9,3,0,0,Math.PI*2);o.fill()}
-  if(F.fast&&i>0){o.save();o.globalAlpha=.2;o.translate(-7,0);chibiF(o,F.poses[i-1],F.C);o.restore()}
-  o.save();if(p.sq){o.translate(p.x||0,FGR);o.scale(p.sq[0],p.sq[1]);o.translate(-(p.x||0),-FGR)}
-  const Rr=chibiF(o,p,F.C);o.restore();
-  if(p.ball){o.save();if(p.bb){o.translate(p.x||0,(p.bob||0)-(p.air||0))}ballF(o,F.C.sp,p.ball);o.restore()}
-  fxF(o,p,Rr,F.C.sp);
-  if(F.C.flame){x.shadowColor=F.C.flame;x.shadowBlur=9*sc;x.globalAlpha=.85;x.drawImage(off,0,0);x.shadowBlur=0;x.globalAlpha=1}
-  x.drawImage(off,0,0)}
-function spTick(){const now=performance.now(),red=reduced();document.querySelectorAll('canvas.sprite').forEach(c=>{const F=spFrames(c.dataset.spk);let i=0;
-  if(!red){let t=now%F.tot;for(i=0;i<F.d.length-1;i++){if(t<F.d[i])break;t-=F.d[i]}}if(c._f!==i){c._f=i;spPaint(c,F,i)}})}
-function spSnapshot(key,idx,w,h){const F=spFrames(key),c=document.createElement('canvas');c.width=w;c.height=h;spPaint(c,F,idx<0?F.poses.length-1:idx);return c}
-setInterval(()=>{if(!document.hidden)spTick()},40);
-const avNum=()=>{const n=(profile.av||{}).n;return n==null||n===''?KITN[profile.sport||'volley']:n};
 // ===================== v52 : compagnon esprit (remplace le personnage) =====================
 // Dessin vectoriel de face, 5 formes selon le rang (Prog.spiritStage), humeur du jour (Prog.spiritMood)
 const SPI=(()=>{
@@ -2205,7 +1867,6 @@ return{svg,SP,STAGES}})();
 const CP={sp:['renard','loup','chat'],spN:['Renard','Loup','Chat'],body:['#f07a2e','#c94a3a','#d9a441','#c78a52','#6f7f9e','#3a3f58','#2b2633','#f2efe9'],belly:['#fff4e8','#f1f0f6','#e9e4f0','#fff6dc'],
  acc:['#4fd2ff','#9b7bff','#ff4f8a','#3ddc97','#ffc83d','#ff5a4c','#7cff9a','#ffffff'],eye:['#ffc93a','#7ad7ff','#9cff6a','#ff8a3d','#c58bff','#ff5a7a'],
  item:['Aucun','Foulard','Clochette','Bandeau','Masque'],itemC:['#e8344a','#2f6fe0','#20a464','#ffc83d','#7b4ddb','#f2efe9']};
-UNL.i={4:{n:'Masque de renard',t:'Atteins le niveau 5',ok:G=>G.lvl>=5}};
 const cpOf=c=>{c=c||{};return{sp:CP.sp[c.s|0]||'renard',body:CP.body[c.b|0],belly:CP.belly[c.y|0],acc:CP.acc[c.u|0],eye:CP.eye[c.e|0],item:c.i|0,itemC:CP.itemC[c.ic|0]}};
 const cpName=()=>((profile.cp||{}).nm||'').trim()||'Ton compagnon';
 const rivalCp=r=>{const x=Prog.rivalSpirit((r.at||'')+'|'+(r.n||''));return cpOf({s:x.sp,b:x.body,u:x.acc,e:x.eye,y:x.sp===2?2:1})};
@@ -2213,10 +1874,6 @@ const spMoodN=m=>m==='happy'||m==='proud'?'happy':m==='tired'||m==='sleep'?'tire
 const spiritCfg=(o,opt)=>Object.assign(opt.cp||cpOf(profile.cp),{st:opt.st||Prog.spiritStage(tierIdx(ovrOf(o||{})))});
 // Image fixe du compagnon (planche à partager) : préparée à l’avance car le dessin sur canvas doit rester immédiat
 const SPIMG={};function spImg(o){const c=spiritCfg(o,{}),k=JSON.stringify(c);if(!SPIMG[k]){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SPI.svg(c,{anim:false,mood:'happy'}).replace('<svg ','<svg width="448" height="448" '));SPIMG[k]=im}return SPIMG[k]}
-const avv=(a,k)=>a[k]==null||a[k]===''?-1:a[k];
-function spKey(o,opt){opt=opt||{};o=o||{};const sp=opt.sport||profile.sport||'volley',av=opt.av||profile.av||{},s=Math.min(2,Math.round(((o.force||0)+(o.endu||0))/90)),ti=Math.max(0,tierIdx(ovrOf(o)));
-  return [sp,opt.mood||(opt.tech?'t:'+opt.tech:stageOf(o)),s,av.s|0,av.h|0,av.c|0,av.e|0,av.k|0,av.a|0,opt.av?(av.n|0):avNum(),ti>=5?'#ffc83d':'#ff5a4c',
-   avv(av,'b'),av.g?1:0,av.f|0,avv(av,'k2'),avv(av,'p'),avv(av,'z'),av.o|0,avv(av,'m'),(av.x==null?(opt.av?0:(profile.sexe==='f'?1:0)):av.x)?1:0].join('|')}
 function spriteSvg(o,opt){opt=opt||{};o=o||{};const w=opt.size||96,h=Math.round(w*SPH/SPW),au=AURA[Math.max(0,tierIdx(ovrOf(o)))];
   const v=SPI.svg(spiritCfg(o,opt),{anim:!reduced(),mood:opt.tech?'happy':spMoodN(opt.mood),label:opt.cp?'Compagnon du rival':cpName()});
   return `<span class="spw" style="width:${w}px;height:${h}px;background:radial-gradient(ellipse 50% 38% at 50% 64%,${au}38,transparent 70%)">${v.replace('<svg ','<svg class="spirit" preserveAspectRatio="xMidYMax meet" ')}</span>`}
@@ -3310,7 +2967,7 @@ function renderProfile(){
    <a class="setrow" href="legal.html#donnees" style="text-decoration:none;color:inherit"><div><b>Confidentialité et mentions légales</b><small>Tes données, tes droits, comment tout supprimer</small></div>${ic('chev')}</a>
    <a class="setrow" href="legal.html#sante" style="text-decoration:none;color:inherit"><div><b>Avertissement santé</b><small>L’appli ne remplace pas un avis médical</small></div>${ic('chev')}</a></div>
   </details>
-  <div class="center small muted" style="margin:24px 0"><span style="font-family:var(--jp);color:var(--acc);font-weight:800;letter-spacing:.2em">よっしゃ</span> ${APP} — Salle & Sport · v${APP_V} · <a href="legal.html" style="color:inherit">Confidentialité</a></div>`;
+  <div class="center small muted" style="margin:24px 0"><span style="font-family:var(--jp);color:var(--acc);font-weight:800;letter-spacing:.2em">よっしゃ</span> ${APP} — Salle & Sport · v${APP_V} · <a href="legal.html" style="color:inherit;display:inline-block;padding:8px 4px">Confidentialité</a></div>`;
 }
 const NAV=()=>[['home','home','Accueil'],['volley',SP().ic,SP().n],['workout','dumbbell','Séance'],['nutri','apple','Nutrition'],['progress','chart','Progrès']];
 function renderNav(){const cur=tab==='lib'?'workout':tab;$('#nav').innerHTML=NAV().map(([t,i,l])=>t==='workout'?`<button class="ctr ${t===cur?'on':''}" ${t===cur?'aria-current="page"':''} data-act="go" data-go="${t}" aria-label="${l}"><span class="ctrb">${ic(i)}</span></button>`:`<button class="${t===cur?'on':''}" ${t===cur?'aria-current="page"':''} data-act="go" data-go="${t}">${ic(i)}${l}</button>`).join('')}
@@ -3378,7 +3035,7 @@ function bilanSave(){const p=profile,w=num($('#b-poids').value),cm=num($('#b-cmj
   rankReveal(o,first)}
 function rankReveal(o,first){LS.set('gym_tiers',tierSnap());const ov=ovrOf(o),A=archOf(o),d=document.createElement('div');d.className='lvup arcup';d.setAttribute('role','dialog');
   d.innerHTML=`<div class="lvk">診断</div><div class="lvt">Ton rang</div><div style="margin:8px 0 -6px">${spriteSvg(o,{size:168})}</div><div class="lvr" style="font-size:44px">${esc(tierOf(ov))}</div>
-   <div class="small muted" style="margin-top:10px;max-width:320px">${A?'Archétype : '+esc(A.n)+'. ':''}${esc(STAGEN[stageOf(o)])} Chaque séance et chaque test le font évoluer.</div>
+   <div class="small muted" style="margin-top:10px;max-width:320px">${A?'Archétype : '+esc(A.n)+'. ':''}Ton compagnon est au stade ${SPI.STAGES[Prog.spiritStage(tierIdx(ovrOf(o)))-1]} : chaque séance et chaque test le font évoluer.</div>
    <button class="btn acc block" style="margin-top:24px;max-width:320px">Continuer</button>`;
   d.onclick=()=>{d.remove();if(first)afterOnb()};document.body.appendChild(d);beep(2);confetti()}
 // ===================== v26 : examen de fin d’arc =====================
@@ -4200,8 +3857,6 @@ document.addEventListener('click',ev=>{
   case 'bilan':bilanSheet(false);break;
   case 'bilansave':bilanSave();break;
   case 'bilanlater':{const f0=bilanSheet.first;closeSheet();if(f0){toast(profile.name?'Bienvenue '+profile.name+' !':'C’est parti !');afterOnb()}break}
-  case 'avset':{const a=Object.assign({},profile.av||{});a[d.k]=+d.v;profile.av=a;saveProfile();const b=$('#avbox');if(b){const op=b.querySelector('.avmore')&&b.querySelector('.avmore').open;b.innerHTML=avBody();if(op)b.querySelector('.avmore').open=true}break}
-  case 'avnum':{const a=Object.assign({},profile.av||{});a.n=((+avNum()+ +d.v)%100+100)%100;profile.av=a;saveProfile();const b=$('#avbox');if(b){const op=b.querySelector('.avmore')&&b.querySelector('.avmore').open;b.innerHTML=avBody();if(op)b.querySelector('.avmore').open=true}break}
   case 'avlock':{const u=UNL[d.k][d.v];toast('🔒 '+u.n+' : '+u.t.toLowerCase(),3200);break}
   case 'cpset':{const c=Object.assign({},profile.cp||{});c[d.k]=+d.v;profile.cp=c;saveProfile();const b=$('#avbox');if(b)b.innerHTML=avBody();break}
   case 'avrand':{const r=n=>Math.floor(Math.random()*n),rf=(k,n)=>{let i;do{i=r(n)}while(avLocked(k,i));return i};profile.cp={nm:(profile.cp||{}).nm,s:r(3),b:r(8),y:r(4),u:r(8),e:r(6),i:rf('i',5),ic:r(6)};saveProfile();const b=$('#avbox');if(b)b.innerHTML=avBody();break}
