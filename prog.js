@@ -89,6 +89,15 @@
     entries.forEach(e=>{const x=ex[e.exId];if(!x||x.g==='plyo'||x.g==='vit'||e.date<from||e.date>to)return;const d=e.sets.filter(s=>s.d).length;
       x.mp.forEach(m=>{if(m in n)n[m]+=d});x.ms.forEach(m=>{if(m in n)n[m]+=d/2})});
     return MSETS.map(m=>({m,n:n[m],z:n[m]<10?'low':n[m]>20?'high':'ok'}))}
-  const Prog={nextLoad,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
+  // Découpage d'un programme de sport (Jambes + 2 séances du haut) selon les séances de salle par semaine
+  function splitSessions(ss,n){const L=ss.find(s=>s.legs),U=ss.filter(s=>s!==L);if(!L||U.length!==2||n===3)return ss;
+    const p=L.id.split('-')[0],half=k=>L.ex.filter((x,i)=>i%2===k),take=(l,k,no)=>l.filter(x=>!no.includes(x)).slice(0,k);
+    if(n===2){const a=half(0).concat(take(U[0].ex,3,half(0))),b0=half(1);const b=b0.concat(take(U[1].ex,3,a.concat(b0)));
+      return [{id:p+'-2a',name:'Full body A',sub:L.name+' · '+U[0].name,rt:U[0].rt,warm:L.warm,ex:a},{id:p+'-2b',name:'Full body B',sub:L.name+' · '+U[1].name,rt:U[1].rt,warm:L.warm,ex:b}]}
+    if(n===1){const l=[L.ex[0],L.ex[1],U[0].ex[0],U[0].ex[1],U[1].ex[0],U[1].ex[1],L.ex[L.ex.length-1]];
+      return [{id:p+'-1',name:'Full body',sub:'Jambes · Haut · Prévention',rt:U[0].rt,warm:L.warm,ex:l.filter((x,i)=>x&&l.indexOf(x)===i)}]}
+    if(n===4)return [{id:p+'-4a',name:'Bas A',sub:L.sub,legs:true,warm:L.warm,ex:half(0)},U[0],{id:p+'-4b',name:'Bas B',sub:L.sub,legs:true,warm:L.warm,ex:half(1)},U[1]];
+    return ss}
+  const Prog={nextLoad,splitSessions,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);

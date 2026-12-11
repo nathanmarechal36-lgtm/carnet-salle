@@ -378,3 +378,42 @@ test('muscles affichés : les 10 grands toujours listés (même à 0), les petit
   assert.deepEqual(r.map(x=>x.m),['pec','dor','epa','bic','tri','qua','isc','fes','mol','abs']);
   assert.equal(nOf(r,'epa'),1.5);assert.equal(nOf(r,'isc'),2);assert.equal(nOf(r,'bic'),0);
 });
+
+// ===== v47 : découpage du programme selon les séances par semaine (zones validées : 3 inchangé, 2 A/B, 1 et 4, identifiants stables)
+const SES=[{id:'vb-a',name:'Jambes',sub:'S',legs:true,warm:'W',ex:['squat','sdt','hipthrust','fentes','nordic','calfsl','spanish']},
+ {id:'vb-b',name:'Haut · Tirage',sub:'T',rt:'v',warm:'WT',ex:['trac','rowc','face','rotext','curlm','pallof']},
+ {id:'vb-c',name:'Haut · Poussée',sub:'P',rt:'a',warm:'WP',ex:['dih','dm','mbthrow','dipst','ytw','copen']}];
+test('découpage : 3 séances par semaine, programme d’origine inchangé',()=>{
+  assert.deepEqual(Prog.splitSessions(SES,3),SES);
+});
+test('découpage 2 séances : A = moitié jambes + 1re séance du haut, B = autre moitié + 2e, sans doublon, routine gardée',()=>{
+  const [A,B]=Prog.splitSessions(SES,2);
+  assert.deepEqual(A.ex,['squat','hipthrust','nordic','spanish','trac','rowc','face']);
+  assert.deepEqual(B.ex,['sdt','fentes','calfsl','dih','dm','mbthrow']);
+  assert.equal(A.rt,'v');assert.equal(B.rt,'a');assert.ok(!A.legs&&!B.legs);
+  assert.equal(A.ex.filter(x=>B.ex.includes(x)).length,0);
+});
+test('découpage 2 séances : un exercice présent dans les deux séances du haut n’est pas mis deux fois',()=>{
+  const ss=[SES[0],SES[1],{...SES[2],ex:['trac','dm','dipst','ytw']}];
+  const [A,B]=Prog.splitSessions(ss,2);
+  assert.deepEqual(B.ex,['sdt','fentes','calfsl','dm','dipst','ytw']);
+});
+test('découpage 1 séance : full body de 7 exercices (2 jambes, 2 + 2 du haut, la prévention des jambes à la fin)',()=>{
+  const r=Prog.splitSessions(SES,1);assert.equal(r.length,1);
+  assert.deepEqual(r[0].ex,['squat','sdt','trac','rowc','dih','dm','spanish']);assert.equal(r[0].rt,'v');
+});
+test('découpage 4 séances : Bas A, 1re séance du haut, Bas B, 2e séance du haut',()=>{
+  const r=Prog.splitSessions(SES,4);
+  assert.deepEqual(r.map(s=>s.name),['Bas A','Haut · Tirage','Bas B','Haut · Poussée']);
+  assert.deepEqual(r[0].ex,['squat','hipthrust','nordic','spanish']);assert.deepEqual(r[2].ex,['sdt','fentes','calfsl']);
+  assert.ok(r[0].legs&&r[2].legs);assert.deepEqual(r[1],SES[1]);
+});
+test('identifiants stables : mêmes ids d’un appel à l’autre, distincts selon le découpage, ceux du haut gardés en 4 séances',()=>{
+  const ids=n=>Prog.splitSessions(SES,n).map(s=>s.id);
+  assert.deepEqual(ids(2),['vb-2a','vb-2b']);assert.deepEqual(ids(2),ids(2));
+  assert.deepEqual(ids(1),['vb-1']);assert.deepEqual(ids(4),['vb-4a','vb-b','vb-4b','vb-c']);
+});
+test('découpage : nombre hors 1 à 4, programme sans séance jambes : rien ne change',()=>{
+  assert.deepEqual(Prog.splitSessions(SES,0),SES);assert.deepEqual(Prog.splitSessions(SES,5),SES);
+  const ppl=SES.map(s=>({...s,legs:false}));assert.deepEqual(Prog.splitSessions(ppl,2),ppl);
+});
