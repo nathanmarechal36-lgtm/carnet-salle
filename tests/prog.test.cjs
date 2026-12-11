@@ -447,3 +447,32 @@ test('manche mini-jeu : gagnée, perdue ou nulle ; sans partie jouée, ton score
   assert.equal(Prog.gameRound(300,250),1);assert.equal(Prog.gameRound(200,250),-1);assert.equal(Prog.gameRound(250,250),0);
   assert.equal(Prog.gameWeek({days:[],plays:[],from:'2026-12-07',to:'2026-12-13'}).best,0);
 });
+
+// ===== v51 : cartes à collectionner (zones validées : boosters, tirage et rareté, doublons, progression)
+test('boosters : 1 par objectif de semaine atteint, 1 par duel gagné ; une semaine ne compte qu’une fois ; déjà ouverts retirés',()=>{
+  const weeks=[{wk:'2026-11-30',goalMet:true,duelWon:true},{wk:'2026-11-30',goalMet:true,duelWon:false},{wk:'2026-12-07',goalMet:true,duelWon:false},{wk:'2026-11-23',goalMet:false,duelWon:false}];
+  assert.deepEqual(Prog.cardBoosters(weeks,[]),['g2026-11-30','d2026-11-30','g2026-12-07']);
+  assert.deepEqual(Prog.cardBoosters(weeks,['g2026-11-30']),['d2026-11-30','g2026-12-07']);
+  assert.deepEqual(Prog.cardBoosters([],[]),[]);
+});
+test('tirage : même booster = même carte ; environ 60 % communes, 30 % rares, 10 % légendaires',()=>{
+  const deck=[];for(let i=0;i<18;i++)deck.push({id:'c'+i,r:0});for(let i=0;i<9;i++)deck.push({id:'r'+i,r:1});for(let i=0;i<3;i++)deck.push({id:'l'+i,r:2});
+  assert.equal(Prog.cardDraw('g2026-12-07',deck),Prog.cardDraw('g2026-12-07',deck));
+  const n=[0,0,0];const d0=new Date('2020-01-06');
+  for(let i=0;i<1000;i++){const dt=new Date(d0.getTime()+i*7*864e5).toISOString().slice(0,10);for(const p of ['g','d']){const id=Prog.cardDraw(p+dt,deck);n[deck.find(c=>c.id===id).r]++}}
+  assert.ok(n[0]>1050&&n[0]<1350,'communes '+n[0]);assert.ok(n[1]>480&&n[1]<720,'rares '+n[1]);assert.ok(n[2]>120&&n[2]<280,'légendaires '+n[2]);
+});
+test('doublons : une carte déjà obtenue donne 1 fragment ; 5 fragments échangés contre une carte manquante au choix',()=>{
+  let c={have:{},frag:0};
+  let r=Prog.cardAdd(c,'c1');assert.equal(r.isNew,true);assert.deepEqual(r.coll,{have:{c1:1},frag:0});
+  r=Prog.cardAdd(r.coll,'c1');assert.equal(r.isNew,false);assert.deepEqual(r.coll,{have:{c1:2},frag:1});
+  assert.equal(Prog.cardCraft({have:{c1:1},frag:4},'l0'),null);
+  assert.equal(Prog.cardCraft({have:{c1:1},frag:9},'c1'),null);
+  assert.deepEqual(Prog.cardCraft({have:{c1:1},frag:7},'l0'),{have:{c1:1,l0:1},frag:2});
+  assert.deepEqual(c,{have:{},frag:0});
+});
+test('progression : cartes obtenues par rareté et pourcentage arrondi',()=>{
+  const deck=[{id:'a',r:0},{id:'b',r:0},{id:'c',r:1},{id:'d',r:2}];
+  assert.deepEqual(Prog.cardProgress({have:{a:2,c:1,zz:1},frag:0},deck),{by:[[1,2],[1,1],[0,1]],n:2,tot:4,pct:50});
+  assert.deepEqual(Prog.cardProgress({have:{},frag:0},deck).pct,0);
+});

@@ -108,7 +108,18 @@
   function gameWeek({days,plays,from,to}){const inW=d=>d>=from&&d<=to,nd=new Set(days.filter(inW)).size,pw=plays.filter(p=>inW(p.d));
     return{left:Math.max(0,nd-pw.length),best:pw.reduce((a,p)=>Math.max(a,p.s),0),played:pw.length}}
   const gameRound=(u,v)=>u>v?1:u<v?-1:0;
+  // Cartes : boosters gagnés (objectif de la semaine « g », duel gagné « d »), sans doublon de semaine, moins ceux déjà ouverts
+  function cardBoosters(weeks,opened){const out=[];for(const w of weeks){if(w.goalMet&&!out.includes('g'+w.wk))out.push('g'+w.wk);if(w.duelWon&&!out.includes('d'+w.wk))out.push('d'+w.wk)}
+    const op=new Set(opened);return out.filter(id=>!op.has(id))}
+  // Tirage reproductible d'une carte pour un booster : rareté 60/30/10 %, puis une carte de cette rareté
+  function cardHash(str,salt){let h=2166136261^salt;for(const ch of String(str)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return (h>>>0)/4294967296}
+  function cardDraw(bid,deck){const u=cardHash(bid,1),r=u<.6?0:u<.9?1:2,L=deck.filter(c=>c.r===r),P=L.length?L:deck;return P[Math.floor(cardHash(bid,2)*P.length)].id}
+  // Ajout d'une carte (doublon = 1 fragment) et échange de 5 fragments contre une carte manquante ; ne modifie pas l'entrée
+  function cardAdd(coll,id){const have={...coll.have},isNew=!have[id];have[id]=(have[id]||0)+1;return{isNew,coll:{have,frag:coll.frag+(isNew?0:1)}}}
+  function cardCraft(coll,id){if(coll.frag<5||coll.have[id])return null;return{have:{...coll.have,[id]:1},frag:coll.frag-5}}
+  // Progression : [obtenues, total] par rareté, cartes inconnues du jeu ignorées
+  function cardProgress(coll,deck){const by=[[0,0],[0,0],[0,0]];let n=0;for(const c of deck){by[c.r][1]++;if(coll.have[c.id]){by[c.r][0]++;n++}}return{by,n,tot:deck.length,pct:deck.length?Math.round(n/deck.length*100):0}}
   const gameSpeed=i=>Math.min(1.4,Math.round(.6*Math.pow(1.18,i)*1000)/1000);
-  const Prog={nextLoad,gameShot,gameTotal,gameSpeed,rivalGame,gameWeek,gameRound,splitSessions,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
+  const Prog={nextLoad,gameShot,gameTotal,gameSpeed,rivalGame,gameWeek,gameRound,cardBoosters,cardDraw,cardAdd,cardCraft,cardProgress,splitSessions,muscleSets,warmSets,deloadDue,formeTrend,prevDue,liveTally,liveUndo,bodyRead,foodFind,foodPortion,foodRecent,fnorm,weekPlan,weekShop,weekCost,weekFit};
   if(typeof module!=='undefined'&&module.exports)module.exports=Prog;else root.Prog=Prog;
 })(typeof window!=='undefined'?window:this);
